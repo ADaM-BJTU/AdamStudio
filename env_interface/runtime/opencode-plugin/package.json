@@ -1,0 +1,6 @@
+{
+  "name": "skillsbench-env-feedback",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

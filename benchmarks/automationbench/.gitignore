@@ -1,0 +1,2 @@
+# 上游源码、评测自己的虚拟环境与生成物不进 Git（根目录 .gitignore 也已忽略这些目录）。
+# 注意：本目录其余文件（task-packages/tasks、kit 等）按需跟踪。

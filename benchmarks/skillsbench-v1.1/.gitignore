@@ -1,0 +1,6 @@
+/runtime/
+/runs/
+/output
+/skillsbench
+# 任务包生成的分支
+/task-packages/branches

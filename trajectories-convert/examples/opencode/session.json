@@ -1,0 +1,81 @@
+{
+  "info": {
+    "id": "ses_demo"
+  },
+  "messages": [
+    {
+      "info": {
+        "id": "msg_user",
+        "role": "user"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "读取配置文件并查看当前界面，然后汇总。"
+        },
+        {
+          "type": "file",
+          "mime": "image/png",
+          "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+        }
+      ]
+    },
+    {
+      "info": {
+        "id": "msg_tools",
+        "role": "assistant"
+      },
+      "parts": [
+        {
+          "type": "reasoning",
+          "text": "可以同时读取配置并获取新的界面截图。"
+        },
+        {
+          "type": "text",
+          "text": "我先并行读取文件和获取截图。"
+        },
+        {
+          "type": "tool",
+          "tool": "read_file",
+          "callID": "call_read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "config.toml"
+            },
+            "output": "enabled = true\n"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "capture_screen",
+          "callID": "call_screen",
+          "state": {
+            "status": "completed",
+            "input": {},
+            "output": "Screenshot saved.",
+            "attachments": [
+              {
+                "type": "file",
+                "mime": "image/png",
+                "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "info": {
+        "id": "msg_final",
+        "role": "assistant"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "配置已启用，界面截图已获取。"
+        }
+      ]
+    }
+  ]
+}

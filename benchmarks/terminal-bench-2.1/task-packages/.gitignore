@@ -1,0 +1,13 @@
+.venv/
+wheels/
+cache/
+branches/
+__pycache__/
+*.pyc
+
+# Local refactor staging and backups
+/.refactor-*/
+
+# 本地任务包源码
+/tasks/
+/tests/

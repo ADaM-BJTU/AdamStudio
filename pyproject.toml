@@ -1,0 +1,17 @@
+[project]
+name = "opencode-benchmark-baselines"
+version = "0.1.0"
+description = "Thin OpenCode adapters around native benchmark runtimes and evaluators"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = ["PyYAML==6.0.3", "requests>=2.32,<3"]
+
+[project.scripts]
+ocbench = "baseline.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

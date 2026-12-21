@@ -1,0 +1,47 @@
+# 本机设置模板。复制为 configs/machine.toml 后填写本机的值；machine.toml 不进 Git。
+# 这份文件由 tools/machine_config.py 的 SETTINGS 生成（python3 tools/machine_config.py example），不要手改。
+# 查看本机现在缺什么：python3 tools/machine_config.py check
+
+[network]
+
+# 容器访问宿主机的地址，通常是专用 Docker 引擎网桥的首个地址；容器里的模型请求和代理都经它。
+# 不填的后果：容器里的模型请求和容器代理不可用。
+container_gateway = ""
+
+# 宿主机上出网用的代理地址。
+# 可以不填。
+host_proxy = ""
+
+# 容器里用的代理地址，通常是 http://<容器网关>:<代理端口>。
+# 可以不填。
+container_proxy = ""
+
+# 宿主机上模型中继的端口；容器里的模型地址由它和容器网关拼成。
+# 可以不填。
+model_relay_port = 8317
+
+# Codex ACP 调用模型用的接口地址，以 /v1 结尾。
+# 不填的后果：用到 Codex ACP 的评测跑不起来。
+codex_api_base = ""
+
+# 除了本机地址以外不走代理的地址，每项一个地址或网段。
+# 可以不填。
+extra_no_proxy = []
+
+[docker]
+
+# 专用 Docker 引擎的网桥地址，带前缀，对应 dockerd 的 --bip；例：172.18.0.1/24。
+# 不填的后果：专用 Docker 引擎起不来。
+bridge = ""
+
+# 自动创建的容器网络用的地址池，对应 dockerd 的 --default-address-pool；例：172.20.0.0/16。
+# 不填的后果：专用 Docker 引擎起不来。
+address_pool = ""
+
+# 不带用途启动的 Docker 引擎出网用的代理地址；留空时同 network.container_proxy。
+# 可以不填。
+default_engine_proxy = ""
+
+# Docker 守护进程用的镜像仓库镜像站，每项一个地址。
+# 可以不填。
+registry_mirrors = []

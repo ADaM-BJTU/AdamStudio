@@ -1,0 +1,8 @@
+{
+  "name": "adam-opencode-runtime",
+  "private": true,
+  "description": "Project-local OpenCode for Linux x86-64 (glibc)",
+  "dependencies": {
+    "@opencode/cli-linux-x64": "2.3.0"
+  }
+}

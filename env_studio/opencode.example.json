@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "enabled_providers": [
+    "baseline"
+  ],
+  "model": "baseline/solver",
+  "provider": {
+    "baseline": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Adam",
+      "options": {
+        "baseURL": "https://example.invalid/v1"
+      },
+      "models": {
+        "solver": {
+          "id": "replace-with-model-id",
+          "name": "Adam",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          },
+          "variants": {}
+        }
+      }
+    }
+  },
+  "compaction": {},
+  "experimental": {
+    "todo": true,
+    "shell_timeout_background": true
+  }
+}

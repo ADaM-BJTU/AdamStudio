@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Observatory · 协同进化全自动观测台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app" class="observatory">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark">
+          <span class="orb"></span>
+          <span class="brand-name">Adam Observatory</span>
+        </div>
+        <span class="brand-divider">/</span>
+        <span class="brand-subtitle">EvalAgent-PolicyAgent 协同进化全自动观测台</span>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="control-pill">
+          <span class="control-label">评测集</span>
+          <select id="benchmark-select" aria-label="选择评测集"></select>
+        </label>
+
+        <label class="control-pill">
+          <span class="control-label">批次范围</span>
+          <select id="experiment-select" aria-label="选择批次范围">
+            <option value="">全部历史汇总</option>
+          </select>
+        </label>
+
+        <div class="segmented" role="group" aria-label="复核门槛 k">
+          <span class="seg-caption">复核门槛</span>
+          <button type="button" data-k="3" class="active">k≥3 (Pass³)</button>
+          <button type="button" data-k="2">k≥2 (Pass²)</button>
+          <button type="button" data-k="1">k≥1 (单次初筛)</button>
+        </div>
+
+        <button type="button" id="auto-poll-btn" class="btn-ghost active" title="每 15 秒静默同步最新试次">
+          <span class="live-dot"></span>
+          <span>自动同步 15s</span>
+        </button>
+
+        <button type="button" id="refresh-btn" class="btn-solid" title="清空缓存并强制重新扫描磁盘">
+          强制重扫
+        </button>
+      </div>
+    </header>
+
+    <div id="active-runs-banner" class="active-banner hidden"></div>
+    <div id="alerts-strip" class="alerts-strip"></div>
+
+    <main class="main-canvas">
+      <!-- 第一层观测：分支晋级收敛漏斗 & 环境/取证噪声剥离 -->
+      <section class="hero-grid">
+        <article class="card funnel-card">
+          <div class="card-head">
+            <div>
+              <h2>分支准入与有效掉分收敛漏斗</h2>
+              <p class="card-sub">先除跨层违规、验收盲区与环境噪声，再经 k 次无噪复核收敛出真实困难分支（点击阶段可联动筛选主表）</p>
+            </div>
+            <span id="funnel-badge" class="pill pill-ink">--</span>
+          </div>
+          <div id="funnel-container" class="funnel-stages"></div>
+        </article>
+
+        <article class="card noise-card">
+          <div class="card-head">
+            <div>
+              <h2>环境与评分噪声剥离监控</h2>
+              <p class="card-sub">硬噪声与运行异常已从均分/掉分计算中自动剥离；软告警保留成绩并推送抽检</p>
+            </div>
+            <span id="clean-rate-badge" class="pill pill-green">--</span>
+          </div>
+          <div id="noise-health-bar" class="health-bar-wrap"></div>
+          <div id="noise-list" class="noise-grid"></div>
+        </article>
+      </section>
+
+      <!-- 第三层观测：按归一模型族展示的固定六维核心指标 -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>模型族六维核心账本（同模型跨通道前缀已自动归一）</h2>
+            <p class="card-sub">固定追踪：均分 (Mean@k) · 配对降幅 (Δ) · 得分保留率 (Retention) · 稳定性剪刀差 (Pass@k vs Pass^k) · Token/成本 · 工具调用膨胀比</p>
+          </div>
+          <span id="scan-meta" class="meta-note">--</span>
+        </div>
+        <div id="model-ledger-grid" class="ledger-grid"></div>
+      </section>
+
+      <!-- 环境层归因摘要条（按实际修改层归类，而非考查业务标签） -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>按实际改动环境层正交归类</h2>
+            <p class="card-sub">严格读取 branch.json 实际变更维度所属层（单分支只改一层）；点击卡片按改动层过滤下方工作台</p>
+          </div>
+        </div>
+        <div id="layer-strip" class="layer-strip"></div>
+      </section>
+
+      <!-- 第二层 & 第四层深度工作台：多模型交叉矩阵 / Web 分层取证 / 批次与重评时间线 -->
+      <section class="card workbench-card">
+        <div class="workbench-tabs">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="matrix">环境层 × 多模型交叉归因矩阵</button>
+            <button type="button" class="tab-btn" data-tab="web">Web 分层取证与评审器波动解耦 <span id="web-count-badge" class="tab-count">0</span></button>
+            <button type="button" class="tab-btn" data-tab="timeline">批次与离线重评 (Replay) 时间线 <span id="exp-count-badge" class="tab-count">0</span></button>
+          </div>
+
+          <div id="matrix-filters" class="filter-bar">
+            <select id="quadrant-filter" aria-label="按交叉验证象限筛选">
+              <option value="all">全部交叉象限</option>
+              <option value="verified_drop">已复核有效掉分 (k≥门槛)</option>
+              <option value="universal_hard">普适困难 (多模均掉分)</option>
+              <option value="model_specific">模型特定盲区 (分化明显)</option>
+              <option value="pending_recheck">单次掉分待复核 (k&lt;门槛)</option>
+              <option value="inverted_gain">反常涨分倒挂 (Branch&gt;Base)</option>
+              <option value="cliff_zero">多模全灭疑似死题 (Max=0)</option>
+              <option value="saturated_easy">无区分度饱和 (保留率≥95%)</option>
+              <option value="judge_volatile">LLM 评审波动 &gt;15pp</option>
+              <option value="unevaluated">尚未配对评测</option>
+            </select>
+
+            <select id="subset-filter" aria-label="按子赛道筛选">
+              <option value="all">全部子集</option>
+            </select>
+
+            <select id="sort-select" aria-label="排序方式">
+              <option value="verified_drop">排序：复核掉分优先 + 降幅最大</option>
+              <option value="drop_asc">排序：平均配对降幅 (从狠到轻)</option>
+              <option value="retention_asc">排序：得分保留率 (从低到高)</option>
+              <option value="judge_spread_desc">排序：LLM Judge 跨轮极差 (从高到低)</option>
+              <option value="tokens_desc">排序：平均 Token 消耗 (从高到低)</option>
+              <option value="tools_desc">排序：平均工具调用数 (从高到低)</option>
+            </select>
+
+            <input type="search" id="search-input" class="search-input" placeholder="搜索分支名、题号、短编号（如 C01 / W14）或改动参数…" />
+            <button type="button" id="reset-filter-btn" class="btn-link hidden">重置筛选</button>
+          </div>
+        </div>
+
+        <div id="tab-panel-matrix" class="tab-panel">
+          <div class="table-scroll">
+            <table class="data-table" id="matrix-table">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-panel-web" class="tab-panel hidden">
+          <div class="panel-banner">
+            <strong>Web 端 Playwright 真实页面回放分层取证原则：</strong>
+            时间/状态属性、动态数据矩阵、点击后交互输出、视觉响应式四层独立采集算分，<strong>互不补位</strong>；同时将确定性 <code>Rule</code> 判分与 <code>LLM / VLM Judge</code> 跨轮极差单列对照。
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="web-table">
+              <thead>
+                <tr>
+                  <th>分支 / 题目</th>
+                  <th>改动环境层</th>
+                  <th>① 时间与状态属性</th>
+                  <th>② JS 动态数据矩阵</th>
+                  <th>③ 点击交互输出</th>
+                  <th>④ 视觉与响应式</th>
+                  <th>Rule 确定性均分</th>
+                  <th>LLM Judge 均分</th>
+                  <th>LLM 跨轮极差</th>
+                </tr>
+              </thead>
+              <tbody id="web-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-panel-timeline" class="tab-panel hidden">
+          <div class="panel-banner">
+            <strong>离线重评与全量试次隔离：</strong>
+            评分器修复后复用原提交的批次自动标记为 <code>Replay 重评</code>；点击任意行的“限定此批次”可将整座观测台切换到该轮次单独审阅。
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="timeline-table">
+              <thead>
+                <tr>
+                  <th>实验 / 批次目录</th>
+                  <th>类型</th>
+                  <th>涉及模型族</th>
+                  <th>无噪完赛 / 总试次</th>
+                  <th>拦截硬噪声</th>
+                  <th>无噪试次均分</th>
+                  <th>总 Token 用量</th>
+                  <th>累计成本 (USD)</th>
+                  <th>最近更新时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 单分支深度下钻取证对话框 -->
+  <dialog id="branch-modal" class="forensics-dialog" aria-label="分支深度取证详情">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div id="modal-title-wrap"></div>
+        <button type="button" id="modal-close-btn" class="icon-close" aria-label="关闭">✕</button>
+      </div>
+      <div id="modal-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

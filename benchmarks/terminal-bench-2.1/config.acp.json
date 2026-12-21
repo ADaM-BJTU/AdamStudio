@@ -1,0 +1,58 @@
+{
+  "harbor_python": "../../.venvs/harbor/bin/python",
+  "acp_python": "runtime/acp-python/bin/python",
+  "uv_python": "runtime/uv-python/cpython-3.13.13-linux-x86_64-gnu",
+  "bun": "../../runtime/bun/bin/bun",
+  "uv": "../../runtime/bin/uv",
+  "opencode_root": "../../harnesses/opencode/upstream",
+  "model_config": "../../harnesses/opencode/upstream/opencode.jsonc",
+  "model": "glm-5.3-flash-ark/glm-5.3-flash-ark",
+  "api_key_env": "CLI_PROXY_API_KEY",
+  "container_host": "${network.container_gateway}",
+  "download_proxy": "${network.container_proxy}",
+  "host_download_proxy": "${network.host_proxy}",
+  "pypi_index_url": "https://pypi.tuna.tsinghua.edu.cn/simple",
+  "uv_index_url": "https://download.pytorch.org/whl/cpu",
+  "apt_mirror": "https://mirrors.tuna.tsinghua.edu.cn/debian",
+  "apt_security_mirror": "https://mirrors.tuna.tsinghua.edu.cn/debian-security",
+  "ubuntu_mirror": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu",
+  "bullseye_snapshot": "20251020T000000Z",
+  "bullseye_snapshot_base": "https://snapshot.debian.org",
+  "cpu_wheels": [
+    "https://download.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl",
+    "https://download.pytorch.org/whl/cpu/torchvision-0.22.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl"
+  ],
+  "direct_download_hosts": [
+    "pypi.tuna.tsinghua.edu.cn",
+    "mirrors.tuna.tsinghua.edu.cn",
+    ".tuna.tsinghua.edu.cn"
+  ],
+  "docker_bin": "../../runtime/bin/docker",
+  "docker_host": "../../runtime/docker/terminal-bench-2.1/socket/docker.sock",
+  "docker_config": "../../runtime/docker/terminal-bench-2.1",
+  "workers": 2,
+  "attempts": 1,
+  "acp_message_limit": 16777216,
+  "uv_version": "0.9.5",
+  "codex": {
+    "root": "../../harnesses/codex/upstream",
+    "node": "../skillsbench-v1.1/runtime/bin/node",
+    "model": "gpt-6.2-sol",
+    "base_url": "${network.codex_api_base}",
+    "api_key_env": "TB21_CODEX_API_KEY",
+    "reasoning_effort": "high"
+  },
+  "deepseek": {
+    "root": "../../harnesses/deepseek/upstream",
+    "node": "../skillsbench-v1.1/runtime/bin/node",
+    "models": [
+      "deepseek-v4.1-flash-workbuddy",
+      "deepseek-v4.1-flash-ark1",
+      "deepseek-v4.1-flash-ark1-anthropic",
+      "glm-5.3-flash-workbuddy",
+      "glm-5.3-flash-bigmodel"
+    ],
+    "base_url": "${network.model_relay_url}",
+    "output_tokens": 32768
+  }
+}

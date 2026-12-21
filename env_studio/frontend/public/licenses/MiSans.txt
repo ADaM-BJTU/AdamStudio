@@ -1,0 +1,5 @@
+Adam Studio 使用 MiSans 字体。
+Copyright © 2020-2025 Beijing Xiaomi Mobile Software Co.,Ltd. All Rights Reserved.
+
+MiSans 字体知识产权许可协议见同目录下的 MiSans.pdf。
+https://hyperos.mi.com/font-download/MiSans字体知识产权许可协议.pdf

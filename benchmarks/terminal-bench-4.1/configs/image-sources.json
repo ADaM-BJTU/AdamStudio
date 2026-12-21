@@ -1,0 +1,15 @@
+{
+  "registries": {
+    "docker.io": [
+      "docker.m.daocloud.io",
+      "docker.1ms.run"
+    ],
+    "ghcr.io": [
+      "ghcr.nju.edu.cn"
+    ],
+    "quay.io": [
+      "quay.nju.edu.cn"
+    ]
+  },
+  "pull_timeout_seconds": 3600
+}

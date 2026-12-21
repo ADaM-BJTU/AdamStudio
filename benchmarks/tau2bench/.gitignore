@@ -1,0 +1,4 @@
+# 上游源码与本评测自己的运行环境不进 Git（根目录 .gitignore 也有同样的规则）
+/upstream/
+/.venv-tau2/
+/output/

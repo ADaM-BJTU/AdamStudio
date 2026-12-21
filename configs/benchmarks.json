@@ -1,0 +1,59 @@
+{
+  "jobbench": {
+    "runner": "jobbench", "source": "jobbench", "split": "main",
+    "source_dir": "benchmarks/jobbench/upstream", "task_subdir": "harbor/tasks",
+    "runtime_dir": "benchmarks/jobbench/upstream/harbor/.venv",
+    "expected_tasks": 65, "score": "native_weighted_rubric_mean"
+  },
+  "gdpval": {
+    "runner": "harbor", "source": "gdpval", "generated": true,
+    "task_dir": "benchmarks/gdpval/datasets/tasks", "runtime_dir": "benchmarks/gdpval/.venv",
+    "expected_tasks": 220, "score": "external_gdpval_grading"
+  },
+  "workbuddy-code": {"runner": "workbuddy", "entry": "workbuddy", "subset": "code", "expected_tasks": 40, "score": "native_composite_verifier"},
+  "workbuddy-office": {"runner": "workbuddy", "entry": "workbuddy", "subset": "office", "expected_tasks": 25, "score": "native_composite_verifier"},
+  "workbuddy-web": {"runner": "workbuddy", "entry": "workbuddy", "subset": "web", "expected_tasks": 35, "score": "native_composite_verifier"},
+  "swe-bench-pro-v2": {
+    "runner": "harbor", "source": "swepro2",
+    "source_dir": "benchmarks/swe-bench-pro-v2/datasets", "task_subdir": "v2/tasks",
+    "runtime_dir": "benchmarks/swe-bench-pro-v2/.venv",
+    "expected_tasks": 642, "score": "native_patch_replay"
+  },
+  "terminal-bench-2.0": {
+    "runner": "harbor", "source": "terminal20",
+    "source_dir": "benchmarks/terminal-bench-2.0/datasets", "task_subdir": ".",
+    "runtime_dir": "benchmarks/terminal-bench-2.0/.venv",
+    "expected_tasks": 89, "score": "native_verifier"
+  },
+  "terminal-bench-4.1": {"runner": "harbor", "source": "terminal41", "source_dir": "benchmarks/terminal-bench-4.1/datasets", "task_subdir": "tasks", "runtime_dir": ".venvs/harbor", "expected_tasks": 66, "score": "native_verifier"},
+  "terminal-bench-2.1": {
+    "runner": "harbor", "source": "terminal21",
+    "source_dir": "benchmarks/terminal-bench-2.1/datasets", "task_subdir": "tasks",
+    "runtime_dir": "benchmarks/terminal-bench-2.1/.venv",
+    "expected_tasks": 89, "score": "native_verifier"
+  },
+  "skillsbench-v1.1": {
+    "runner": "benchflow", "source": "skillsbench", "skill_mode": "no-skill",
+    "source_dir": "benchmarks/skillsbench-v1.1/skillsbench", "task_subdir": "tasks",
+    "runtime_dir": "benchmarks/skillsbench-v1.1/skillsbench/.venv",
+    "expected_tasks": 87, "score": "native_verifier"
+  },
+  "livecodebench": {
+    "runner": "harbor", "source": "livecodebench", "release": "release_v6", "generated": true,
+    "source_dir": "benchmarks/livecodebench/upstream", "task_dir": "benchmarks/livecodebench/datasets/tasks",
+    "runtime_dir": "benchmarks/livecodebench/.venv-harbor",
+    "expected_tasks": 1055, "score": "native_codegen_pass_at_1"
+  },
+  "mobilegym": {
+    "runner": "mobile", "source": "mobilegym", "split": "test",
+    "source_dir": "benchmarks/mobilegym/upstream", "task_subdir": "bench_env/splits",
+    "runtime_dir": "benchmarks/mobilegym/.venv",
+    "expected_tasks": 256, "score": "native_state_grounded"
+  },
+  "mobilegym-plusplus": {
+    "runner": "mobile", "source": "mobilegym-plusplus", "split": "official",
+    "source_dir": "benchmarks/mobilegym-plusplus/upstream", "task_subdir": "bench_env/benchmark",
+    "runtime_dir": "benchmarks/mobilegym-plusplus/.venv",
+    "expected_tasks": 215, "score": "native_state_gui_only"
+  }
+}

@@ -1,0 +1,65 @@
+name: adamharness-skillsbench
+
+services:
+  docker:
+    image: docker:29.9.3-dind
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+      # Docker 引擎通过统一网关访问外网，APT、PyPI、Apache 全部经本机设置的容器代理地址。
+      # MACHINE_* 变量由 scripts/machine-env.sh 导出，run_skillbench 启动引擎前已经导出。
+      HTTP_PROXY: ${MACHINE_CONTAINER_PROXY}
+      HTTPS_PROXY: ${MACHINE_CONTAINER_PROXY}
+      NO_PROXY: localhost,127.0.0.1,::1
+      no_proxy: localhost,127.0.0.1,::1
+    depends_on:
+      - proxy-7897
+    command:
+      # 启动容器内的 Docker 引擎，由它创建题目容器。
+      - dockerd
+      # 在 Unix socket 上提供 Docker API，BenchFlow 通过它连接引擎。
+      - --host=unix:///run/skillsbench/docker.sock
+      # 将 socket 的属组设为当前用户的主组，让当前用户能连接。
+      - --group=${SKILLSBENCH_GID}
+      # 设置默认 docker0 网桥的网关和子网。
+      - --bip=${MACHINE_DOCKER_BRIDGE}
+      # 每个自动创建的网络使用独立的 /24 子网。
+      - --default-address-pool=base=${MACHINE_DOCKER_POOL},size=24
+    volumes:
+      # 引擎以相同的绝对路径读取题目、日志及只读的 OpenCode 源码。
+      - "${SKILLSBENCH_ROOT}:${SKILLSBENCH_ROOT}"
+      - "${OPENCODE_ROOT}:${OPENCODE_ROOT}:ro"
+      - "${DSH_ROOT}:${DSH_ROOT}:ro"
+      - "${CODEX_ACP_ROOT}:${CODEX_ACP_ROOT}:ro"
+      - ./runtime/docker/engine:/var/lib/docker
+      - ./runtime/docker/containerd:/var/lib/containerd
+      - ./runtime/docker/socket:/run/skillsbench
+
+  proxy-7897:
+    image: python:3.12-slim-bookworm
+    network_mode: host
+    # 统一把题目容器的 HTTP、HTTPS、APT、PyPI 和 Apache 请求转发到本机设置的宿主机代理地址。
+    environment:
+      MACHINE_HOST_PROXY: ${MACHINE_HOST_PROXY}
+    command: ["python", "/ubuntu_apt_proxy.py"]
+    volumes:
+      - ./runtime/docker/socket:/proxy
+      - ./ubuntu_apt_proxy.py:/ubuntu_apt_proxy.py:ro
+
+  proxy-7897-bridge:
+    image: alpine/socat:1.8.0.3
+    network_mode: service:docker
+    # 专用引擎和其构建容器从这个网络访问同一个代理。
+    command: ["TCP4-LISTEN:${SKILLSBENCH_PROXY_PORT},fork", "UNIX-CONNECT:/proxy/proxy-7897.sock"]
+    volumes:
+      - ./runtime/docker/socket:/proxy
+
+  # Expose the host model relay socket inside the dedicated SkillsBench engine.
+  # 监听端口和 socket 名都是本机设置的模型中继端口（MACHINE_MODEL_RELAY_PORT，由 scripts/machine-env.sh 导出）。
+  # 服务名里的 8317 是沿用下来的标识：几个检出共用这一个 compose 项目名，改名会让别的检出的脚本再建一个同端口的中继。
+  model-relay-8317-bridge:
+    image: alpine/socat:1.8.0.3
+    network_mode: service:docker
+    command: ["TCP4-LISTEN:${MACHINE_MODEL_RELAY_PORT},fork,reuseaddr", "UNIX-CONNECT:/relay/model-${MACHINE_MODEL_RELAY_PORT}.sock"]
+    volumes:
+      - ../../runtime/docker/relay:/relay:ro

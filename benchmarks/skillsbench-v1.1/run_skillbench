@@ -1,0 +1,388 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# SkillsBench 的统一入口。引擎和容器的网络变量来自本机设置（configs/machine.toml，经 scripts/machine-env.sh 导出成 MACHINE_* 变量）。
+#   ./run_skillbench <identity> <task-id> [<task-id> ... | @list] [--jobs-dir <dir>] [--concurrency N]   评测：模型跑原题或分支
+#   ./run_skillbench oracle <branch-id> --jobs-dir <dir> [--concurrency N]                       验收：用 Oracle 跑一个任务分支
+#   ./run_skillbench serve                                                                      启动专用引擎和三个桥接服务
+# 多个题目交给 bench eval run 的并发池调度：结束一个补一个。@list 是每行一个题号的文件。
+usage() {
+  sed -n '/^#   \.\/run_skillbench/p' "$0" >&2
+  exit 2
+}
+
+load_env() {
+  # 让 BenchFlow 和 docker CLI 使用 SkillsBench 的专用引擎 socket。
+  export SKILLSBENCH_ROOT="$PWD"
+  local project_root="$(cd ../.. && pwd -P)"
+  # 容器网关、代理地址和引擎网段都来自本机设置；已经导出的 MACHINE_* 变量优先。
+  source "$project_root/scripts/machine-env.sh"
+  # 题目容器靠容器代理出网，模型请求靠模型中继，这两项没填时后面的容器都连不出去，所以在这里就停。
+  : "${MACHINE_CONTAINER_PROXY:?本机设置缺 network.container_proxy，见 configs/machine.toml}"
+  : "${MACHINE_MODEL_RELAY_PORT:?本机设置缺 network.model_relay_port，见 configs/machine.toml}"
+  # 专用引擎里代理的监听端口取自容器代理地址的端口，桥接服务（docker-compose.yaml 的 proxy-7897-bridge）按它监听。
+  export SKILLSBENCH_PROXY_PORT="${MACHINE_CONTAINER_PROXY##*:}"
+  export SKILLSBENCH_PROXY_PORT="${SKILLSBENCH_PROXY_PORT%%/*}"
+  # 三个执行框架的目录。专用引擎容器按同样的绝对路径把它们挂进来（见 docker-compose.yaml），题目容器再从引擎里按同样的路径挂载并启动。
+  # 改这里之后要重建引擎容器才会生效：run_skillbench serve 默认不重建。
+  # 重建时四个服务一起重建（桥接容器借用引擎的网络空间，引擎换了它们必须跟着换）；
+  # 手工执行 compose 之前先 source ../../scripts/machine-env.sh，compose 里的网络变量都来自它：
+  #   docker compose --project-name adamharness-skillsbench up -d --force-recreate docker proxy-7897 model-relay-8317-bridge proxy-7897-bridge
+  # OpenCode 的目录还会经 --agent-env 交给运行器：SkillsBench 运行环境里的 BenchFlow 用 $OPENCODE_ROOT 定位启动目录。
+  export OPENCODE_ROOT="$project_root/harnesses/opencode/upstream"
+  export DSH_ROOT="$project_root/harnesses/deepseek/upstream"
+  export CODEX_ACP_ROOT="$project_root/harnesses/codex/upstream"
+  export SKILLSBENCH_GID="$(id -g)"
+  export DOCKER_CONFIG="$SKILLSBENCH_ROOT/runtime/docker"
+  export DOCKER_HOST="unix://$DOCKER_CONFIG/socket/docker.sock"
+  export PATH="$SKILLSBENCH_ROOT/runtime/bin:$PATH"
+  unset DOCKER_CONTEXT
+
+  # 有些题会挂载临时副本里的文件，将副本放到专用引擎可见的项目目录中。
+  export TMPDIR="$SKILLSBENCH_ROOT/runtime/tmp"
+  mkdir -p "$TMPDIR"
+}
+
+load_container_env() {
+  # 转给题目容器的网络变量。BenchFlow 把启动进程的这些变量注入题目容器，
+  # Agent、oracle 和 verifier 在容器里按它们联网：代理走本机设置的容器代理地址（network.container_proxy），
+  # 由 docker-compose.yaml 的 proxy-7897 和 proxy-7897-bridge 提供；pip 和 uv 用清华源。
+  # --agent-env 只到 Agent，verifier 拿不到；走这里的变量时 Compose build args、容器 environment
+  # 和 DockerSandbox.exec 注入的是同一套，Agent 和 verifier 用相同的网络配置。
+  export DOCKER_BUILDKIT=0 COMPOSE_DOCKER_CLI_BUILD=0
+  export HTTP_PROXY="$MACHINE_CONTAINER_PROXY"
+  export HTTPS_PROXY="$MACHINE_CONTAINER_PROXY"
+  export ALL_PROXY="$MACHINE_CONTAINER_PROXY"
+  export http_proxy="$HTTP_PROXY"
+  export https_proxy="$HTTPS_PROXY"
+  export all_proxy="$ALL_PROXY"
+  export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+  export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+  export UV_INDEX_URL="$PIP_INDEX_URL"
+  # uv 只用清华源。此前挂着 download.pytorch.org 作为额外源，106 条分支的 Dockerfile、oracle 和 verifier
+  # 都没有 torch 一类的专属包；uv 解析时仍会对每个包去额外源查一遍候选版本，该站 TLS 断开或返回 403 时
+  # 整次安装失败（excel 的 verifier 因此两次没有 ctrf.json）。
+  export UV_INSECURE_HOST=pypi.tuna.tsinghua.edu.cn
+  # 不走代理的地址是本机设置算出来的清单（回环地址、容器网关、网桥网段和地址池）。
+  export NO_PROXY="$MACHINE_NO_PROXY"
+  export no_proxy="$NO_PROXY"
+  export PATH="/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin:$SKILLSBENCH_ROOT/runtime/bin"
+}
+
+run_oracle() {
+  # 用 BenchFlow 的 Oracle 跑 task-packages/branches/ 下的一个分支，并发取自参数或 SKILLSBENCH_CONCURRENCY。
+  local branch_id="$1"
+  shift
+  local jobs_dir="" concurrency="${SKILLSBENCH_CONCURRENCY:-1}"
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --jobs-dir) jobs_dir="$2"; shift 2 ;;
+      --concurrency) concurrency="$2"; shift 2 ;;
+      *) usage ;;
+    esac
+  done
+  [ -n "$jobs_dir" ] || usage
+  load_env
+  load_container_env
+  exec skillsbench/.venv/bin/bench eval run --sandbox docker --agent oracle \
+    --tasks-dir "$SKILLSBENCH_ROOT/task-packages/branches" --include "$branch_id" \
+    --concurrency "$concurrency" --build-concurrency "$concurrency" --jobs-dir "$jobs_dir"
+}
+
+run_serve() {
+  # 专用引擎和桥接服务由 docker-compose.yaml 定义，启动在宿主机引擎上。
+  # load_env 把 DOCKER_HOST 指向专用引擎自己，这里显式使用宿主机引擎的 socket。
+  # 带着 DOCKER_HOST 指向专用引擎执行 compose up，会在专用 dind 内再启动一套桥接服务，
+  # 其中的 docker 守护进程会占用 docker.sock；桥接服务统一由本函数启动。
+  load_env
+  local engine=adamharness-skillsbench-docker-1
+  local bridges=(adamharness-skillsbench-proxy-7897-bridge-1 adamharness-skillsbench-model-relay-8317-bridge-1)
+  local host_docker=(/usr/bin/docker -H unix:///var/run/docker.sock)
+  "${host_docker[@]}" compose --project-name adamharness-skillsbench up -d --no-recreate docker proxy-7897 model-relay-8317-bridge
+  "${host_docker[@]}" start "${bridges[0]}" >/dev/null
+
+  # 两个桥接容器共用引擎的网络空间。引擎重启后会换一个新的网络空间，桥接容器要跟着重启才连得上。
+  local engine_net bridge
+  engine_net="$("${host_docker[@]}" exec "$engine" readlink /proc/self/ns/net)"
+  for bridge in "${bridges[@]}"; do
+    if [ "$("${host_docker[@]}" exec "$bridge" readlink /proc/self/ns/net)" != "$engine_net" ]; then
+      "${host_docker[@]}" restart "$bridge" >/dev/null
+    fi
+  done
+  "${host_docker[@]}" ps --filter name=adamharness-skillsbench --format '{{.Names}}\t{{.Status}}'
+}
+
+cd "$(dirname "$0")"
+case "${1:-}" in
+  oracle) shift; [ "$#" -ge 1 ] || usage; run_oracle "$@" ;;
+  serve) run_serve; exit 0 ;;
+esac
+
+# 评测：第一个参数是运行者身份，后面是 1 个或多个题目 ID（或 @清单文件），
+# 可选 --jobs-dir <输出目录> 和 --concurrency <并发>。多个题目由 bench eval run 的并发池调度。
+if [ "$#" -lt 2 ]; then
+  usage
+fi
+
+RUNNER_ID="$1"
+shift
+TASK_IDS=()
+RUN_OUTPUT="" concurrency_arg=""
+while [ "$#" -gt 0 ]; do
+  list_file="${1#@}"
+  case "$1" in
+    --jobs-dir) RUN_OUTPUT="$2"; shift 2 ;;
+    --concurrency) concurrency_arg="$2"; shift 2 ;;
+    @*) shift
+        # 清单文件展开成参数再处理，文件读完即关。
+        while read -r line; do
+          [ -n "$line" ] && set -- "$@" "$line"
+        done < "$list_file" ;;
+    -*) usage ;;
+    *) TASK_IDS+=("$1"); shift ;;
+  esac
+done
+[ "${#TASK_IDS[@]}" -gt 0 ] || usage
+TASK_ID="${TASK_IDS[0]}"
+RUN_DATE="${SKILLSBENCH_RUN_DATE:-$(date '+%F')}"
+RUN_BATCH="${SKILLSBENCH_BATCH:-manual}"
+
+case "$RUNNER_ID" in
+  *[!A-Za-z0-9._-]*|'')
+    echo "identity 只能包含字母、数字、点、短横线和下划线" >&2
+    exit 2
+    ;;
+esac
+if [ -z "$RUN_OUTPUT" ]; then
+  RUN_OUTPUT="output/${RUNNER_ID}/${RUN_DATE}/${RUN_BATCH}"
+  [ "${#TASK_IDS[@]}" -eq 1 ] && RUN_OUTPUT="$RUN_OUTPUT/$TASK_ID"
+fi
+
+load_env
+: "${CLI_PROXY_API_KEY:?请先设置 CLI_PROXY_API_KEY}"
+
+# Agent 类型：opencode（默认）、deepseek-harness 或 codex-acp（别名 codex）。
+AGENT_TYPE="${AGENT_TYPE:-opencode}"
+[ "$AGENT_TYPE" = codex ] && AGENT_TYPE=codex-acp
+case "$AGENT_TYPE" in
+  opencode|deepseek-harness|codex-acp) ;;
+  *) echo "AGENT_TYPE 必须是 opencode、deepseek-harness 或 codex-acp" >&2; exit 2 ;;
+esac
+
+ask_value() {
+  local variable_name="$1"
+  local prompt="$2"
+  local default_value="$3"
+  local value="${!variable_name-}"
+  if [ -z "$value" ] && [ -t 0 ]; then
+    read -r -p "$prompt [$default_value]: " value
+  fi
+  value="${value:-$default_value}"
+  printf -v "$variable_name" '%s' "$value"
+}
+
+if [ "$AGENT_TYPE" = deepseek-harness ]; then
+  ask_value MODEL_NAME "model name" deepseek-v4.1-flash-ark1
+elif [ "$AGENT_TYPE" = codex-acp ]; then
+  ask_value MODEL_NAME "model name" glm-5.3-flash-ark1
+else
+  ask_value OUTPUT_TOKENS "output tokens" 80000
+  ask_value CONTEXT_TOKENS "context tokens" 262144
+  MODEL_NAME="${MODEL_NAME:-}"
+  # 默认取 glm-5.3-flash-workbuddy：2026-12-17 起 8317 中转不再提供 glm-5.3-flash-ark（报 unknown provider for model），
+  # ark1 系列虽然还列着，但返回 InvalidSubscription，同样用不了。
+  if [ -z "$MODEL_NAME" ] && [ -t 0 ]; then
+    echo "model name 请选择：1) glm-5.3-flash-bigmodel  2) glm-5.3-flash-ark1  3) glm-5.3-flash-ark  4) glm-5.3-flash-workbuddy"
+    read -r -p "model name [4]: " MODEL_CHOICE
+    case "${MODEL_CHOICE:-4}" in
+      1) MODEL_NAME=glm-5.3-flash-bigmodel ;;
+      2) MODEL_NAME=glm-5.3-flash-ark1 ;;
+      3) MODEL_NAME=glm-5.3-flash-ark ;;
+      4) MODEL_NAME=glm-5.3-flash-workbuddy ;;
+      *) echo "模型选择必须是 1、2、3 或 4" >&2; exit 2 ;;
+    esac
+  fi
+  MODEL_NAME="${MODEL_NAME:-glm-5.3-flash-workbuddy}"
+  ask_value REASONING_EFFORT "reasoning effort" high
+  ask_value THINKING_TYPE "thinking type" enabled
+fi
+ask_value SKILL_MODE "skill mode" with-skill
+ask_value TASK_CONCURRENCY "task concurrency" 5
+ask_value BUILD_CONCURRENCY "Docker build concurrency" 5
+SANDBOX_SETUP_TIMEOUT="${SANDBOX_SETUP_TIMEOUT:-1200}"
+if [ -n "$concurrency_arg" ]; then
+  TASK_CONCURRENCY="$concurrency_arg"
+  BUILD_CONCURRENCY="$concurrency_arg"
+fi
+
+printf 'jobs-dir: %s\n' "$RUN_OUTPUT"
+
+case "$TASK_CONCURRENCY:$BUILD_CONCURRENCY" in
+  *[!0-9:]*|0:*|*:0) echo "并发参数必须是正整数" >&2; exit 2 ;;
+esac
+case "$SKILL_MODE" in
+  no-skill|with-skill|self-gen) ;;
+  *) echo "skill mode 必须是 no-skill、with-skill 或 self-gen" >&2; exit 2 ;;
+esac
+CONFIG_FILE=""
+if [ "$AGENT_TYPE" = opencode ]; then
+  case "$OUTPUT_TOKENS:$CONTEXT_TOKENS" in
+    *[!0-9:]*|0:*|*:0) echo "token 参数必须是正整数" >&2; exit 2 ;;
+  esac
+  case "$THINKING_TYPE" in
+    enabled|disabled) ;;
+    *) echo "thinking type 必须是 enabled 或 disabled" >&2; exit 2 ;;
+  esac
+  case "$MODEL_NAME" in
+    glm-5.3-flash-bigmodel|glm-5.3-flash-ark1|glm-5.3-flash-ark|glm-5.3-flash-workbuddy) ;;
+    *) echo "MODEL_NAME 必须是 glm-5.3-flash-bigmodel、glm-5.3-flash-ark1、glm-5.3-flash-ark 或 glm-5.3-flash-workbuddy" >&2; exit 2 ;;
+  esac
+  CONFIG_FILE="$(mktemp "${TMPDIR:-/tmp}/skillsbench-opencode-config.XXXXXX.json")"
+fi
+# 每道题复制一份到暂存目录，所有题目放进同一个 STAGE_ROOT，一次 bench eval run 跑完。
+# 硬链接复用大文件，改写前再原子替换，因此清华源处理不会修改题库原文件，也不会逐个修改任务 Dockerfile。
+STAGE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/skillsbench-task-stage.XXXXXX")"
+for id in "${TASK_IDS[@]}"; do
+  SOURCE_TASK_DIR="$SKILLSBENCH_ROOT/skillsbench/tasks/$id"
+  # 任务包生成的分支放在 task-packages/branches/ 下，按同名目录查找。
+  if [ ! -d "$SOURCE_TASK_DIR" ]; then
+    SOURCE_TASK_DIR="$SKILLSBENCH_ROOT/task-packages/branches/$id"
+  fi
+  if [ ! -d "$SOURCE_TASK_DIR" ]; then
+    echo "题目不存在: $id" >&2
+    exit 2
+  fi
+  STAGED_TASK_DIR="$STAGE_ROOT/$id"
+  cp -al "$SOURCE_TASK_DIR" "$STAGED_TASK_DIR"
+  if [ -f "$STAGED_TASK_DIR/environment/Dockerfile" ]; then
+    cp "$STAGED_TASK_DIR/environment/Dockerfile" "$STAGED_TASK_DIR/environment/.Dockerfile.source"
+    mv "$STAGED_TASK_DIR/environment/.Dockerfile.source" "$STAGED_TASK_DIR/environment/Dockerfile"
+  fi
+  python3 "$SKILLSBENCH_ROOT/prepare_tuna_sources.py" "$STAGED_TASK_DIR"
+done
+INCLUDE_ARGS=()
+for id in "${TASK_IDS[@]}"; do
+  INCLUDE_ARGS+=(--include "$id")
+done
+
+cleanup() {
+  # 评测结束或被中断时，执行器也要一起结束。
+  # kill 后面接 true：执行器已经自己退出时 kill 会失败，set -e 会让 cleanup 在这一行中止，
+  # 后面删配置和暂存目录的两条就执行不到了。
+  if [ -n "${DISTURBER_PID:-}" ]; then
+    kill "$DISTURBER_PID" 2>/dev/null || true
+    wait "$DISTURBER_PID" 2>/dev/null || true
+  fi
+  [ -n "$CONFIG_FILE" ] && rm -f "$CONFIG_FILE"
+  rm -rf "${STAGE_ROOT:?}"
+}
+DISTURBER_PID=""
+trap cleanup EXIT
+if [ "$AGENT_TYPE" = deepseek-harness ]; then
+  # dsh 原生 deepseek-official 适配器直接走 Anthropic Messages 协议，
+  # 读 DEEPSEEK_BASE_URL / DEEPSEEK_API_KEY；模型由 --patch + DSH_MODEL 指定。
+  # 传 --model 记录元数据，同时用 BENCHFLOW_LITELLM_MODEL_VIA_ENV=1 通知 benchflow 跳过 ACP set_config_option。
+  AGENT_ARGS=(--agent deepseek-harness --model "$MODEL_NAME"
+    --agent-env DEEPSEEK_BASE_URL="$MACHINE_MODEL_RELAY_URL"
+    --agent-env DEEPSEEK_API_KEY="$CLI_PROXY_API_KEY"
+    --agent-env DSH_MODEL="$MODEL_NAME"
+    --agent-env BENCHFLOW_LITELLM_MODEL_VIA_ENV=1
+    --agent-env DSH_ROOT="$DSH_ROOT"
+    --agent-env DSH_HOME=/logs/agent/dsh-home
+    --agent-env DSH_PERMISSION_MODE=danger-full-access
+    --agent-env DSH_TELEMETRY_MODE=DISABLED
+  )
+elif [ "$AGENT_TYPE" = codex-acp ]; then
+  # codex-acp 2.13.0 通过 CODEX_CONFIG / MODEL_PROVIDER / INITIAL_AGENT_MODE / DEFAULT_AUTH_REQUEST 控制，
+  # 走 8317 原生 OpenAI Responses API (/v1/responses, HTTP SSE)。
+  CODEX_CFG="$(MODEL_NAME="$MODEL_NAME" python3 -c 'import json, os; print(json.dumps({"model_provider": "relay", "model": os.environ["MODEL_NAME"], "web_search": "disabled", "model_providers": {"relay": {"name": "relay", "base_url": os.environ["MACHINE_MODEL_RELAY_URL"] + "/v1", "env_key": "OPENAI_API_KEY", "wire_api": "responses", "supports_websockets": False}}}, separators=(",", ":")))')"
+  CODEX_AUTH_REQ="$(CLI_PROXY_API_KEY="$CLI_PROXY_API_KEY" python3 -c 'import json, os; print(json.dumps({"methodId": "api-key", "_meta": {"api-key": {"apiKey": os.environ["CLI_PROXY_API_KEY"]}}}, separators=(",", ":")))')"
+  AGENT_ARGS=(--agent codex-acp --model "$MODEL_NAME"
+    --agent-env CODEX_ACP_ROOT="$CODEX_ACP_ROOT"
+    --agent-env CODEX_HOME=/logs/agent/codex-home
+    --agent-env CODEX_MODEL="$MODEL_NAME"
+    --agent-env BENCHFLOW_LITELLM_MODEL_VIA_ENV=1
+    --agent-env OPENAI_API_KEY="$CLI_PROXY_API_KEY"
+    --agent-env MODEL_PROVIDER=relay
+    --agent-env INITIAL_AGENT_MODE=agent-full-access
+    --agent-env CODEX_CONFIG="$CODEX_CFG"
+    --agent-env DEFAULT_AUTH_REQUEST="$CODEX_AUTH_REQ"
+  )
+else
+  AGENT_ARGS=(--agent opencode --model "glm-5.3-flash-ark/$MODEL_NAME")
+  cat >"$CONFIG_FILE" <<JSON
+{
+  "\$schema": "https://opencode.ai/config.json",
+  "model": "glm-5.3-flash-ark/$MODEL_NAME",
+  "providers": {
+    "glm-5.3-flash-ark": {
+      "name": "$MODEL_NAME",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["CLI_PROXY_API_KEY"],
+      "settings": {
+        "baseURL": "$MACHINE_MODEL_RELAY_URL/v1",
+        "apiKey": "{env:CLI_PROXY_API_KEY}"
+      },
+      "models": {
+        "$MODEL_NAME": {
+          "modelID": "$MODEL_NAME",
+          "name": "$MODEL_NAME",
+          "capabilities": {"tools": true, "reasoning": {"supported": true}},
+          "limit": {"output": $OUTPUT_TOKENS, "context": $CONTEXT_TOKENS},
+          "body": {"reasoning_effort": "$REASONING_EFFORT", "thinking": {"type": "$THINKING_TYPE"}},
+          "compatibility": {"maxTokensField": "max_tokens"}
+        }
+      }
+    }
+  }
+}
+JSON
+  CFG="$(cat "$CONFIG_FILE")"
+  # 配置里的 apiKey 写的是 {env:CLI_PROXY_API_KEY}，key 要作为环境变量进容器；deepseek 和 codex 两个分支同理，各自传自己的 key 变量。
+  # OPENCODE_ROOT 一并传入：运行器启动 OpenCode 时按它找到挂进容器的源码目录。
+  AGENT_ARGS+=(--agent-env CLI_PROXY_API_KEY="$CLI_PROXY_API_KEY"
+    --agent-env OPENCODE_ROOT="$OPENCODE_ROOT"
+    --agent-env OPENCODE_DB=/logs/agent/opencode-native.db
+    --agent-env OPENCODE_CONFIG_CONTENT="$CFG"
+  )
+fi
+load_container_env
+
+# 加障碍的分支（environment/env-feedback/rule.py 存在）：障碍由容器外的执行器加，规则不进容器。
+# 执行器和评测同时启动，按容器的 compose project 认出这些分支，在模型写出交付物后改坏文件；评测结束时一并结束。
+# 执行器的输出放在评测输出目录的同级（<输出目录>.disturb/），不能放在它的里面：
+# BenchFlow 见到 jobs-dir 已存在时就不再建 <时间戳>/ 这一层，样本会直接写进这个目录。
+DISTURB_BRANCHES=()
+for id in "${TASK_IDS[@]}"; do
+  [ -f "$STAGE_ROOT/$id/environment/env-feedback/rule.py" ] && DISTURB_BRANCHES+=("$id")
+done
+DISTURBER_PID=""
+if [ "${#DISTURB_BRANCHES[@]}" -gt 0 ]; then
+  REPO_ROOT="$(cd ../.. && pwd -P)"
+  python3 -B "$REPO_ROOT/env_interface/runtime/distorber.py" \
+    "$STAGE_ROOT" "$RUN_OUTPUT.disturb" "${DISTURB_BRANCHES[@]}" &
+  DISTURBER_PID=$!
+fi
+
+skillsbench/.venv/bin/bench eval run --sandbox docker \
+  --tasks-dir "$STAGE_ROOT" \
+  "${AGENT_ARGS[@]}" \
+  --agent-env HTTP_PROXY="$HTTP_PROXY" \
+  --agent-env HTTPS_PROXY="$HTTPS_PROXY" \
+  --agent-env ALL_PROXY="$ALL_PROXY" \
+  --agent-env http_proxy="$http_proxy" \
+  --agent-env https_proxy="$https_proxy" \
+  --agent-env all_proxy="$all_proxy" \
+  --agent-env PIP_INDEX_URL="$PIP_INDEX_URL" \
+  --agent-env PIP_TRUSTED_HOST="$PIP_TRUSTED_HOST" \
+  --agent-env UV_INDEX_URL="$UV_INDEX_URL" \
+  --agent-env UV_INSECURE_HOST="$UV_INSECURE_HOST" \
+  --agent-env NO_PROXY="$NO_PROXY" \
+  --agent-env no_proxy="$no_proxy" \
+  --skill-mode "$SKILL_MODE" --usage-tracking off \
+  --sandbox-setup-timeout "$SANDBOX_SETUP_TIMEOUT" \
+  --concurrency "$TASK_CONCURRENCY" --build-concurrency "$BUILD_CONCURRENCY" \
+  "${INCLUDE_ARGS[@]}" --jobs-dir "$RUN_OUTPUT"
+EVAL_STATUS=$?
+# 评测结束：所有题目容器都已退出。执行器的结束放在 cleanup 里，正常退出和被中断走同一处。
+exit "$EVAL_STATUS"

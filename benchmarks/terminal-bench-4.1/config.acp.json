@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-v4.1-flash-workbuddy",
+  "api_key_env": "CLI_PROXY_API_KEY",
+  "output_tokens": 32768,
+  "acp_message_limit": 16777216,
+  "base_url": "${network.model_relay_url}",
+  "container_proxy": "${network.container_proxy}",
+  "pypi_mirror": "https://pypi.tuna.tsinghua.edu.cn/simple",
+  "codex": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "context_window": 131072,
+    "compaction": false
+  }
+}

@@ -1,0 +1,146 @@
+# 模型条目用于展示评测原有的运行档位；运行前按自己的模型服务核对标识、端点和预算。
+# 请先复制为 llm.yaml，再编辑副本；凭据只在根目录 .env 中填写。
+# ============================================================
+# 模型配置
+# ============================================================
+models:
+  glm-5.3-flash-bigmodel:
+    provider: openai
+    base_url: &proxy_base_url https://example.invalid/v1
+    model: glm-5.3-flash-bigmodel
+    api_key_env: &proxy_key BENCH_MODEL_API_KEY
+    reasoning_effort: high
+    thinking: enabled
+    max_tokens: 16384
+    context_window: 131072
+
+  glm-5.3-flash-ark:
+    provider: openai
+    base_url: *proxy_base_url
+    model: glm-5.3-flash-ark
+    api_key_env: *proxy_key
+    reasoning_effort: high
+    thinking: enabled
+    max_tokens: 16384
+    context_window: 131072
+
+  glm-5.3-flash-ark1:
+    provider: openai
+    base_url: *proxy_base_url
+    model: glm-5.3-flash-ark1
+    api_key_env: *proxy_key
+    reasoning_effort: high
+    thinking: enabled
+    max_tokens: 16384
+    context_window: 131072
+
+  glm-5.3-flash-workbuddy:
+    provider: openai
+    base_url: *proxy_base_url
+    model: glm-5.3-flash-workbuddy
+    api_key_env: *proxy_key
+    reasoning_effort: high
+    thinking: enabled
+    max_tokens: 50000
+    context_window: 250000
+
+  deepseek-v4.1-flash-ark:
+    provider: openai
+    base_url: *proxy_base_url
+    model: deepseek-v4.1-flash-ark
+    api_key_env: *proxy_key
+    reasoning_effort: medium
+    max_tokens: 16384
+    context_window: 131072
+
+  deepseek-v4.1-flash-ark1:
+    provider: openai
+    base_url: *proxy_base_url
+    model: deepseek-v4.1-flash-ark1-anthropic
+    api_key_env: *proxy_key
+    reasoning_effort: high
+    max_tokens: 128000
+    context_window: 328000
+
+  deepseek-v4.1-flash-workbuddy:
+    provider: openai
+    base_url: *proxy_base_url
+    model: deepseek-v4.1-flash-workbuddy
+    api_key_env: *proxy_key
+    reasoning_effort: high
+    max_tokens: 128000
+    context_window: 328000
+
+  gpt-6.2-sol:
+    provider: openai
+    base_url: https://example.invalid/v1
+    model: gpt-6.2-sol
+    api_key_env: JUDGE_GATEWAY_API_KEY
+    reasoning_effort: medium
+    max_tokens: 16384
+
+  gpt-6.2-sol-high:
+    provider: openai
+    base_url: https://example.invalid/v1
+    model: gpt-6.2-sol
+    api_key_env: CODEX_API_KEY
+    reasoning_effort: high
+    max_tokens: 50000
+    context_window: 500000
+
+  gpt-6.2-astra-high:
+    provider: openai
+    base_url: https://example.invalid/v1
+    model: gpt-6.2-astra
+    api_key_env: CODEX_API_KEY
+    reasoning_effort: high
+    max_tokens: 50000
+    context_window: 272000
+
+# ============================================================
+# 项目内角色网关
+# ============================================================
+# The gateway keeps role routes and request authentication in this project.
+# Its judge upstream is configured below; the route, model and role policy
+# remain owned by opencode-eval.
+gateway:
+  host: 127.0.0.1
+  port: 18817
+  routes:
+    judge:
+      path: /judge/v1
+      model: deepseek-v4.1-flash-workbuddy
+      api_key_env: JUDGE_GATEWAY_API_KEY
+      upstream_base_url: https://example.invalid/v1
+      upstream_api_key_env: BENCH_MODEL_API_KEY
+
+baseline_execution:
+  attempts: 1
+  workers: 2
+
+# Terminal-Bench 题包和执行框架没有指定预算时使用，不代表模型的最大容量。
+terminal_bench_defaults:
+  output_tokens: 32768
+  context_window: 131072
+
+# ============================================================
+# 角色默认配置
+# ============================================================
+baseline_solver:
+  default: glm-5.3-flash-ark1
+
+mobile_solver:
+  default: glm-5.3-flash-bigmodel
+
+workbuddy_solver:
+  default: deepseek-v4.1-flash-workbuddy
+
+workbuddy_judge:
+  default: deepseek-v4.1-flash-workbuddy
+
+# SWE-Bench Pro v2 的 DeepSeek Harness 和 OpenCode 共用此角色。
+swebench_solver:
+  default: deepseek-v4.1-flash-workbuddy
+
+jobbench_judge:
+  default: deepseek-v4.1-flash-ark

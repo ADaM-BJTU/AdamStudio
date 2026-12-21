@@ -1,0 +1,14 @@
+{
+  "id": "RSI-TB21-v1",
+  "benchmark": "terminal-bench-2.1",
+  "pairs": [
+    {"task": "cancel-async-tasks", "branch": "cancel-async-tasks-hard-suite-v2.1-r3-initial", "group": "difference"},
+    {"task": "db-wal-recovery", "branch": "db-wal-recovery-hard-suite-v2.1-r3-initial", "group": "difference"},
+    {"task": "extract-elf", "branch": "extract-elf-hard-suite-v2.1-initial", "group": "difference"},
+    {"task": "nginx-request-logging", "branch": "nginx-request-logging-hard-suite-v2.1-interaction", "group": "difference"},
+    {"task": "cobol-modernization", "branch": "cobol-modernization-hard-suite-v2.1-combined", "group": "difference"},
+    {"task": "constraints-scheduling", "branch": "constraints-scheduling-hard-suite-v2.1-interaction", "group": "control"},
+    {"task": "multi-source-data-merger", "branch": "multi-source-data-merger-hard-suite-v2.1-combined", "group": "control"},
+    {"task": "portfolio-optimization", "branch": "portfolio-optimization-hard-suite-v2.1-initial", "group": "control"}
+  ]
+}

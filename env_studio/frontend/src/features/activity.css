@@ -1,0 +1,110 @@
+/* 普通调用沿消息左侧的连续细线排列，缩进只表示实际的分支或失败。 */
+.turn-activity { color: #62656b; font-size: 13px; }
+.turn-activity > summary { gap: 10px; min-height: 32px; }
+.turn-activity > summary small { font-size: 12px; font-weight: 400; }
+.activity-log { padding: 0; margin: 2px 0 8px; list-style: none; --track: #d8dade; }
+.path-step { position: relative; padding-left: 27px; min-height: 32px; }
+.path-step:not(:last-child)::before { content: ''; position: absolute; top: 16px; bottom: -16px; left: 6.5px; border-left: 1px solid var(--track); }
+.path-step::after { content: ''; position: absolute; left: 4px; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: #b9bbc0; box-shadow: 0 0 0 3px var(--paper); }
+.path-step[data-live]::after { background: #4785ff; animation: node-light 1.8s ease-in-out infinite alternate; }
+@keyframes node-light { to { box-shadow: 0 0 0 4px #4485ff22; } }
+.path-step[data-branch] { padding-left: 44px; }
+.path-step[data-branch]::after { left: 21px; }
+.path-step[data-branch] > :first-child::before { content: ''; position: absolute; top: 0; left: 7px; width: 16px; height: 15px; border: 1px solid var(--track); border-width: 0 0 1px 1px; border-bottom-left-radius: 14px; }
+.path-mark { position: absolute; top: 9px; left: 0; display: grid; place-items: center; width: 14px; height: 14px; color: #696e76; border-radius: 50%; background: var(--paper); }
+.path-mark svg { width: 13px; height: 13px; }
+.path-step:has(> .path-mark)::after { display: none; }
+.path-step[data-branch] > .path-mark { left: 17px; }
+.path-step[data-branch] > .path-mark::before { left: -10px; top: -10px; width: 10px; height: 16px; border-style: dashed; }
+.path-step[data-failed] > .path-mark { color: var(--red); }
+.turn-activity > summary .path-running { color: #3068c8; }
+.path-line, .path-step .shell-head, .path-step .reasoning > summary { display: flex; gap: 7px; align-items: center; justify-content: start; min-height: 32px; padding: 2px 0; text-align: left; color: inherit; font-size: 13px; width: 100%; }
+.path-line:disabled { opacity: 1; }
+.path-line:not(:disabled):hover, .path-step .shell-head:not(:disabled):hover, .path-step .reasoning > summary:hover { color: var(--ink); background: transparent; }
+.path-line > span:first-child { flex: none; }
+.path-line > span:nth-child(2), .path-files span, .run-step-head > span, .run-heading > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path-line small, .path-step .shell-meta { margin-left: auto; font-size: 11.5px; font-variant-numeric: tabular-nums; flex: none; color: var(--subtle); }
+.path-step .shell-card { background: none; border: 0; border-radius: 0; }
+.path-step .shell-head { background: none; }
+.path-step .shell-icon, .path-step .shell-chev { display: none; }
+.path-step .shell-title { font-weight: 400; color: inherit; }
+.path-step .shell-drawer { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin: 3px 0 6px; }
+.path-step .reasoning > summary { width: fit-content; }
+/* 还只有一段思考时，外层就是它的展开入口。 */
+.path-step[data-only] .reasoning[open] > summary, .path-step[data-only]::after { display: none; }
+.path-step[data-only] { padding-left: 0; min-height: 0; }
+.path-step .reasoning > p { margin: 0 0 7px; padding: 5px 10px; border: 0; font-size: 12.5px; }
+.path-files { display: flex; gap: 5px; padding: 2px 0 7px; flex-wrap: wrap; }
+.path-files button { flex: 0 1 auto; height: 25px; gap: 5px; padding: 0 9px; max-width: 100%; background: var(--solid); border: 1px solid var(--line); border-radius: 14px; font-size: 12px; box-shadow: 0 1px 2px #24242e09; }
+.path-files svg { color: #447a99; width: 12px; height: 12px; }
+.path-files .path-more { background: none; border-color: transparent; box-shadow: none; }
+.path-files button:hover, .path-files button[aria-expanded=true] { background: #edf4ff; color: #225da8; }
+.path-output, .run-result details pre { margin: 3px 0 8px; padding: 9px 11px; border-radius: 8px; background: #f1f2f4; color: var(--text); max-height: 172px; overflow: auto; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.path-step[data-live] .think-label, .path-step[data-live] .shell-title, .run-step[data-live] .run-step-head span { background: linear-gradient(105deg,#494c54 35%,#a3acbb 48%,#494c54 62%); background-size: 250% 100%; background-clip: text; color: transparent; animation: shimmer 2.6s linear infinite; }
+.path-step[data-live] > :first-child, .path-files button { animation: path-appear .27s var(--ease); }
+@keyframes path-appear { from { opacity: .25; filter: blur(2px); translate: 0 4px; } }
+
+/* 一轮共用一个面板，每项结果直接排在对应的操作下方。 */
+.studio-run, .guide-card, .permission, .assistant .question-card { --tone: #1b724b; --wash: #eaf7f0; margin: 8px 0 15px; color: var(--ink); background: var(--solid); border: 1px solid #e4e5e8; border-radius: 18px; box-shadow: 0 2px 4px #14142105, 0 7px 18px #14142108; }
+.studio-run[data-state=waiting], .permission, .assistant .question-card { --tone: #995516; --wash: #fdf0da; }
+.studio-run[data-state=stopped] { --tone: #64666d; --wash: #f1f1f2; }
+.studio-run[data-state=running] { --tone: #275eae; --wash: #ebf2ff; }
+.studio-run[data-state=failed] { --tone: #b43431; --wash: #fff0ee; }
+.run-heading, .run-step-head, .permission-head { display: flex; width: 100%; align-items: center; justify-content: start; gap: 9px; text-align: left; }
+.run-heading { min-height: 52px; padding: 12px 15px; font-size: 14px; font-weight: 620; border-radius: 17px; }
+.run-heading > svg { width: 15px; height: 15px; color: var(--muted); }
+.run-heading > img { flex: none; }
+.run-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; font-size: 12px; line-height: 1.45; color: var(--tone); background: var(--wash); font-weight: 540; white-space: nowrap; }
+.run-badge::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: currentColor; }
+.run-content { padding: 0 14px 10px; font-size: 13px; }
+.run-step { border-top: 1px solid var(--line); }
+.run-step-head { min-height: 40px; padding: 7px 4px; border-radius: 8px; font-size: 13px; font-weight: 560; }
+.run-step-head:disabled { opacity: 1; cursor: default; }
+.run-step-head:enabled:hover { background: var(--hover); }
+.run-step-head small { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.run-step-head[aria-expanded=false] .chev { transform: rotate(-90deg); }
+.run-icon { width: 22px; height: 22px; flex: none; display: grid; place-items: center; color: var(--text); background: var(--pane); border-radius: 6px; }
+.run-icon svg { width: 14px; height: 14px; }
+.run-step[data-failed] :is(.run-icon, .run-step-head small) { color: var(--red); }
+.run-step[data-failed] .run-icon { background: var(--red-soft); }
+.run-result { padding: 0 4px 10px; min-width: 0; overflow-wrap: anywhere; }
+.run-result > p, .run-result > details { margin: 0 0 0 31px; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; }
+.run-result > details > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: 12px; line-height: 24px; }
+.run-result > .run-error { color: var(--red); }
+.run-footer { padding: 8px 4px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.run-result > :is(.tool-card,.traj-strip,.review) { margin: 0; border: 0; padding: 0; border-radius: 0; box-shadow: none; }
+.run-result > .tool-card > :is(.tool-card-head,.mini-list,.score-hero,.score-rows,.score-filters,.score-foot) { padding-inline: 4px; }
+.run-result .mini-row { padding-inline: 6px; }
+.run-content .decision-card > .review-title { font-size: 14px; }
+.run-content .signal-dot { background: var(--tone); box-shadow: none; }
+.run-content .review-head { flex-wrap: wrap; }
+.permission { padding: 14px; font-size: 13px; }
+.permission-head > svg { color: var(--tone); }
+.permission-target { display: grid; gap: 4px; margin-block: 10px; padding: 10px 12px; background: var(--wash); border-radius: 10px; }
+.permission-target code { color: var(--ink); white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; max-height: 140px; }
+.permission .permission-hint { font-size: 12px; margin: 8px 0; color: var(--muted); }
+.permission .actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; margin-top: 10px; }
+.permission .actions .btn, .studio-run .actions .btn { height: 32px; font-size: 12.5px; padding-inline: 11px; border-radius: 9px; }
+.assistant :is(.permission,.studio-run,.question-card) .btn.primary:not(:disabled) { color: white; background: #161619; box-shadow: none; }
+.assistant :is(.permission,.studio-run,.question-card) .btn.primary:not(:disabled):hover { background: #353539; }
+.assistant .question-card .ask-kicker { padding: 3px 8px; border-radius: 6px; background: var(--wash); color: var(--tone); }
+.assistant .ask-kicker > i { background: currentColor; border-radius: 2px; }
+@container assistant (max-width: 370px) {
+  .run-content { padding-inline: 10px; }
+  .run-heading { padding-inline: 11px; gap: 6px; }
+  .run-content .review .actions { flex-wrap: wrap; }
+}
+
+.guide-trigger { gap: inherit; font: inherit; border-radius: 6px; }
+.guide-trigger:hover, .guide-welcome:hover { color: var(--vermilion); }
+.guide-welcome { margin: 17px auto 0; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.guide-welcome svg { width: 14px; }
+.guide-card { width: 100%; padding: 14px; gap: 12px; text-align: left; justify-content: start; }
+.guide-card:hover { border-color: #b2b8c4; }
+.guide-card span { flex: 1; display: grid; gap: 2px; font-size: 14px; }
+.guide-card small { color: var(--muted); font-weight: 400; }
+.guide-card > svg:first-child { width: 36px; height: 36px; padding: 8px; background: #f0f4ff; color: #3159a2; border-radius: 10px; }
+.guide-dialog { width: min(1040px, 94vw); max-width: none; height: min(738px, 90dvh); max-height: none; background: white; overflow: hidden; border: 0; border-radius: 21px; }
+.guide-dialog > .icon { position: absolute; top: 19px; right: 20px; color: #5a5a61; border-radius: 50%; }
+.guide-dialog > .icon:hover { background: #eeeef1; }
+.guide-dialog iframe { width: 100%; height: 100%; border: none; display: block; }

@@ -1,0 +1,81 @@
+.env
+.env.*
+!/.env.example
+.venv/
+.venvs/
+__pycache__/
+*.egg-info/
+/data/
+/runtime/
+/runs/
+/cache/
+/benchmarks/*/output/
+/benchmarks/*/datasets/
+/benchmarks/*/datasets.extract/
+/benchmarks/*/upstream/
+/benchmarks/*/upstream.extract/
+/benchmarks/*/runtime/
+/benchmarks/*/.venv-*/
+/benchmarks/skillsbench-v1.1/skillsbench/
+/benchmarks/skillsbench-v1.1/skillsbench.extract/
+/benchmarks/workbuddy/*
+!/benchmarks/workbuddy/run.sh
+/site.local.json
+# 执行框架的上游源码与运行时位于 harnesses/<name>/upstream/。
+/harnesses/*/upstream/
+/harnesses/*/bin/
+# 已登记的框架版本快照由管理员生成，不进 Git。
+/harnesses/*/registry/
+# 临时：旧位置保留为符号链接，待仍在使用旧路径的运行结束后删除。
+/opencode2
+/deepseek-harness
+/codex-acp
+
+# 个人配置、工作区状态和本地构建产物。公开仓库只分发空白配置模板。
+/env_studio/opencode.json
+/envscaler/shared/llm.yaml
+/benchmarks/.studio-registered/
+/benchmarks/*/task-packages/branches/
+/benchmarks/*/cache/
+/benchmarks/*/.download/
+/benchmarks/swe-bench-pro-v2/task-packages/
+# 各评测自己的题包、分支记录和验收记录留在本机；随包发布的题包定义不受影响。
+/benchmarks/terminal-bench-4.1/task-packages/
+/benchmarks/terminal-bench-2.1/task-packages/validation/
+/benchmarks/terminal-bench-2.1/task-packages/tests/
+/benchmarks/terminal-bench-2.1/task-packages/VALIDATION*.md
+/benchmarks/terminal-bench-2.1/task-packages/任务*.md
+# 内部实验用的批次脚本、重跑清单和分析记录只留在本机。
+/benchmarks/terminal-bench-2.1/scripts/run-v21-*.py
+/benchmarks/terminal-bench-2.1/scripts/resume-v21-*.py
+/benchmarks/terminal-bench-2.1/scripts/summarize-v21-*.py
+/benchmarks/terminal-bench-2.1/scripts/v21_*.py
+/benchmarks/terminal-bench-2.1/scripts/diagnose-codex-tools.py
+/benchmarks/terminal-bench-2.1/rerun-*.txt
+/benchmarks/terminal-bench-4.1/scripts/run_pass3.py
+/benchmarks/terminal-bench-4.1/scripts/run_glm_pass3_20.py
+/benchmarks/swe-bench-pro-v2/HARD51-analysis.md
+# 接入执行框架的指南还在编写，写完再随包发布。
+/.opencode/skills/connect-harness/
+# 收到的接入包原件留在本机。
+/*.zip
+# 本机设置（地址、代理、网段）从模板复制而来，不进 Git。
+/configs/machine.toml
+# 本机的模型单价（只在这台机器的网关上有的别名）叠在 configs/pricing.yaml 之上，不进 Git。
+/configs/pricing.local.yaml
+# Docker 引擎的配置由 scripts/docker-local.sh 按本机设置生成，是本机产物。
+/configs/docker-daemon.json
+/configs/docker-daemon-benchmark.json
+/output/
+/dist/
+/.claude/
+/.zcode/
+/.idea/
+/.vscode/
+node_modules/
+*.log
+*.pid
+*.pem
+*.key
+*.pyc
+.DS_Store

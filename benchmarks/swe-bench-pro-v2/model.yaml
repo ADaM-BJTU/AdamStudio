@@ -1,0 +1,9 @@
+# Harbor 让这两个服务共享同一离线网络；回环端口只通往本次评测的模型。
+services:
+  model:
+    image: alpine/socat:1.8.0.3
+    volumes:
+      - "${SWE_MODEL_SOCKET}:/model.sock:ro"
+    command: ["TCP4-LISTEN:8317,bind=127.0.0.1,reuseaddr,fork", "UNIX-CONNECT:/model.sock"]
+  main:
+    depends_on: [model]

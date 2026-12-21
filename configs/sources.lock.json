@@ -1,0 +1,14 @@
+{
+  "jobbench": {"repository": "Job-Bench/job-bench-eval", "commit": "660b33a86ed032559df0b2fdc1ad38cf7ceb83f3", "dataset": "JobBench/job-bench", "dataset_revision": "d43a66575635da0d3f6cb9a20976dc1a60f3ffc9"},
+  "skillsbench": {"repository": "benchflow-ai/skillsbench", "ref": "v1.1", "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af"},
+  "terminal20": {"repository": "harbor-framework/terminal-bench-2", "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6"},
+  "terminal41": {"dataset": "terminal-bench/terminal-bench@5", "version": "4.1.0", "revision": 5},
+  "terminal21": {"repository": "harbor-framework/terminal-bench-2-1", "commit": "12b7565679ce5006230b820666353673a133db93"},
+  "swepro2": {"repository": "scaleapi/SWE-bench_Pro-os", "commit": "66f92766bba642462d4bbe5479e83f91f9211862"},
+  "gdpval": {"dataset": "openai/gdpval", "dataset_revision": "11e7900cdcac61bc4daf59e65feb238acda98fbf"},
+  "livecodebench": {"repository": "LiveCodeBench/LiveCodeBench", "commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24", "dataset": "livecodebench/code_generation_lite", "dataset_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505", "release": "release_v6"},
+  "mobilegym": {"repository": "Purewhiter/mobilegym", "commit": "5fbd3f34be0e9780ae4b1e9d5089963ddbd05d38", "assets": "data-v0.1.0"},
+  "mobilegym-plusplus": {"repository": "OpenMobile2/MobileGym-plusplus", "commit": "2a5d792f64fecec9b6321f23265a1bddf324fec0", "dataset": "bench_env/benchmark/official.json", "base_assets": "Purewhiter/mobilegym@data-v0.1.0"},
+  "runtimes": {"harbor": "0.22.0", "benchflow": "0.6.3", "workbuddy_harbor": "0.18.0", "opencode": "2.3.0", "mobile_node": "22.22.0", "mobile_playwright": "1.54.0"},
+  "checked_date": "2026-11-18"
+}

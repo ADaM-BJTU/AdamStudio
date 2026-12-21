@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "repo": "https://github.com/zapier/AutomationBench",
+    "version": "1.5.0.1",
+    "commit": "e1d85becb7390225abee492e154712c9a2566098",
+    "path": "upstream",
+    "license": "MIT"
+  },
+  "case_set": {
+    "source": "EditKit-环境编辑器接入包-50题-v1.0.zip 中的 AutomationBench 部分（kit/）",
+    "tasks": 30,
+    "domains": ["sales", "marketing", "operations", "support", "finance", "hr"],
+    "presets": ["control", "S", "T", "I"]
+  },
+  "budget": {
+    "max_turns": 50,
+    "unit": "model_turns",
+    "source": "每题案例 JSON 的 budget.limit（EditKit 1.0）"
+  },
+  "runtime": {
+    "python_env": ".venv-ab",
+    "dependencies": "upstream/uv.lock",
+    "model": "沿用项目配置 envscaler/shared/llm.yaml 的 workbuddy_solver（本文件不写死模型与凭据）"
+  }
+}

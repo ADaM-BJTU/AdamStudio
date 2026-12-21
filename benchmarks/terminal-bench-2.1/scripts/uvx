@@ -1,0 +1,4 @@
+#!/bin/sh
+# Terminal-Bench tasks invoke uvx; use the benchmark's preinstalled uv binary.
+export UV_PYTHON_INSTALL_DIR=/opt/tb21-cache/verifier-python
+exec /usr/local/bin/uv tool run "$@"

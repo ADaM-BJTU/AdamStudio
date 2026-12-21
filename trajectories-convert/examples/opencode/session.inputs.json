@@ -1,0 +1,47 @@
+{
+  "requests": [
+    {
+      "snapshot": "first"
+    }
+  ],
+  "snapshots": {
+    "first": {
+      "system": [
+        {
+          "content": "你是一个助手，使用工具完成任务并用中文回答。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "Read a UTF-8 text file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "capture_screen",
+            "description": "Capture the current screen.",
+            "parameters": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

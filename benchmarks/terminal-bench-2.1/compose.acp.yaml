@@ -1,0 +1,40 @@
+# Only runtime code and caches are mounted; task tests remain Harbor managed.
+services:
+  main:
+    environment:
+      HTTP_PROXY: "__TB21_DOWNLOAD_PROXY__"
+      HTTPS_PROXY: "__TB21_DOWNLOAD_PROXY__"
+      http_proxy: "__TB21_DOWNLOAD_PROXY__"
+      https_proxy: "__TB21_DOWNLOAD_PROXY__"
+      ALL_PROXY: ""
+      all_proxy: ""
+      NO_PROXY: "__TB21_NO_PROXY__"
+      no_proxy: "__TB21_NO_PROXY__"
+      TB21_CACHE_ROOT: /opt/tb21-cache
+      TB21_VERIFIER_PYTHON: "__TB21_ACP_PYTHON__"
+      UV_CACHE_DIR: /opt/tb21-cache/uv-cache
+      # uv needs its management parent (including .temp), not a single
+      # read-only Python installation. ACP still uses runtime/ read-only.
+      UV_PYTHON_INSTALL_DIR: /opt/tb21-cache/verifier-python
+      TB21_UV_VERSION: "__TB21_UV_VERSION__"
+      # General Python packages use TUNA directly; keep CPU-only torch wheels.
+      PIP_INDEX_URL: "__TB21_PYPI_INDEX__"
+      PIP_EXTRA_INDEX_URL: ""
+      UV_INDEX_URL: "__TB21_PYPI_INDEX__"
+      UV_EXTRA_INDEX_URL: ""
+      TB21_BULLSEYE_SNAPSHOT: "__TB21_BULLSEYE_SNAPSHOT__"
+      TB21_BULLSEYE_SNAPSHOT_BASE: "__TB21_BULLSEYE_SNAPSHOT_BASE__"
+      TB21_APT_MIRROR: "__TB21_APT_MIRROR__"
+      TB21_APT_SECURITY_MIRROR: "__TB21_APT_SECURITY_MIRROR__"
+      TB21_UBUNTU_MIRROR: "__TB21_UBUNTU_MIRROR__"
+      PATH: "/opt/tb21/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+__TB21_HARNESS_MOUNTS__
+      # ACP python is an absolute symlink into uv-python; mount its common
+      # runtime parent once so the interpreter target remains visible.
+      - "__TB21_RUNTIME_ROOT__:__TB21_RUNTIME_ROOT__:ro"
+      - "__TB21_BENCH_ROOT__/scripts:/opt/tb21/scripts:ro"
+      - "__TB21_BENCH_ROOT__/scripts/uvx:/opt/tb21/bin/uvx:ro"
+      - "__TB21_UV__:/usr/local/bin/uv:ro"
+      - "__TB21_BENCH_ROOT__/cache:/opt/tb21-cache"

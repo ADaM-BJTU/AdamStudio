@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>助手能力一览 · Adam Studio</title>
+<link rel="stylesheet" href="/src/fonts.css">
+<style>
+:root{--ink:#191a1e;--muted:#656872;--border:#e6e7eb;--accent:#c93e28;--paper:#f6f6f7;--radius:14px;--ease:cubic-bezier(.2,.7,.25,1);font:14px/1.55 var(--ui-font);color:var(--ink);background:white}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0}button:focus-visible{outline:2px solid #4580e6;outline-offset:-2px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body{height:100dvh;display:grid;grid-template:66px minmax(0,1fr)/minmax(203px,23%) minmax(0,1fr);max-width:1320px;margin:auto}
+header{grid-column:1/-1;display:flex;align-items:center;padding:0 68px 0 24px;gap:12px;border-bottom:1px solid var(--border)}header svg{width:28px;height:28px}h1{font-size:17px;font-weight:650;letter-spacing:-.3px}header span{font-size:12px;color:var(--muted);margin-left:auto}
+nav{background:#fafafb;border-right:1px solid var(--border);overflow-y:auto;padding:10px 13px 12px 24px;scrollbar-width:thin}nav h2{font-size:12px;font-weight:550;letter-spacing:.07em;color:#696c76;padding:5px 8px}nav h2:not(:first-child){margin-top:8px}nav button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border-radius:9px;font-size:13.5px;text-align:left;transition:background .15s}nav button svg{color:#666a73;width:16px}nav button:hover{background:#eeeef0}nav button[aria-current]{background:#eaeaec;font-weight:600}nav button[aria-current] svg{color:var(--accent)}
+main{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:25px 30px 21px;gap:17px}section>div{display:flex;align-items:center;gap:12px;margin-bottom:9px}section h2{font-size:23px;letter-spacing:-.6px;line-height:1.3}#mode{color:#595e67;font-size:12px;background:#f1f2f4;border-radius:6px;padding:3px 8px}#summary{line-height:1.75;color:#50535b;max-width:48em}figure{position:relative;min-height:0;display:flex;justify-content:center;align-items:center;background:var(--paper);border-radius:var(--radius);border:1px solid #ebebed;overflow:hidden}figure button{width:100%;height:100%;padding:16px 30px;cursor:zoom-in;display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}figure img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 1px 2px #12142008,0 6px 20px #1214200a;object-fit:contain}figure svg{position:absolute;bottom:12px;right:12px;color:#6a707a}figure.zoom button{display:block;overflow:auto;cursor:zoom-out}figure.zoom img{max-height:none;width:min(100%,720px)}figure.zoom svg{display:none}figure img.show{animation:appear .25s var(--ease)}@keyframes appear{from{opacity:.4;transform:translateY(4px)}}
+footer{display:flex;align-items:center;gap:18px;justify-content:space-between}footer small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}#example{font-size:14px;line-height:1.65;text-wrap:pretty}footer button{display:flex;gap:7px;align-items:center;flex:none;background:var(--ink);color:white;border-radius:10px;font-size:13px;font-weight:550;padding:10px 14px;transition:background .16s}footer button:hover{background:#383942}footer button:active{scale:.98}
+@media(max-height:680px){body{grid-template-rows:58px minmax(0,1fr)}main{padding:16px 22px;gap:12px}section h2{font-size:20px}nav button{padding-block:6px}figure button{padding:10px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M23 13 17 3Q14 -1 11 5L2 23Q1 27 5 25L20 17M25 13H12Q9 13 12 16L23 25Q27 28 25 22L23 18"/><circle cx="25" cy="13" r="2.3" fill="#d23c23" stroke="white" stroke-width="1"/></svg>
+  <h1>助手能力一览</h1><span>界面实拍 · 订单汇总示例数据</span>
+</header>
+<nav aria-label="按任务选择能力"></nav>
+<main>
+  <section aria-live="polite"><div><h2></h2><span id="mode"></span></div><p id="summary"></p></section>
+  <figure><button aria-label="放大或还原截图" aria-pressed="false"><img alt=""><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button></figure>
+  <footer><div><small>可以这样问</small><p id="example"></p></div><button id="use"><span>填入对话框</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></footer>
+</main>
+<script>
+const groups = [
+  ['了解任务', [
+    ['task','解读题目','本题','读懂任务目标、初始数据和公开验收条件。也可以追问哪些参数能调，哪些限制来自评分规则。','用中文解释这道题要交付什么，公开的验收标准是什么？','M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4'],
+    ['catalog','浏览评测与框架','总览','列出已接入的评测、题量和运行状态。指定评测后，还能查执行框架、模型、可用预算和支持的操作。','列出项目里的评测和题量，哪些可以直接跑，分别支持哪些执行框架？','M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z'],
+    ['question','澄清实验目标','全部模式','有多个合理方向时，助手可以把选择列成问题。你可以选一个方向、补充要求，或跳过让助手判断。','我想让题目更难，先问我想改变哪种条件，再给建议。','M20 5v12H9l-5 4V5zM9 9h6m-6 4h3']
+  ]],
+  ['设计实验', [
+    ['patch','调整任务参数','本题','对照修改前后的值，检查是否改变评分口径。点“应用到草稿”才会生效，不会改写原题。','只改一个参数，减少题面提示，但保留评分标准。给我一张对比卡。','M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z'],
+    ['create','保存实验分支','本题','把已调整的草稿另存为分支。先看已有分支，输入新名称并确认，之后就能与原题对照。','先列出这道题的现有分支，再把当前草稿保存成一个独立分支。','M6 3v12m0 0c0-6 12 0 12-8M3 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],
+    ['suite','整理题集','总览 / 本题','按任务挑选原题和分支。核对配置后，进入评测中心增减题目或另存题集，方便重复实验。','把刚保存的分支加入对照题集，给我看题单和预算。','M4 6l2 2 3-4M4 13l2 2 3-4M13 6h8m-8 7h8M4 20h17'],
+    ['evaluate','准备对照评测','全部模式','在一张卡里核对范围、模型、执行框架、次数、并发和预算。可以先去评测中心检阅，确认启动后才提交，可能产生费用。','原题与当前分支各跑一次，用相同模型和预算，先给我看评测计划。','M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8']
+  ]],
+  ['跟踪与分析', [
+    ['history','跟踪评测进度','总览 / 本题','查看正在运行和已经结束的批次，点记录进入评测中心。从助手启动时，可在对话里接收启动、过半和完成通知。','最近启动的评测跑到哪了？列出进度和已经出分的题数。','M3 12h5l3-8 3 16 3-8h4'],
+    ['results','对比成绩','全部模式','按原题和分支查看原生得分，筛选未通过的题目，再打开完整批次检查每次试验。','对比最近一次评测里的原题和分支成绩，把没有通过的题单独列出来。','M4 20V9m8 11V4m8 16v-7'],
+    ['trajectory','复盘执行轨迹','本题 / 总览','查看历史试次或输入框附加的轨迹。按顺序检查工具调用、结果和失败位置，区分记录能证实的事实与待验证的推测。','读取最近一次未通过的试次轨迹。哪一步开始偏离要求？引用记录说明。','M6 6h10a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h10M2 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0'],
+    ['stop','停止批次','全部模式','指定一个运行中的批次，核对后再确认停止。未开始的题不再派发，正在执行的题会跑完，保留已有成绩。','列出运行中的批次，我选好后再准备停止确认卡。','M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9h6v6H9z']
+  ]],
+  ['构建与协作', [
+    ['connect','构建与接入评测','构建','从零设计题目，或选择项目里已有的题库。助手检查任务包、适配器和评分材料，列出还缺的步骤；符合条件时可确认接入。','检查项目里有哪些尚未接入的题库，告诉我各自还缺哪些材料。','M3 5h7l2 3h9v12H3zM12 11v6m-3-3h6'],
+    ['flow','查资料与执行代码','全部模式','检索项目、阅读文件、修改代码和执行命令。也可按需搜索网络、阅读网页。展开执行过程，点文件名或命令看具体输出。','搜索项目里的数据校验逻辑，读相关文件，再检查汇总结果。','M3 4h18v16H3zM7 9l3 3-3 3m6 0h4'],
+    ['permission','操作授权','全部模式','逐项确认模式会展示待执行的命令、文件修改或联网请求。可拒绝或仅允许本次；“总是允许”会保存相应规则。','先告诉我要执行什么命令，再运行一次只读检查。','M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6'],
+    ['plan','计划与后台任务','全部模式','把多步任务拆成可跟踪的计划。长命令或独立调查可以在后台运行，在“运行时”面板查看任务和输出。执行中还能补充要求。','把这次对照实验分成三个步骤，先核对输入和预算，再准备评测。','M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h4']
+  ]]
+]
+const $ = q => document.querySelector(q)
+const embedded = window.parent !== window
+const names = groups.flatMap(([,items]) => items)
+const buttons = new Map()
+let selected
+function zoom(on) {
+  $('figure').classList.toggle('zoom',on)
+  $('figure button').setAttribute('aria-pressed',String(on))
+  $('figure button').scrollTop = 0
+}
+function show(item) {
+  selected = item
+  const [id,name,mode,summary,example] = item
+  for(const [key,button] of buttons) key===id ? button.setAttribute('aria-current','true') : button.removeAttribute('aria-current')
+  $('section h2').textContent = name
+  $('#mode').textContent = mode
+  $('#summary').textContent = summary
+  $('#example').textContent = example
+  $('#use span').textContent = embedded ? '填入对话框' : '复制问法'
+  const img = $('img')
+  img.alt = name+'的示例界面'
+  img.classList.remove('show')
+  img.onload = () => img.classList.add('show')
+  img.src = id+'.png'
+  zoom(false)
+}
+for(const [group,items] of groups) {
+  const h = document.createElement('h2');h.textContent = group;$('nav').append(h)
+  for(const item of items) {
+    const button = document.createElement('button')
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${item[5]}"/></svg>`
+    button.append(item[1]);button.onclick = () => show(item)
+    $('nav').append(button);buttons.set(item[0],button)
+  }
+}
+$('figure button').onclick = () => zoom(!$('figure').classList.contains('zoom'))
+$('#use').onclick = async () => {
+  if(embedded) parent.postMessage({type:'guide-example',text:selected[4]}, location.origin)
+  else {
+    try { await navigator.clipboard.writeText(selected[4]);$('#use span').textContent='已复制' }
+    catch { const range=document.createRange();range.selectNodeContents($('#example'));getSelection().removeAllRanges();getSelection().addRange(range);$('#use span').textContent='按 Ctrl+C 复制' }
+  }
+}
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') {
+    if($('figure').classList.contains('zoom')) {e.preventDefault(); zoom(false)}
+    else if(embedded) parent.postMessage({type:'guide-close'}, location.origin)
+  }
+  if(e.target.closest('nav') && ['ArrowDown','ArrowUp'].includes(e.key)) {
+    e.preventDefault()
+    const item = names[(names.indexOf(selected)+(e.key==='ArrowDown'?1:-1)+names.length)%names.length]
+    show(item);buttons.get(item[0]).focus()
+  }
+})
+show(names.find(row => row[0]===location.hash.slice(1)) || names[0])
+</script>
+</body>
+</html>

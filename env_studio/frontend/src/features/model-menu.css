@@ -1,0 +1,45 @@
+button.model-trigger {
+  max-width: calc(100% - 75px); min-height: 32px; margin-left: -5px; padding: 3px 7px; gap: 6px;
+  border-radius: 11px; color: var(--text); font-weight: 570; font-size: 13px; white-space: nowrap;
+}
+/* 按内容占宽；这一行放不下时才收缩（模型名省略），不把右边的按钮挤出去。 */
+.model-trigger { flex: 0 1 auto; min-width: 0; }
+.model-trigger > span:not(.emblem) { text-overflow: ellipsis; overflow: hidden; min-width: 0; }
+.model-trigger > svg:last-child { width: 13px; color: var(--muted); }
+.model-trigger small { flex: none; font-size: 12px; }
+.model-trigger:hover, .model-trigger[aria-expanded=true] { background-color: var(--hover); color: var(--ink); }
+.model-trigger:active { box-shadow: inset 0 1px 3px var(--line); }
+.model-trigger:focus-visible, .model-panel button:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent); }
+.composer:has(.model-trigger:focus, .model-panel:focus-within) { border-color: var(--rim); box-shadow: var(--lift); }
+.model-panel, .slash-menu { position: absolute; z-index: 5; left: var(--chat-padding); right: var(--chat-padding); transform-origin: 15% 100%; }
+/* 浮窗的外壳："模型与思考强度"、"上下文用量"两个浮窗和斜杠命令的候选列表（.slash-menu，位置在 assistant.css 里）共用。 */
+.model-panel, .slash-menu {
+  border-radius: 21px; padding: 9px; border: 1px solid var(--rim); color: var(--ink);
+  background: color-mix(in srgb, var(--solid) 93%, transparent); backdrop-filter: blur(25px) saturate(1.2);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 1px #22344a0d, 0 3px 8px #162b4710, 0 16px 40px #18233826;
+}
+.model-item { display: flex; align-items: center; padding: 7px 8px; font-size: 14px; font-weight: 560; gap: 9px; overflow-wrap: anywhere; }
+.model-item > svg { color: var(--accent); stroke-width: 2.3; }
+.emblem { width: 25px; height: 25px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; color: var(--accent); background: var(--tint); }
+.model-trigger .emblem { width: 16px; height: 18px; background: none; }
+.emblem svg { width: 17px; height: 17px; stroke-width: 2.1; }
+.emblem.glm { color: var(--muted); background-color: var(--hover); }
+.emblem.gpt { color: var(--ink); background: var(--hover); }
+.thinking-config { border-top: 1px solid var(--line); padding: 13px 8px 0; margin-top: 6px; }
+.thinking-head, .intensity, .level-labels { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.thinking-head { font-weight: 570; margin-bottom: 7px; }
+.intensity { gap: 7px; color: var(--muted); max-width: 65%; }
+.intensity b { font-weight: 620; color: transparent; background: linear-gradient(105deg, #0c9885, #098ea8 47%, #1970d7); background-clip: text; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.intensity[data-top] b { background-image: linear-gradient(105deg, #5063db, #7854dd 56%, #ad45bf); }
+.intensity svg { width: 15px; }
+.charge { position: relative; height: 44px; border-radius: 30px; touch-action: none; cursor: grab; user-select: none; }
+.charge:active { cursor: grabbing; }
+.charge[aria-disabled=true] { cursor: default; }
+.charge:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.charge canvas { position: absolute; left: -10px; width: calc(100% + 20px); height: 44px; pointer-events: none; }
+.level-labels button { min-width: 0; flex-shrink: 1; font-size: 12px; color: var(--muted); padding: 4px; min-height: 27px; overflow-wrap: anywhere; font-weight: 550; }
+.level-labels button[aria-pressed=true] { color: var(--ink); background: var(--hover); border-radius: 8px; }
+/* 面板底部的一条链接"连接新的模型服务"：去 /connect 页面（给助手连接模型服务），在新标签页里打开。 */
+.model-connect { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 8px 3px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 550; color: var(--muted); text-decoration: none; }
+.model-connect:hover { color: var(--accent); }
+.model-connect svg { width: 13px; margin-left: auto; }

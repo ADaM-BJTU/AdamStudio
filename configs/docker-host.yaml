@@ -1,0 +1,5 @@
+# Linux Docker needs an explicit name for the host-side model gateway.
+services:
+  main:
+    extra_hosts:
+      - host.docker.internal:host-gateway

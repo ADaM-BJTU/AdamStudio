@@ -1,0 +1,5 @@
+/* 固定条件显示说明；按钮仅在正在执行请求时显示等待光标。 */
+.fixed-value{padding:10px;background:#f5f8f2;border-radius:6px;color:#64766a;font-size:13px}
+button:disabled{cursor:not-allowed}
+button.busy:disabled{cursor:wait}
+nav button{margin-bottom:10px}

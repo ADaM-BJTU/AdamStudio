@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "Dimension": {
+      "description": "单个可修改条件（维度）的类型、所属层、值域及依赖/互斥约束。",
+      "properties": {
+        "name": {
+          "description": "维度唯一标识（如 skill / environment_note / input_revision / feedback / goal）。",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "layer": {
+          "default": "initial_state",
+          "description": "所属层：initial_state | interaction | feedback | agent。",
+          "enum": [
+            "initial_state",
+            "interaction",
+            "feedback",
+            "agent"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "type": {
+          "description": "值类型：select | number | integer | string | boolean。",
+          "enum": [
+            "select",
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "default": {
+          "description": "原题基线下的默认取值（如 'bundled' / 'off' / 'full' / 900）。",
+          "title": "Default"
+        },
+        "label": {
+          "default": "",
+          "description": "维度中文名；留空默认取 name。",
+          "title": "Label",
+          "type": "string"
+        },
+        "effect": {
+          "default": "",
+          "description": "修改该维度后环境、输入或判分发生的具体变化。",
+          "title": "Effect",
+          "type": "string"
+        },
+        "options": {
+          "description": "type='select' 时的全部合法候选取值。",
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "数值类型允许的最小值（闭区间）。",
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "数值类型允许的最大值（闭区间）。",
+          "title": "Max"
+        },
+        "requires": {
+          "additionalProperties": true,
+          "description": "前置依赖 `{维度名: 精确值 | 列表 | '前缀*'}`（如 {'feedback': 'disturb*'}）。",
+          "title": "Requires",
+          "type": "object"
+        },
+        "conflicts": {
+          "additionalProperties": true,
+          "description": "互斥约束 `{维度名: 禁止模式}`（如 {'feedback': ['observe', 'sync']}）。",
+          "title": "Conflicts",
+          "type": "object"
+        },
+        "comparable_to_parent": {
+          "default": true,
+          "description": "修改后与父分支/原题是否同口径可比（改 goal 等为 False）。",
+          "title": "Comparable To Parent",
+          "type": "boolean"
+        },
+        "grading_compatibility": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "可选评分兼容等级：A / B / C。",
+          "title": "Grading Compatibility"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "default"
+      ],
+      "title": "Dimension",
+      "type": "object"
+    },
+    "Option": {
+      "description": "select 型维度的单个候选取值。",
+      "properties": {
+        "value": {
+          "description": "实际参数值（如 'bundled'/'removed'、'off'/'misleading'、'disturb-final-3'）。",
+          "title": "Value"
+        },
+        "label": {
+          "default": "",
+          "description": "中文展示名；留空时默认取 str(value)。",
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "该取值的补充行为说明。",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "Preset": {
+      "description": "题目清单中的命名预设组合（如 original / no-skill / hard-final）。",
+      "properties": {
+        "id": {
+          "description": "预设短 ID，用于 `--preset <id>`。",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "description": "预设中文名称；留空默认取 id。",
+          "title": "Label",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "description": "相对 defaults 覆写的维度键值对。",
+          "title": "Params",
+          "type": "object"
+        },
+        "question": {
+          "default": "",
+          "description": "该预设对应的评测问题或研究假设。",
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Preset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "单个任务包的统一协议对象（对应 manifest.json）。",
+  "properties": {
+    "id": {
+      "description": "题目唯一 ID（如 'econ-detrending-correlation'）。",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "description": "任务包版本号。",
+      "title": "Version",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "description": "题目中文标题；留空默认取 id。",
+      "title": "Title",
+      "type": "string"
+    },
+    "difficulty": {
+      "default": "",
+      "description": "难度分级（easy / medium / hard）。",
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "category": {
+      "default": "",
+      "description": "领域分类（如 social-science / natural-science）。",
+      "title": "Category",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "题目的目标任务、输入材料与交付物摘要。",
+      "title": "Description",
+      "type": "string"
+    },
+    "defaults": {
+      "additionalProperties": true,
+      "description": "各维度默认取值字典 `{维度名: 默认值}`。",
+      "title": "Defaults",
+      "type": "object"
+    },
+    "parameters": {
+      "description": "全部可修改维度的 Dimension 列表。",
+      "items": {
+        "$ref": "#/$defs/Dimension"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "presets": {
+      "description": "推荐的命名预设组合列表。",
+      "items": {
+        "$ref": "#/$defs/Preset"
+      },
+      "title": "Presets",
+      "type": "array"
+    },
+    "constraints": {
+      "description": "环境/判分不变量说明列表。",
+      "items": {
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "scoring": {
+      "additionalProperties": true,
+      "description": "评分配置（如 goals 终点排除测试列表、rule 说明）。",
+      "title": "Scoring",
+      "type": "object"
+    },
+    "runtime": {
+      "additionalProperties": true,
+      "description": "运行时路径（source / workdir / data_dir / deliverable / watched）。",
+      "title": "Runtime",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "TaskSpec",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

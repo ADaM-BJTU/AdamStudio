@@ -1,0 +1,123 @@
+# 模型单价表（唯一真源，与具体网关/端点/端口无关）
+#
+# 单位：美元 / 1M tokens（USD per 1,000,000 tokens）
+# 字段：
+#   input       : 未命中缓存的输入 token 单价（uncached input）
+#   cache_read  : 缓存读取 token 单价（cache hit）
+#   cache_write : 缓存写入 token 单价（无独立写入费的模型为 0.0）
+#   output      : 输出 token 单价（含 reasoning / thought tokens）
+#
+# 匹配优先级：
+#   1. models 精确匹配（自动去除 provider 前缀，如 "deepseek-official/xxx" -> "xxx"）
+#   2. prefixes 最长前缀匹配（适配不同渠道后缀，如 -workbuddy / -ark1 / -bigmodel）
+#   3. 未命中时 cost_usd 返回 null，绝不静默返回 0.0
+#
+# 本机的别名单价不写进这个文件：另建 configs/pricing.local.yaml（不进 Git，写法同本文件），
+# 加载时叠在本文件之上，同名条目以它为准。本文件只记官方模型的价格、随版本更新；在本机改它，更新时容易和新版冲突。
+#
+# 价格口径（2026-12 官方标准价，USD / 1M tokens）：
+#   - DeepSeek-V4.1-Flash / V4-Pro 采用官方 Peak 标准价（Off-Peak 为 50% 折扣）
+#   - GLM-5.3 系列采用 Z.ai / BigModel 官方按量标准价
+#   - GPT-6.2 Sol / Astra 采用 OpenAI Standard 标准价（GPT-6.2 Sol 已与 Harbor 账单校验至小数点后 7 位一致）
+#   - Claude 5.5 / 4.x 采用 Anthropic 标准价（cache_write 按 5 分钟 TTL 1.25x）
+
+currency: USD
+unit: per_1m_tokens
+
+# 精确登记：模型名在网关上是个别名、从名字看不出对应哪个官方模型时，按它实际对应的官方模型计价，来源写在注释里。
+models:
+  # deepseek-flash 是网关上的别名，对应 DeepSeek-V4.1-Flash（用户确认，2026-12-19），单价同下面的 deepseek-v4.1-flash。
+  deepseek-flash:
+    input: 0.30
+    cache_read: 0.006
+    cache_write: 0.0
+    output: 1.20
+
+prefixes:
+  # DeepSeek V4 系列（官方 Peak 标准价；Off-Peak 减半）
+  deepseek-v4.1-flash:
+    input: 0.30
+    cache_read: 0.006
+    cache_write: 0.0
+    output: 1.20
+  deepseek-v4-1-flash:
+    input: 0.30
+    cache_read: 0.006
+    cache_write: 0.0
+    output: 1.20
+  deepseek-v4-pro:
+    input: 1.32
+    cache_read: 0.044
+    cache_write: 0.0
+    output: 3.96
+
+  # Zhipu GLM-5 系列（Z.ai / BigModel 官方按量价）
+  glm-5.3-flashx:
+    input: 0.37
+    cache_read: 0.075
+    cache_write: 0.0
+    output: 1.25
+  glm-5.3-flash:
+    input: 0.15
+    cache_read: 0.03
+    cache_write: 0.0
+    output: 0.50
+  glm-5.3:
+    input: 1.40
+    cache_read: 0.26
+    cache_write: 0.0
+    output: 4.40
+  glm-5.2:
+    input: 1.40
+    cache_read: 0.26
+    cache_write: 0.0
+    output: 4.40
+  glm-5:
+    input: 1.40
+    cache_read: 0.26
+    cache_write: 0.0
+    output: 4.40
+
+  # OpenAI GPT-6.2 系列（Standard 标准价）
+  gpt-6.2-sol:
+    input: 2.00
+    cache_read: 0.10
+    cache_write: 0.0
+    output: 10.00
+  gpt-6.2-astra:
+    input: 8.00
+    cache_read: 0.40
+    cache_write: 0.0
+    output: 40.00
+
+  # Anthropic Claude 5.5 / 4.x 系列（Standard 标准价，cache_write 为 5m TTL）
+  claude-opus-5-5:
+    input: 4.00
+    cache_read: 0.20
+    cache_write: 5.00
+    output: 20.00
+  claude-opus-5.5:
+    input: 4.00
+    cache_read: 0.20
+    cache_write: 5.00
+    output: 20.00
+  claude-sonnet-5-5:
+    input: 2.00
+    cache_read: 0.10
+    cache_write: 2.50
+    output: 10.00
+  claude-sonnet-5.5:
+    input: 2.00
+    cache_read: 0.10
+    cache_write: 2.50
+    output: 10.00
+  claude-opus-4:
+    input: 5.00
+    cache_read: 0.50
+    cache_write: 6.25
+    output: 25.00
+  claude-sonnet-4:
+    input: 3.00
+    cache_read: 0.30
+    cache_write: 3.75
+    output: 15.00

@@ -1,0 +1,43 @@
+.update-entry { gap: 3px; height: 30px; padding: 0 7px; border-radius: 8px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.update-entry svg { width: 12px; height: 12px; }
+.update-entry:hover { color: var(--ink); background: var(--hover); }
+.eval-sheet.update-center { width: min(510px, 90vw); }
+.update-body { padding: 2px 24px 24px; font-weight: 400; letter-spacing: normal; white-space: normal; font-size: 14px; overflow-wrap: anywhere; }
+.update-version, .update-source, .release-title, .release-title a { display: flex; align-items: center; gap: 7px; }
+.update-version { justify-content: space-between; padding-block: 10px 18px; }
+.update-version > div:first-child { min-width: 0; }
+.update-version h3 { margin: 4px 0 6px; font-size: 25px; line-height: 1.3; letter-spacing: -.5px; color: var(--ink); }
+.update-product { font-size: 13px; font-weight: 550; }
+.update-source, .release-title { font-size: 12px; color: var(--muted); }
+.update-source { flex-wrap: wrap; }
+.update-source svg, .release-title svg { width: 14px; height: 14px; }
+.update-center .check-version { color: #0865db; background: #edf4ff; border: 0; box-shadow: none; border-radius: 22px; padding: 0 15px; height: 38px; }
+.update-center .check-version:hover { background: #e2efff; }
+.update-body > p { font-size: 13px; line-height: 1.75; margin: 6px 0; }
+.update-tip { color: var(--muted); }
+.update-restart { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 4px; }
+.update-restart span { font-size: 13px; color: var(--muted); }
+/* 重启失败的原因带着日志的末尾：保留换行，太长时在框里滚动。 */
+.update-center .error { white-space: pre-wrap; max-height: 200px; overflow: auto; }
+.update-body > small { display: block; margin-top: 16px; font-weight: 400; }
+.update-body > small a { color: inherit; text-underline-offset: 3px; }
+.update-note { color: var(--muted); background: #f4f6f9; padding: 9px 12px; border-radius: 9px; }
+.release-notes { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
+.release-title { margin-bottom: 12px; }
+.release-title b { font-size: 14px; color: var(--ink); }
+.release-title a { gap: 2px; margin-left: auto; text-decoration: none; color: #0865db; }
+.release-title a:hover { text-decoration: underline; }
+.release-notes .formatted-text { font-size: 13px; }
+.liquid-update { flex: none; position: relative; width: 180px; height: 60px; margin-right: -26px; }
+.liquid-update svg { display: block; width: 100%; height: 100%; stroke-width: inherit; pointer-events: none; overflow: visible; }
+.liquid-update button { position: absolute; inset: 9% 21%; border-radius: 40px; }
+.liquid-update .liquid-cancel { inset-inline: 68% 5%; }
+.liquid-update:has(button:active) svg { scale: .97; }
+.liquid-update:has(button:hover) svg { filter: brightness(.98); }
+.liquid-cross { stroke: #262626; }
+.liquid-letters > g { opacity: 0; transform: translateY(14px); filter: blur(5px); transition: opacity .16s, filter .18s, transform .2s; }
+.liquid-update:is([data-state=ready],[data-state=done]) .suffix-e,
+.liquid-update[data-state=done] .suffix-done,
+.liquid-update:is([data-state=fetching],[data-state=applying]) :is(.suffix-i,.suffix-n,.suffix-g) { opacity: 1; transform: none; filter: none; }
+.liquid-letters .suffix-n { transition-delay: 45ms; }
+.liquid-letters :is(.suffix-g,.suffix-done) { transition-delay: 90ms; }

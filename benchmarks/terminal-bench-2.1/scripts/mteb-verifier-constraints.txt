@@ -1,0 +1,4 @@
+# Match the task Dockerfile's torch/vision and transformers versions on CPU.
+torch @ file:///opt/tb21-cache/cpu-wheels/torch-2.7.1+cpu-cp313-cp313-manylinux_2_28_x86_64.whl
+torchvision @ file:///opt/tb21-cache/cpu-wheels/torchvision-0.22.1+cpu-cp313-cp313-manylinux_2_28_x86_64.whl
+transformers==4.48.3

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.access.env
+frontend/node_modules/
+frontend/dist/
+
+# Local tests
+test/
+tests/
+__tests__/
+test_*.py
+*_test.py
+*.test.[cm][jt]s
+*.test.[jt]s
+*.test.[jt]sx
+*.spec.[cm][jt]s
+*.spec.[jt]s
+*.spec.[jt]sx

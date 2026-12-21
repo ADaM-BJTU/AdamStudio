@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "repo": "https://github.com/sierra-research/tau2-bench",
+    "commit": "f8de30c298689cbe0117d76a378e7315a17e5bd8",
+    "path": "upstream",
+    "license": "MIT"
+  },
+  "case_set": {
+    "name": "τ²-Bench BranchBench-20",
+    "source": "EditKit-环境编辑器接入包-50题-v1.0.zip 的 τ²-Bench 部分（kit/）",
+    "tasks": 20,
+    "domains": [
+      "telecom",
+      "retail"
+    ],
+    "presets": [
+      "control",
+      "branch",
+      "address_first"
+    ]
+  },
+  "agent_model": {
+    "role": "workbuddy_solver"
+  },
+  "user_model": {
+    "role": "workbuddy_solver"
+  },
+  "model_args": {
+    "temperature": 0
+  },
+  "budget": {
+    "default_timeout_sec": 900,
+    "timeout_limits": [
+      60,
+      7200
+    ],
+    "max_repeats": 3,
+    "max_concurrency": 2
+  }
+}
