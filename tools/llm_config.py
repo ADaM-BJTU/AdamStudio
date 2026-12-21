@@ -1,4 +1,4 @@
-"""把 envscaler/shared/llm.yaml 里的模型配置翻译成各 runner 已有的环境变量。
+"""把 configs/llm.yaml 里的模型配置翻译成各 runner 已有的环境变量。
 
 llm.yaml 按角色（role）给出默认模型，每个模型给出模型名、接口地址和参数；密钥只给出保存它的环境变量名。
 节选：

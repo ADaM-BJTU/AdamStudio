@@ -1,6 +1,6 @@
 """评估 Agent 的运行器：用项目钉住的 OpenCode 起一次无头会话，让模型在受控权限下读卷宗、产出结构化结果。
 
-模型通道取自 envscaler/shared/llm.yaml 的 models 一节（调用方给通道的键名，本模块不写死模型名），
+模型通道取自 configs/llm.yaml 的 models 一节（调用方给通道的键名，本模块不写死模型名），
 拼成 OpenCode 的 provider 配置经 OPENCODE_CONFIG_CONTENT 注入：从仓库根目录直接起 opencode 读不到 env_studio/opencode.json，
 会落到个人全局配置的默认模型，所以必须显式注入。
 
@@ -18,7 +18,7 @@ Agent 的定义（提示词与权限）在 .opencode/agents/evaluator.md（只�
     {'ok': True, 'text': '{"gaps": […]}', 'json': {'gaps': […]}, 'tool_calls': [('read', 'completed'), …],
      'tokens': {'input': 13815, 'output': 64, 'reasoning': 124, 'cache': 0}, 'duration_sec': 16.2, 'log': <事件流文件>}
 
-上游是 round.py；下游是 harnesses/opencode（可执行文件）和 envscaler/shared/llm.yaml（模型通道）。
+上游是 round.py；下游是 harnesses/opencode（可执行文件）和 configs/llm.yaml（模型通道）。
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from tools.records import new_id
 PROVIDER = "evalagent"
 MODEL = "solver"
 # llm.yaml 相对项目根的位置。
-LLM_YAML = Path("envscaler") / "shared" / "llm.yaml"
+LLM_YAML = Path("configs") / "llm.yaml"
 # 隔离目录相对项目根的位置（cache/ 不进 Git）。
 ISOLATION = Path("cache") / "evalagent" / "opencode"
 
@@ -105,7 +105,7 @@ def environment(repo_root: Path, api_key_env: str, namespace: str = "") -> dict[
         path.mkdir(parents=True, exist_ok=True)
     secret = os.environ.get(api_key_env, "")
     if not secret:
-        raise AgentError(f"环境变量 {api_key_env} 没有设置：先加载模型环境（source envscaler/load-model-env.sh）")
+        raise AgentError(f"环境变量 {api_key_env} 没有设置：先加载模型环境（source scripts/load-model-env.sh）")
     env = {name: str(path) for name, path in dirs.items()}
     for name in ("PATH", "LANG", "NO_PROXY", "no_proxy"):
         if os.environ.get(name):

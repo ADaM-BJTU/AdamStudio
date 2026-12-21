@@ -226,7 +226,7 @@ class TextAdapter(BenchmarkAdapter):
     def profile(self):
         """项目的默认求解模型：返回 (模型参数字典, 保存其凭据的环境变量名)。
 
-        由 core.solver.project_solver 从 envscaler/shared/llm.yaml 的 workbuddy 求解配置读出。
+        由 core.solver.project_solver 从 configs/llm.yaml 的 workbuddy 求解配置读出。
         字典里有 WB_SOLVER_MODEL_ID、WB_SOLVER_URL、WB_SOLVER_MAX_OUTPUT_TOKENS 等键；第二个返回值只是环境变量名，凭据的值到发请求时才从环境里取。
         """
         return project_solver(self.repo_root)

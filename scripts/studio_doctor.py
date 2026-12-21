@@ -1,7 +1,7 @@
 """自检当前检出目录下的 Studio，不发送模型请求，也不执行评测。
 
 例：./studio.sh doctor 检查前端和本地题库；加 --assistant 时还要求模型配置齐全。
-本机配置是 .env、env_studio/opencode.json、envscaler/shared/llm.yaml 和 configs/machine.toml，检查结果不含凭据值和地址。
+本机配置是 .env、env_studio/opencode.json、configs/llm.yaml 和 configs/machine.toml，检查结果不含凭据值和地址。
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def check_studio():
         raise ValueError('Python 版本不匹配')
     if not (project.ROOT / 'env_studio/frontend/dist/index.html').is_file() or not app.routes:
         raise ValueError('未构建前端')
-    load_settings(project.ROOT / 'envscaler/shared/llm.yaml')
+    load_settings(project.ROOT / 'configs/llm.yaml')
     tasks = project.api.list_tasks()
     if failures():
         raise ValueError('题库加载不完整')

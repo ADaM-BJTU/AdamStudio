@@ -2,7 +2,7 @@
 
 三个数据来源，policy() 取值时优先级从高到低：
 1. 执行框架配置：<项目根>/benchmarks/terminal-bench-2.1/config.acp.json 里该框架的配置段（deepseek 或 codex）；
-2. 项目配置：envscaler/shared/llm.yaml 的 terminal_bench_defaults；
+2. 项目配置：configs/llm.yaml 的 terminal_bench_defaults；
 3. 模型配置：llm.yaml 的 models 里该模型的 max_tokens、context_window、reasoning_effort。
 
 policy() 把它们归并成 BudgetPolicy（defaults、sources、limits、efforts），profiles.profiles() 把它挂到每个模型上。
@@ -36,8 +36,8 @@ def _load(path, mtime):
 
 
 def shared():
-    """项目共享的模型配置 envscaler/shared/llm.yaml 解析后的字典，顶层键有 models、terminal_bench_defaults 等。"""
-    path = ROOT / 'envscaler/shared/llm.yaml'
+    """项目共享的模型配置 configs/llm.yaml 解析后的字典，顶层键有 models、terminal_bench_defaults 等。"""
+    path = ROOT / 'configs/llm.yaml'
     return _load(path, path.stat().st_mtime_ns)
 
 

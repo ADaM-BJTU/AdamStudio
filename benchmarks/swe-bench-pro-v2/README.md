@@ -27,7 +27,7 @@ task=instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923f
 | `--agent oracle` | 官方参考补丁，预期 reward 1 |
 | `--agent nop` | 空补丁，预期 reward 0 |
 
-在 `envscaler/shared/llm.yaml` 中修改 `swebench_solver.default`，可独立设置 SWE-Bench 的 DeepSeek 和 OpenCode 默认模型。单次运行用 `SWEBENCH_SOLVER_MODEL` 指定该文件中的模型名，例如：
+在 `configs/llm.yaml` 中修改 `swebench_solver.default`，可独立设置 SWE-Bench 的 DeepSeek 和 OpenCode 默认模型。单次运行用 `SWEBENCH_SOLVER_MODEL` 指定该文件中的模型名，例如：
 
 ```bash
 SWEBENCH_SOLVER_MODEL=glm-5.3-flash-ark1 ./bench.sh plan swe-bench-pro-v2 --agent opencode --task "$task"

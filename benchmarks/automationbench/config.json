@@ -20,6 +20,6 @@
   "runtime": {
     "python_env": ".venv-ab",
     "dependencies": "upstream/uv.lock",
-    "model": "沿用项目配置 envscaler/shared/llm.yaml 的 workbuddy_solver（本文件不写死模型与凭据）"
+    "model": "沿用项目配置 configs/llm.yaml 的 workbuddy_solver（本文件不写死模型与凭据）"
   }
 }

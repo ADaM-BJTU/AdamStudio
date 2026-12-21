@@ -33,7 +33,7 @@ __pycache__/
 
 # 个人配置、工作区状态和本地构建产物。公开仓库只分发空白配置模板。
 /env_studio/opencode.json
-/envscaler/shared/llm.yaml
+/configs/llm.yaml
 /benchmarks/.studio-registered/
 /benchmarks/*/task-packages/branches/
 /benchmarks/*/cache/

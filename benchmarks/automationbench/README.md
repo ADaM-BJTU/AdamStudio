@@ -44,7 +44,7 @@ env_studio/.venv/bin/python -B -m env_interface acceptance automationbench '<分
 ```
 
 模型与凭据不写在评测配置里：适配器的 `run_profiles()` 用统一接口的 `native_profile`，模型取项目配置
-`envscaler/shared/llm.yaml` 的 `workbuddy_solver`，凭据只记环境变量名；要临时换通道就设 `TEST_SOLVER`（选通道的规则见 `tools/model_channels.py`）。
+`configs/llm.yaml` 的 `workbuddy_solver`，凭据只记环境变量名；要临时换通道就设 `TEST_SOLVER`（选通道的规则见 `tools/model_channels.py`）。
 本机的地址、代理和网段另见 `configs/machine.toml`（模板 `configs/machine.example.toml`）；本评测只调模型接口，用到的是模型通道里的地址。
 
 ## 统一接口中的用法

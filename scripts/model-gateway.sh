@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Manage the project-owned role gateway. The gateway reads its route and
-# upstream settings from envscaler/shared/llm.yaml.
+# upstream settings from configs/llm.yaml.
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 pid_file="$root/cache/opencode-eval-gateway.pid"
 log_file="$root/cache/opencode-eval-gateway.log"

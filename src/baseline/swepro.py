@@ -21,7 +21,7 @@ def opencode_bins(suite):
 
 def model_config(suite, agent):
     # Codex 使用 Sol High；DeepSeek 和 OpenCode 可按次覆盖 SWE-Bench 的默认模型。
-    shared = yaml.safe_load((suite.root / "envscaler/shared/llm.yaml").read_text())
+    shared = yaml.safe_load((suite.root / "configs/llm.yaml").read_text())
     profile = "gpt-6.2-sol-high" if agent == "codex" else (
         os.getenv("SWEBENCH_SOLVER_MODEL", "").strip() or shared["swebench_solver"]["default"]
     )

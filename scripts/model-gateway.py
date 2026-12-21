@@ -1,6 +1,6 @@
 """Serve the role-scoped model routes owned by opencode-eval.
 
-The benchmark runners use the route URL from ``envscaler/shared/llm.yaml``.
+The benchmark runners use the route URL from ``configs/llm.yaml``.
 This process authenticates those local calls and forwards the judge request to
 the configured CLIProxy endpoint without reading WorkBuddy's old models.json.
 """
@@ -20,7 +20,7 @@ import yaml
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CONFIG = PROJECT_ROOT / "envscaler" / "shared" / "llm.yaml"
+DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "llm.yaml"
 DIRECT = build_opener(ProxyHandler({}))
 
 

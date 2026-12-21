@@ -17,7 +17,7 @@ async def run(config_path, opencode_path, version):
     use_benchflow_binary(version)
     # BenchFlow's Docker task does not add a host-gateway DNS alias, so the gateway is spelled as an address.
     # It is the machine setting network.container_gateway, exported as MACHINE_CONTAINER_GATEWAY by
-    # scripts/machine-env.sh, which envscaler/load-model-env.sh sources before any baseline run.
+    # scripts/machine-env.sh, which scripts/load-model-env.sh sources before any baseline run.
     # 例：BASELINE_MODEL_BASE_URL 是 http://host.docker.internal:8317/v1、网关是 172.18.0.1 时得到 http://172.18.0.1:8317/v1。
     base_url = os.environ["BASELINE_MODEL_BASE_URL"].replace(
         "://host.docker.internal:", f'://{os.environ["MACHINE_CONTAINER_GATEWAY"]}:')

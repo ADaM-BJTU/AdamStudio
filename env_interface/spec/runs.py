@@ -2,7 +2,7 @@
 
 上游是各评测适配器的 run_profiles()（在这里声明）和评测中心（env_studio/backend/evaluation/center.py，读声明、调 resolve_budget()）。
 本模块不依赖任何评测：Terminal-Bench 的声明写在 adapters/terminal_bench/profiles.py，
-  预算数值由同目录的 budgets.py 从评测的 config.acp.json、envscaler/shared/llm.yaml 和原题 task.toml 里取。
+  预算数值由同目录的 budgets.py 从评测的 config.acp.json、configs/llm.yaml 和原题 task.toml 里取。
 
 两层内容：
 1. 声明（Pydantic 模型，除 HarnessVersion 外都是 extra="forbid"：多写一个字段就报错）：

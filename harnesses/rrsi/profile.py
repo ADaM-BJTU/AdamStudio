@@ -41,7 +41,7 @@ from ..contract import Harness
 
 # 声明里没有 root：RRSI 的代码按版本登记在 REGISTRY 里，没有固定的上游目录，harnesses.upstream('rrsi') 因此报错。
 PROFILE = Harness(harness="rrsi-terminus2", label="RRSI · Terminus-2")
-# 项目根目录；model() 从这里读 envscaler/shared/llm.yaml。
+# 项目根目录；model() 从这里读 configs/llm.yaml。
 PROJECT = Path(__file__).resolve().parents[2]
 #: 已登记版本的快照：每个子目录以 commit 命名，内含 harbor_terminus2 包与 revision.json。
 REGISTRY = Path(__file__).resolve().parent / "registry"
@@ -202,7 +202,7 @@ def register(repo, revision, label):
 
 
 def model(model_id):
-    """模型在 envscaler/shared/llm.yaml 里的通道配置，即 models.<model_id> 下的整个映射。
+    """模型在 configs/llm.yaml 里的通道配置，即 models.<model_id> 下的整个映射。
 
     只接受 MODELS 里的名字，其余一律报"未配置的 RRSI 模型"：例：model('glm-5.3-flash-ark1')，它在 llm.yaml 里存在，但不是 RRSI 声明要驱动的模型。
 
@@ -214,7 +214,7 @@ def model(model_id):
     """
     if model_id not in MODELS:
         raise ValueError("未配置的 RRSI 模型")
-    data = yaml.safe_load((PROJECT / "envscaler/shared/llm.yaml").read_text())["models"][model_id]
+    data = yaml.safe_load((PROJECT / "configs/llm.yaml").read_text())["models"][model_id]
     if data["provider"] != "openai":
         raise ValueError("RRSI 需要 OpenAI 兼容的模型配置")
     return data

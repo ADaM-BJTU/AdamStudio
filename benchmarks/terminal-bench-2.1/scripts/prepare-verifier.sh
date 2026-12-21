@@ -5,7 +5,7 @@ benchmark="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd -P)"
 root="$(cd "$benchmark/../.." && pwd -P)"
 
 # Reuse the project's already installed uv; store verifier Python in this benchmark.
-source "$root/envscaler/load-model-env.sh"
+source "$root/scripts/load-model-env.sh"
 # Use the same TUNA/direct and server-proxy routes as Agent and Verifier.
 eval "$("$root/.venvs/harbor/bin/python" -B "$benchmark/scripts/download-env.py")"
 export UV_CACHE_DIR="$benchmark/cache/uv-host"

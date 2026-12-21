@@ -221,7 +221,7 @@ class WorkBuddyAdapter(BenchmarkAdapter):
     def profile(self) -> tuple[dict[str, Any], str]:
         """返回项目配置里的 WorkBuddy 求解模型参数，以及保存其凭据的环境变量名（WB_SOLVER_API_KEY）。
 
-        读的是 envscaler/shared/llm.yaml 的 workbuddy_solver 一节。
+        读的是 configs/llm.yaml 的 workbuddy_solver 一节。
         返回的第一项是参数字典，其中有模型号 WB_SOLVER_MODEL_ID（现为 deepseek-v4.1-flash-workbuddy）等；这里只给出环境变量名，不读凭据本身。
         """
         return project_solver(self.repo_root)

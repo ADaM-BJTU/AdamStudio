@@ -48,7 +48,7 @@ uv pip install --python benchmarks/tau2bench/.venv-tau2/bin/python \
   --default-index https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-模型与凭据不写在评测配置里：`config.json` 的两个模型块各指向 `envscaler/shared/llm.yaml` 的一个角色（都是 `workbuddy_solver`），
+模型与凭据不写在评测配置里：`config.json` 的两个模型块各指向 `configs/llm.yaml` 的一个角色（都是 `workbuddy_solver`），
 通道、接口地址、凭据的环境变量名和代理都取自那里。要临时换通道就设 `TEST_SOLVER`（选通道的规则见 `tools/model_channels.py`），评测配置和源码里不出现任何地址。
 本机的地址、代理和网段另见 `configs/machine.toml`（模板 `configs/machine.example.toml`）。
 

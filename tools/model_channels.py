@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 
 #: llm.yaml 的位置；channel_for() 不给路径时读它。
-MODEL_FILE = Path(__file__).resolve().parents[1] / "envscaler" / "shared" / "llm.yaml"
+MODEL_FILE = Path(__file__).resolve().parents[1] / "configs" / "llm.yaml"
 
 # 可以用环境变量把某个角色的默认模型换成 models 里的另一个通道，目前只有 workbuddy_solver（原生评测都跟着它）。
 # 按顺序看，取第一个设了值的：

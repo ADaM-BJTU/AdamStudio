@@ -33,7 +33,7 @@ test -f .opencode/plugins/studio.ts && test -f env_studio/opencode.example.json
 | --- | --- | --- |
 | `.env.example` | `.env` | 用户自行填写 API key，不要写其他设置或命令 |
 | `env_studio/opencode.example.json` | `env_studio/opencode.json` | Adam 对话与题面解读 |
-| `envscaler/shared/llm.example.yaml` | `envscaler/shared/llm.yaml` | 评测角色的通道和预算，示例不是可用账号 |
+| `configs/llm.example.yaml` | `configs/llm.yaml` | 评测角色的通道和预算，示例不是可用账号 |
 | `configs/machine.example.toml` | `configs/machine.toml` | 本机的地址、代理和网段（容器网关、模型中继端口、Docker 网桥与地址池）；跑评测才需要填，看题和对话不需要 |
 
 `doctor` 验证前端、配置、默认题面和评测选项，并列出本机设置里还没填的项（只列项名和后果，不显示地址）。若仅提示 Adam 未配置或本机设置未填，可先看题。`start` 占用当前终端；另开终端验证：
@@ -102,6 +102,6 @@ curl --noproxy '*' -fsS http://127.0.0.1:8765/api/packages | env_studio/.venv/bi
 只有把同一处改得不一样的文件、以及新版要写入而本地已经有一份的文件会被拦下并列出来，这时先处理它们再更新。
 助手接入评测时只加文件（评测目录、`env_interface/adapters/` 下的适配器、`tools/collectors/` 下的采集器、本机单价 `configs/pricing.local.yaml`），不改随版本更新的公共文件，所以装好的评测不会让更新被拦下；
 自己改 `env_interface/registry.py`、`tools/metrics.py`、`configs/pricing.yaml` 这类文件之前先想一想：它们每次更新都可能变，改过的文件要在更新时逐个处理冲突。
-更新前先备份：四个本地配置（`.env`、`env_studio/opencode.json`、`envscaler/shared/llm.yaml`、`configs/machine.toml`）、可选的 `configs/pricing.local.yaml`、`env_studio/.access.env` 和 `site.local.json`、`cache/env-studio/`、`benchmarks/.studio-registered/`、各评测的 `output/` 与 `task-packages/branches/`。另行保存自己添加的题包、上游修改和未提交代码。备份可能含密钥、对话或个人数据，不要传到 GitHub。
+更新前先备份：四个本地配置（`.env`、`env_studio/opencode.json`、`configs/llm.yaml`、`configs/machine.toml`）、可选的 `configs/pricing.local.yaml`、`env_studio/.access.env` 和 `site.local.json`、`cache/env-studio/`、`benchmarks/.studio-registered/`、各评测的 `output/` 与 `task-packages/branches/`。另行保存自己添加的题包、上游修改和未提交代码。备份可能含密钥、对话或个人数据，不要传到 GitHub。
 
 优先把新源码放进新目录，重新运行 `setup`，对比配置模板后再迁移本地副本。先在备用端口验证 `doctor --assistant`、首题和历史记录；旧版和新版不要同时写同一份状态目录。若失败，停止新版，使用保留的旧代码与原数据重启，勿用 `git reset --hard` 或 `git clean` 清理用户环境。

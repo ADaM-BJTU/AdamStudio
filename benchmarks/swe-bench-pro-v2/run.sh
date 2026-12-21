@@ -10,7 +10,7 @@ export OPENCODE_EVAL_HARBOR_PYTHON="$bench/.venv/bin/python"
 
 # 统一入口生成补丁并复评；原生入口保留 Harbor 的 oracle、nop 等参数。
 if [[ "${1:-}" == --generate ]]; then
-  source "$root/envscaler/load-model-env.sh"
+  source "$root/scripts/load-model-env.sh"
   docker image inspect alpine/socat:1.8.0.3 >/dev/null 2>&1 ||
     docker load -i "$root/runtime/images/download-relay.tar"
   exec "$OPENCODE_EVAL_HARBOR_PYTHON" "$bench/evaluate.py" "$@"

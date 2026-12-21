@@ -5,7 +5,7 @@ benchmark="$(cd "$(dirname "$BASH_SOURCE")" && pwd -P)"
 root="$(cd "$benchmark/../.." && pwd -P)"
 
 # Reuse shared model credentials and the project's Docker endpoint.
-source "$root/envscaler/load-model-env.sh"
+source "$root/scripts/load-model-env.sh"
 if printenv TB21_API_KEY >/dev/null; then
   export CLI_PROXY_API_KEY="$(printenv TB21_API_KEY)"
 else

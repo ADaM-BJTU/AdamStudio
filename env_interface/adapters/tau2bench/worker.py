@@ -81,7 +81,7 @@ def main(directory: Path) -> None:
         # litellm 的 openai/ 通道在未显式传 api_key/api_base 时也读这两个变量；这里一并设好。
         os.environ["OPENAI_API_KEY"] = agent_key
         os.environ["OPENAI_API_BASE"] = agent_cfg["api_base"]
-        # 有的模型通道直连不通，要经通道（envscaler/shared/llm.yaml）里 proxy_url 写的代理访问：
+        # 有的模型通道直连不通，要经通道（configs/llm.yaml）里 proxy_url 写的代理访问：
         # 例：通道写 http://proxy.invalid:8080，而 worker 继承的环境里没有 HTTP_PROXY，
         # httpx 读这两个变量，所以在这里补上（已经设了就尊重外部环境）。
         proxy = agent_cfg.get("proxy_url") or user_cfg.get("proxy_url")

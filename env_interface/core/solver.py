@@ -1,4 +1,4 @@
-"""项目默认求解模型：原生执行框架沿用 envscaler/shared/llm.yaml 里的 workbuddy 求解配置。
+"""项目默认求解模型：原生执行框架沿用 configs/llm.yaml 里的 workbuddy 求解配置。
 
 "原生执行框架"（spec.runs.native_profile）不让调用方挑模型，用的是项目配置里给 workbuddy_solver 这个角色选定的模型。
 上游是 WorkBuddy 适配器和标准文本题的适配器（adapters/workbuddy/adapter.py、adapters/text_tasks.py）：它们用返回的模型标识做 run_profiles() 的展示名，
@@ -16,5 +16,5 @@ def project_solver(repo_root):
     第二项是 sources['WB_SOLVER_API_KEY']，即 llm.yaml 里 workbuddy_solver 所选模型的 api_key_env——一个环境变量名。
     llm.yaml 不存在抛 FileNotFoundError；角色选的模型不在 models 里抛 KeyError。
     """
-    settings, sources = load_settings(repo_root / "envscaler/shared/llm.yaml")
+    settings, sources = load_settings(repo_root / "configs/llm.yaml")
     return settings, sources["WB_SOLVER_API_KEY"]

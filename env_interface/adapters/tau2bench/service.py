@@ -4,7 +4,7 @@
 下游：core.branch_service、core.runs、worker.py 与 probe.py。
 
 目录位置（benchmarks/tau2bench/ 下）：
-    config.json                     评测配置：钉住的上游提交、模型角色与预算默认值（通道本身在 envscaler/shared/llm.yaml）
+    config.json                     评测配置：钉住的上游提交、模型角色与预算默认值（通道本身在 configs/llm.yaml）
     kit/                            envkit.py、catalog.json（20 条 tau2 记录）与 20 个案例 JSON（评测端专用，含固定前缀与任务）
     upstream/                       tau2 源码、telecom/retail 数据与 requirements-tested.txt（不进 Git）
     .venv-tau2/                     评测自己的 Python 3.13 环境（不进 Git）
@@ -61,7 +61,7 @@ def models() -> tuple[dict[str, Any], dict[str, Any]]:
     """返回 (被测 Agent 模型配置, 用户模拟器模型配置)。
 
     config.json 的两个模型块各写一个角色，例：{"role": "workbuddy_solver"}；
-    通道、接口地址、凭据的环境变量名和代理都取自 envscaler/shared/llm.yaml 里这个角色当前的通道，
+    通道、接口地址、凭据的环境变量名和代理都取自 configs/llm.yaml 里这个角色当前的通道，
     所以接口地址只在 llm.yaml 里，评测配置和源码里都没有；换通道只改 llm.yaml 或 TEST_SOLVER 这类环境变量（选通道的规则见 tools/model_channels.py）。
     返回的字典是 worker 要的形状：{"id", "label", "litellm_model", "api_base", "api_key_env", "proxy_url", "args"}。
     """

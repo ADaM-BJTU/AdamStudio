@@ -2,7 +2,7 @@
 
 # Machine settings (container gateway, proxies, Docker subnets) come from one
 # local file and arrive here as MACHINE_* variables.
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" && pwd -P)/machine-env.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/machine-env.sh"
 
 # Keep local model and Docker relay addresses out of the user's HTTP proxy.
 # External downloads still use the configured proxy, while requests to the
@@ -31,7 +31,7 @@ load_opencode_eval_models() {
     set +a
   fi
   model_exports="$("$model_root/.venvs/control/bin/python" "$model_root/tools/llm_config.py" \
-    "$model_root/envscaler/shared/llm.yaml")" || return 1
+    "$model_root/configs/llm.yaml")" || return 1
   eval "$model_exports"
   export OPENCODE_EVAL_ENV_LOADED=1
 }

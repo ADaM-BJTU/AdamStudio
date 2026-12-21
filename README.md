@@ -52,12 +52,12 @@ AdamHarness/
 ├── harnesses/                      执行框架声明及各自的运行环境
 ├── benchmarks/                     评测入口、适配所需的题包及本地产物
 ├── bench.sh · src/baseline/        原生评测入口与调度
-├── envscaler/ · configs/           评测模型模板、版本、价格、运行声明和本机设置模板
+├── configs/                        评测模型模板、版本、价格、运行声明和本机设置模板
 ├── monitor/ · tools/               本地监控和试次效率统计
 └── scripts/                        环境准备和维护工具
 ```
 
-私有配置和数据留在部署机：`.env`、`env_studio/opencode.json`、`envscaler/shared/llm.yaml`、`configs/machine.toml`（本机的地址、代理和网段）、`configs/pricing.local.yaml`（本机的模型单价，可以没有）、`cache/env-studio/`、`benchmarks/<评测>/output/` 及本地分支目录。浏览器不是数据备份。升级前见 [备份与恢复](DEPLOY.md#备份与恢复)。
+私有配置和数据留在部署机：`.env`、`env_studio/opencode.json`、`configs/llm.yaml`、`configs/machine.toml`（本机的地址、代理和网段）、`configs/pricing.local.yaml`（本机的模型单价，可以没有）、`cache/env-studio/`、`benchmarks/<评测>/output/` 及本地分支目录。浏览器不是数据备份。升级前见 [备份与恢复](DEPLOY.md#备份与恢复)。
 
 接入新评测见 [connect-benchmark](.opencode/skills/connect-benchmark/SKILL.md)：只往 `benchmarks/<评测>/` 和 `env_interface/adapters/<评测>/` 里加文件（需要时加一个 `tools/collectors/` 下的采集器和本机单价），不改随版本更新的公共文件，更新时就不会有冲突。
 

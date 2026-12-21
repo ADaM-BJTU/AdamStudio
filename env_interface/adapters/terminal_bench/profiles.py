@@ -6,7 +6,7 @@ run_profiles() 把声明交给统一接口和 Studio，没有在这里声明的�
 - harness（标识）与 label（展示名）：harnesses/<名字>/profile.py 的 PROFILE，经 harnesses.profile() 取得。
   目录名是 rrsi、deepseek、codex，标识分别是 rrsi-terminus2、deepseek-harness、codex-acp；
 - 模型清单与凭据的环境变量名：DeepSeek 与 Codex 取自评测自己的 config.acp.json（deepseek.models、codex.model、codex.api_key_env）；RRSI 取自 harnesses/rrsi/profile.py 的 MODELS 和各模型在 llm.yaml 里的 api_key_env；
-- 预算：budgets.policy() 归并 config.acp.json 与 envscaler/shared/llm.yaml 得到，挂在每个模型上；
+- 预算：budgets.policy() 归并 config.acp.json 与 configs/llm.yaml 得到，挂在每个模型上；
 - 版本：只有 RRSI 有，来自 harnesses/rrsi/profile.py 登记的快照（versions()），基线是 rrsi.BASE；
 - 可接受的参数名、对照范围、重复与并发上限：本模块的 ACCEPTS、SCOPES 和 profiles() 里的 common。
 

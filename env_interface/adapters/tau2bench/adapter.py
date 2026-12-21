@@ -3,7 +3,7 @@
 本评测的题面与场景来自 EditKit 1.0 的 τ²-Bench 部分（20 题，telecom 12 + retail 8），
   随包运行库是 sierra-research/tau2-bench 的提交 f8de30c（benchmarks/tau2bench/upstream）。
 每个分支在磁盘上是 output/branches/<branch_id>/ 下的一组文件（instruction.md、prepared.json、branch.json、acceptance.json）；
-运行时由评测自己的 worker 驱动被测 Agent 与用户模拟器（模型是 config.json 里两个角色在 envscaler/shared/llm.yaml 中的当前通道），
+运行时由评测自己的 worker 驱动被测 Agent 与用户模拟器（模型是 config.json 里两个角色在 configs/llm.yaml 中的当前通道），
 
     output/runs/<run_id>/run.json                         状态、配置与试次评分
     output/runs/<run_id>/plan.json                        提交时冻结的 envkit.prepare 封套

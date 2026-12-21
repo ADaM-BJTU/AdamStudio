@@ -11,7 +11,7 @@
 - 注释写给不了解本项目的读者，用具体的 case 讲解：模块说明画出数据在磁盘上的样子，函数用"例：…"给真实的输入输出，行内注释讲为什么。注释一句话一行，不按宽度折行；超过约 110 字符的句子在逗号处断开，续行缩进两格；并列的内容分点列出。注释里不出现机器名、内网地址和凭据取值。
 - 对需要转换题目的评测，`datasets/raw/` 存原始数据与评分材料，`datasets/tasks/` 存可交给 Agent 的任务包。Verifier 单独读取评分材料。
 - 使用 `./bench.sh` 执行评测。OpenCode、Python 环境、Docker CLI 和镜像从项目目录读取。轨迹、运行日志、交付物和评分默认写入相应的 `benchmarks/<评测>/output/`。
-- 模型名称、地址和参数由 `envscaler/shared/llm.yaml` 管理。项目根目录的私有 `.env` 只存 API key。计划、轨迹和 README 省略密钥。
+- 模型名称、地址和参数由 `configs/llm.yaml` 管理。项目根目录的私有 `.env` 只存 API key。计划、轨迹和 README 省略密钥。
   Studio 的 adam 助手是例外：它用的模型通道写在 `env_studio/opencode.json`，凭据同样只在 `.env` 里，配置里用 `{env:变量名}` 引用。
   评测的配置只写模型的角色（例：`{"role": "workbuddy_solver"}`），通道按 `tools/model_channels.py` 的 `channel_for()` 从 `llm.yaml` 里取；评测自己直接调模型时也走它。
 - 本机的地址、代理和网段只有一份：`configs/machine.toml`（不进 Git，从 `configs/machine.example.toml` 复制后填写），由 `tools/machine_config.py` 读取。

@@ -17,9 +17,9 @@
 # report --benchmark 评测 [--round 轮次号 …]             打印一轮（或几轮合并的阶段）的汇总与两条及格线，不调模型
 #
 # 运行前提：
-# - 先加载模型环境，让通道引用的凭据变量存在：source envscaler/load-model-env.sh；
+# - 先加载模型环境，让通道引用的凭据变量存在：source scripts/load-model-env.sh；
 # - 用评测自己的 Python 环境启动（它带着判分要用的依赖），例：benchmarks/<评测>/.venv/bin/python -B -m env_interface.evalagent …；
-# - --model 是 envscaler/shared/llm.yaml 里 models 一节的键名（评估 Agent 用的模型通道），不是模型号。
+# - --model 是 configs/llm.yaml 里 models 一节的键名（评估 Agent 用的模型通道），不是模型号。
 # 接着跑同一轮：再给同一个 --round 即可，已有产物的步骤不重做。
 """
 from __future__ import annotations

@@ -22,18 +22,30 @@ prereqs() {
 }
 
 init_config() {
-    local source=$1 target=$2
-    if [[ ! -e "$target" && ! -L "$target" ]]; then
-        (umask 077; cp -n "$source" "$target")
-        printf '已生成 %s\n' "$target"
+    local source=$1 target=$2 legacy=${3:-} folder
+    if [[ -e "$target" || -L "$target" ]]; then
+        return 0
     fi
+    if [[ -n "$legacy" && -f "$legacy" ]]; then
+        # 配置文件搬过位置：旧位置上有本机填好的那份就搬过来，不用重填；旧目录空了就一路去掉。
+        mv "$legacy" "$target"
+        folder=$(dirname "$legacy")
+        while [[ "$folder" != . && "$folder" != / ]]; do
+            rmdir "$folder" 2>/dev/null || break
+            folder=$(dirname "$folder")
+        done
+        printf '已把 %s 移到 %s\n' "$legacy" "$target"
+        return 0
+    fi
+    (umask 077; cp -n "$source" "$target")
+    printf '已生成 %s\n' "$target"
 }
 
 setup() {
     prereqs
     init_config .env.example .env
     init_config env_studio/opencode.example.json env_studio/opencode.json
-    init_config envscaler/shared/llm.example.yaml envscaler/shared/llm.yaml
+    init_config configs/llm.example.yaml configs/llm.yaml envscaler/shared/llm.yaml
     init_config configs/machine.example.toml configs/machine.toml
     if [[ ! -x "$python" ]]; then
         uv venv --python 3.12 env_studio/.venv
@@ -62,7 +74,7 @@ case "${1:-help}" in
         [[ -x "$python" ]] || { printf '未安装 Studio，请先执行 ./studio.sh setup。\n' >&2; exit 1; }
         exec "$python" -B -m scripts.studio_doctor "${@:2}" ;;
     start)
-        [[ -x "$python" && -s "$frontend/dist/index.html" && -s envscaler/shared/llm.yaml ]] || {
+        [[ -x "$python" && -s "$frontend/dist/index.html" && -s configs/llm.yaml ]] || {
             printf '请先执行 ./studio.sh setup。\n' >&2; exit 1;
         }
         args=()

@@ -62,7 +62,7 @@ env_studio ──▶ env_interface ──▶ harnesses、tools、benchmarks/<评
 ```
 
 - `env_interface` 只从 `harnesses/` 取执行框架的身份、版本与上游代码位置；模型清单和预算策略属于评测，写在评测自己的适配器里。
-  模型通道不写在适配器里：评测的配置只写角色（例：`{"role": "workbuddy_solver"}`），通道、接口地址和凭据的环境变量名取自 `envscaler/shared/llm.yaml`，
+  模型通道不写在适配器里：评测的配置只写角色（例：`{"role": "workbuddy_solver"}`），通道、接口地址和凭据的环境变量名取自 `configs/llm.yaml`，
   用 [tools/model_channels.py](../tools/model_channels.py) 的 `channel_for(role)` 取；`TEST_SOLVER` 这类换通道的环境变量也在那里登记。
 - `env_studio` 只调用 `registry.api` 和适配器的声明（`label`、`capabilities`、`trace_layout`、`run_profiles()`），不导入任何适配器的内部模块。
 - 启动一个执行框架的代码属于评测的运行时（如 `adapters/terminal_bench/runner.py`），`harnesses/<名字>/launch.py` 只放该框架自己的配置。

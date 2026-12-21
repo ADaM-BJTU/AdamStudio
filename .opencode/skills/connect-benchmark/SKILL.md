@@ -24,7 +24,7 @@ description: 把一个新评测接入 AdamHarness 的统一环境接口，让它
 
 - 依赖装进评测自己的环境（`benchmarks/<评测>/` 下的虚拟环境或容器镜像），不改项目公共环境的依赖，也不改根目录的依赖声明。
 - 临时文件放在 `benchmarks/<评测>/` 下面，用完即删，不在仓库里留下临时目录。
-- 需要新的模型通道（`envscaler/shared/llm.yaml`）、新的凭据（`.env`）或统一入口的配置（`configs/`）时，只向用户说明要加什么，由用户来加；凭据只给变量名，不读也不写 `.env`。
+- 需要新的模型通道（`configs/llm.yaml`）、新的凭据（`.env`）或统一入口的配置（`configs/`）时，只向用户说明要加什么，由用户来加；凭据只给变量名，不读也不写 `.env`。
   模型的单价是例外：写进 `configs/pricing.local.yaml`（不进 Git），有来源就可以自己加（见"效率指标与监控"）。
 - 地址、代理和网段跟机器走，不写进评测的配置和源码：它们只有一份，在项目根的 `configs/machine.toml`（不进 Git，每一项的含义见 `configs/machine.example.toml`）。
   评测的 JSON 配置里写 `${network.container_gateway}` 这样的占位符，读取时用 `tools/machine_config.py` 的 `load_json()` 展开；
@@ -51,7 +51,7 @@ description: 把一个新评测接入 AdamHarness 的统一环境接口，让它
 
 - 版本：钉住一个 tag 或 commit；
 - 范围：先接哪个子集、多少道题；
-- 模型与凭据：被测 Agent 和其他模型各用哪个角色。通道（模型名、接口地址、凭据的环境变量名）在 `envscaler/shared/llm.yaml` 里，评测的配置只写角色，例：`{"role": "workbuddy_solver"}`；
+- 模型与凭据：被测 Agent 和其他模型各用哪个角色。通道（模型名、接口地址、凭据的环境变量名）在 `configs/llm.yaml` 里，评测的配置只写角色，例：`{"role": "workbuddy_solver"}`；
 - 预算：单题时限、重复次数、并发的上限，以及默认值的来源；
 - 网络：这台机器能否直连代码托管和包仓库，还是走镜像。本机的地址、代理和网段不用问用户，读 `configs/machine.toml`（`python3 tools/machine_config.py check` 列出缺项）。
 
@@ -110,7 +110,7 @@ description: 把一个新评测接入 AdamHarness 的统一环境接口，让它
 - `run_profiles()` 的每一项是一个 `RunProfile`：
   - 沿用评测自己的作业模板 → `native_profile(credentials, model=…)`，不要自己拼模型；
   - 评测自己直接调模型时，通道按角色取：`tools/model_channels.py` 的 `channel_for(role)` 返回通道名、通道的字段和凭据的环境变量名，
-    接口地址和模型名只在 `envscaler/shared/llm.yaml` 里，评测的配置只写角色，换通道不用改评测；
+    接口地址和模型名只在 `configs/llm.yaml` 里，评测的配置只写角色，换通道不用改评测；
   - 用某个执行框架 → `harness`、`label` 取自 `harnesses.profile("<名字>")`，`models=[ModelProfile(id, credentials=[环境变量名], budget=BudgetPolicy(...))]`，另声明 `accepts`、`scopes`、`max_repeats`、`max_concurrency`、`versions`。
 
 目录与记录用现成的：产物位置取自 `env_interface.core.layout`（`output_dir`、`runs_dir`、`branches_dir`），运行记录用 `env_interface.core.runs`（`create_run`、`submit`、`finish`、`locate`）。运行记录里封存的历史位置用 `runs.locate([...], run_id)` 按声明查找。
