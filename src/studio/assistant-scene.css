@@ -1,0 +1,428 @@
+/* 沉浸面板以工作台画布为边界，保留原生 assistant / focus 的三行布局。 */
+.studio .assistant-scene {
+  container: assistant-scene / size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.studio .assistant-scene .assistant[data-focus] {
+  --gutter: max(5%, (100% - 790px) / 2);
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  height: 100%;
+  border: 0;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.studio .assistant-scene .assistant[data-focus][data-side] {
+  --rail-size: clamp(348px, 34cqw, 426px);
+}
+.studio .assistant-scene .assistant[data-focus] > .panel-head {
+  min-height: 50px;
+  padding-inline: 20px;
+}
+.assistant-scene .scene-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+.assistant-scene .scene-download:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.assistant-scene .scene-download svg {
+  width: 15px;
+}
+.assistant-scene .scene-thread {
+  display: contents;
+}
+.assistant-scene .scene-thread > .conversation {
+  grid-area: 2 / 1;
+  min-width: 0;
+  scrollbar-gutter: auto;
+}
+.assistant-scene .assistant[data-focus] .conversation-content {
+  padding-block: 20px 12px;
+}
+.assistant-scene .assistant[data-focus] > .chat-foot {
+  padding-block: 6px 18px;
+  max-height: none;
+}
+.assistant-scene .assistant[data-focus] .composer textarea {
+  height: clamp(42px, 9cqh, 64px);
+}
+.assistant-scene .composer {
+  padding: 10px 12px;
+}
+.assistant-scene .composer:focus-within {
+  border-color: var(--energy);
+  box-shadow: 0 3px 16px var(--shadow);
+}
+.assistant-scene .scene-model {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+  padding-left: 5px;
+}
+.assistant-scene .assistant[data-side] .work-rail {
+  position: static;
+  grid-area: 2 / 2 / -1 / -1;
+  width: auto;
+  padding: 18px 20px 18px 0;
+  gap: 12px;
+}
+.assistant-scene .work-rail > * {
+  flex-shrink: 0;
+}
+.assistant-scene .work-list .studio-run {
+  margin: 0;
+}
+.assistant-scene .work-rail .run-heading {
+  min-height: 44px;
+  padding-block: 9px;
+}
+.assistant-scene .work-rail .run-step-head {
+  min-height: 35px;
+  padding-block: 5px;
+}
+.assistant-scene .work-rail .run-step-head .chev {
+  margin-left: auto;
+  width: 14px;
+  color: var(--muted);
+}
+.assistant-scene .work-rail .decision-card ul {
+  margin-block: 6px;
+  list-style: disc;
+}
+.assistant-scene .work-rail .decision-card .actions {
+  justify-content: end;
+}
+.assistant-scene .message.reply {
+  margin-bottom: 0;
+}
+.assistant-scene .message.reply > strong > [data-orb-seat] {
+  width: 28px;
+  height: 28px;
+}
+.assistant-scene .message.reply .formatted-text p + p {
+  margin-top: 10px;
+}
+.assistant-scene .message.reply .follow-up {
+  margin-top: 15px;
+}
+.assistant-scene .follow-up button:hover {
+  background: var(--hover);
+}
+.assistant-scene .follow-up svg,
+.assistant-scene .path-line svg {
+  width: 14px;
+  height: 14px;
+}
+.assistant-scene .path-line {
+  cursor: pointer;
+}
+.assistant-scene .path-line code {
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.assistant-scene .path-line svg {
+  margin-left: auto;
+  color: var(--subtle);
+  transform: rotate(-90deg);
+  transition: transform 0.18s;
+}
+.assistant-scene details[open] > .path-line svg {
+  transform: none;
+}
+
+/* 宽屏让建议并排，欢迎区和输入框共用一条中轴。 */
+.assistant-scene .welcome {
+  padding: 0;
+  animation: enter 0.28s var(--ease);
+}
+.assistant-scene .welcome .signature {
+  width: clamp(80px, 16cqh, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+}
+.assistant-scene .signature [data-orb-seat] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.assistant-scene .welcome h3 {
+  font-size: 24px;
+}
+.assistant-scene .welcome p {
+  margin: 6px auto 22px;
+  font-size: 14px;
+  text-wrap: balance;
+}
+.assistant-scene .welcome .commands {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 650px;
+  gap: 10px;
+}
+.assistant-scene .welcome .quick {
+  padding: 12px 14px;
+  gap: 9px;
+}
+
+@container assistant-scene (height < 550px) {
+  .assistant-scene .assistant[data-focus] .conversation-content {
+    padding-block: 12px 8px;
+  }
+  .assistant-scene .assistant[data-focus] > .chat-foot {
+    padding-bottom: 12px;
+  }
+  .assistant-scene .assistant[data-side] .work-rail {
+    padding-block: 12px;
+    gap: 8px;
+  }
+  .assistant-scene .assistant[data-side] .work-rail .plan {
+    padding-block: 10px;
+  }
+  .assistant-scene .work-rail .plan-row {
+    padding-block: 4px;
+  }
+  .assistant-scene .welcome p {
+    margin-bottom: 16px;
+  }
+}
+
+/* 小画布把工具放回这一轮的消息流，避免原生浮动工作栏遮住会话。 */
+@container assistant-scene (width < 760px) {
+  .studio .assistant-scene .assistant[data-focus][data-side] {
+    --rail-size: 0px;
+  }
+  .studio .assistant-scene .assistant[data-focus] {
+    --gutter: 13px;
+  }
+  .studio .assistant-scene .assistant[data-focus] > .panel-head {
+    min-height: 43px;
+    padding-inline: 12px;
+  }
+  .assistant-scene .focus-title,
+  .assistant-scene .scene-toggle {
+    display: none;
+  }
+  .assistant-scene .scene-thread {
+    display: block;
+    grid-area: 2 / 1 / 3 / -1;
+    overflow: auto;
+    overscroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .assistant-scene .scene-thread > .conversation {
+    overflow: visible;
+  }
+  .assistant-scene .conversation-content:has(.turn) {
+    min-height: 0;
+  }
+  .assistant-scene .scene-thread:has(.welcome) .conversation {
+    height: 100%;
+  }
+  .assistant-scene .assistant[data-focus] .conversation-content {
+    padding-block: 10px 6px;
+  }
+  .assistant-scene .assistant[data-focus] .scene-thread > .work-rail {
+    display: flex;
+    overflow: visible;
+    padding: 6px var(--gutter) 10px;
+    gap: 8px;
+  }
+  .assistant-scene .assistant[data-focus] > .chat-foot {
+    padding-block: 6px 10px;
+  }
+  .assistant-scene .composer {
+    padding: 7px 9px;
+  }
+  .assistant-scene .composer .row {
+    margin-top: 2px;
+  }
+  .assistant-scene .assistant[data-focus] .composer textarea {
+    height: 40px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .assistant-scene .composer .send {
+    width: 30px;
+    height: 30px;
+  }
+  .assistant-scene .welcome .signature {
+    margin-bottom: 5px;
+  }
+  .assistant-scene .welcome h3 {
+    font-size: 19px;
+  }
+  .assistant-scene .welcome p {
+    font-size: 12.5px;
+    margin: 4px auto 11px;
+    line-height: 1.55;
+  }
+  .assistant-scene .welcome .commands {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+    gap: 6px;
+  }
+  .assistant-scene .welcome .quick {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .assistant-scene .user-wrap {
+    margin: 0 0 10px auto;
+    max-width: 94%;
+  }
+  .assistant-scene .message.user {
+    padding: 6px 11px;
+  }
+  .assistant-scene .assistant[data-focus] .message.user > p,
+  .assistant-scene .assistant[data-focus] .message.reply > .formatted-text {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .assistant-scene .message.reply > strong {
+    margin-bottom: 5px;
+    font-size: 13px;
+  }
+  .assistant-scene .message.reply > strong > [data-orb-seat] {
+    width: 24px;
+    height: 24px;
+  }
+  .assistant-scene .message.reply .follow-up {
+    margin-top: 9px;
+  }
+  .assistant-scene .follow-up button {
+    padding: 4px 9px;
+  }
+  .assistant-scene .path-line code {
+    font-size: 11.5px;
+  }
+  .assistant-scene .work-rail .plan-row {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .assistant-scene .work-rail .plan-head {
+    gap: 6px;
+  }
+  /* 对话开始后收成单行输入，给当前工具和确认操作留出空间。 */
+  .assistant-scene .assistant:has(.turn) .composer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px 6px 13px;
+  }
+  .assistant-scene .assistant:has(.turn) .composer textarea {
+    height: 24px;
+    line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .assistant-scene .assistant:has(.turn) .composer .row {
+    margin: 0;
+  }
+  .assistant-scene .assistant:has(.turn) .composer :is(.scene-model, .spacer),
+  .assistant-scene .formatted-text .trial-metrics {
+    display: none;
+  }
+  .assistant-scene .scene-thread:has(.studio-run) .plan-dock {
+    order: 2;
+  }
+  .assistant-scene .scene-thread:has(.studio-run[data-state='waiting']) :is(.user-wrap, .turn-activity, .review-title) {
+    display: none;
+  }
+  .assistant-scene .work-rail .run-heading {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+  .assistant-scene .work-rail .run-step-head {
+    min-height: 30px;
+    padding-block: 3px;
+  }
+  .assistant-scene .work-rail .run-result {
+    padding-bottom: 0;
+  }
+  .assistant-scene .work-rail .decision-card :is(p, .choice, ul, .actions) {
+    margin-top: 4px;
+  }
+  .assistant-scene .work-rail .decision-card small {
+    font-size: 11px;
+  }
+  .assistant-scene .work-rail .decision-card .choice {
+    height: 29px;
+  }
+  .assistant-scene .work-rail .decision-card ul {
+    line-height: 1.5;
+  }
+  .assistant-scene .work-rail .decision-plan {
+    padding: 6px 10px;
+    margin-top: 5px;
+  }
+  .assistant-scene .work-rail .decision-plan details {
+    margin-top: 3px;
+  }
+  .assistant-scene .work-rail .decision-plan details div {
+    margin-top: 3px;
+    padding-top: 3px;
+  }
+}
+/* 连接外部题库：原生问答和操作授权卡在工具组里只保留一层边界。 */
+.assistant-scene .run-result :is(.question-card, .permission) {
+  box-shadow: none;
+  border: 0;
+  padding: 4px 2px;
+  margin: 0;
+}
+.assistant-scene .bench-sources a,
+.assistant-scene .bench-shell .valid {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-weight: 580;
+}
+.assistant-scene .bench-sources p,
+.assistant-scene .bench-shell p {
+  margin: 7px 0 13px;
+  font-size: 13px;
+}
+.assistant-scene .bench-shell .valid {
+  color: var(--green);
+  margin-bottom: 0;
+}
+.assistant-scene .bench-shell .shell-card {
+  margin-block: 8px;
+}
+.assistant-scene .run-result .actions {
+  justify-content: end;
+}
+/* 保存分支后在原窗口展开会话，让提案和评测计划连续出现。 */
+@media (prefers-reduced-motion: no-preference) {
+  .expanded-plan .assistant-scene {
+    animation: expand-plan 0.47s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes expand-plan {
+    from {
+      opacity: 0.45;
+      transform: translateX(6%) scale(0.97);
+      transform-origin: right;
+    }
+  }
+}

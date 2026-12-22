@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 212 212" role="img" aria-label="adam助手">
+  <title>adam助手</title>
+  <style>
+    .adam-signal { animation: adam-breath 16s cubic-bezier(.37,0,.63,1) infinite; transform-origin: 0 0; }
+    .adam-light { animation: adam-lustre 16s cubic-bezier(.37,0,.63,1) infinite; }
+    @keyframes adam-breath { 0%,100% { transform: scale(.93) } 50% { transform: scale(1.095) } }
+    @keyframes adam-lustre { 0%,100% { opacity: .08 } 50% { opacity: .54 } }
+    @media (prefers-reduced-motion:reduce) { .adam-signal,.adam-light { animation: none } }
+  </style>
+  <defs>
+    <radialGradient id="adam-red" cx=".32" cy=".25" r=".79">
+      <stop stop-color="#FF7345"/><stop offset=".55" stop-color="#F34B26"/><stop offset="1" stop-color="#D83719"/>
+    </radialGradient>
+    <radialGradient id="adam-glint" cx=".31" cy=".23" r=".56">
+      <stop stop-color="#FFCF9D"/><stop offset="1" stop-color="#FFB77A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M141 79 115.4 28.6C109 15.9 91 15.9 84.6 28.6L20.7 157.7C13.2 173 27.8 187.8 43.4 179.1L137 128.7C148.5 122.5 160.8 125 166.3 136.2L177.1 157.7C184.8 173 170 187.8 154.4 179.1L77 135.8C59.5 126 66.3 103 85 103H163" fill="none" stroke="#17181B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(193 103)">
+    <g class="adam-signal">
+      <circle r="12" fill="url(#adam-red)"/>
+      <circle class="adam-light" r="12" fill="url(#adam-glint)" opacity=".28"/>
+    </g>
+  </g>
+</svg>

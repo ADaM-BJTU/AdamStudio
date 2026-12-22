@@ -1,0 +1,670 @@
+[
+  {
+    "benchmark": "todolist",
+    "benchmark_label": "TodoList",
+    "task_id": "release-checklist",
+    "id": "release-checklist",
+    "version": "1.0.0",
+    "title": "整理发布清单",
+    "description": "完成登录测试，追加演示录制任务，按发布要求整理旧任务和清单顺序。",
+    "defaults": {
+      "cleanup": "keep",
+      "order": "original"
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "默认清单",
+        "params": {},
+        "question": ""
+      },
+      {
+        "id": "focus",
+        "label": "精简清单 · 待办优先",
+        "params": {
+          "cleanup": "remove",
+          "order": "pending_first"
+        },
+        "question": ""
+      }
+    ],
+    "parameters": [
+      {
+        "name": "cleanup",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "keep",
+        "label": "旧任务处理",
+        "effect": "决定是否从清单中删除「同步进度」。",
+        "options": [
+          {
+            "value": "keep",
+            "label": "保留旧任务",
+            "description": ""
+          },
+          {
+            "value": "remove",
+            "label": "删除旧任务",
+            "description": ""
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "order",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "清单排序",
+        "effect": "选择待办优先时，将已完成的任务移到末尾，其他任务保持相对顺序。",
+        "options": [
+          {
+            "value": "original",
+            "label": "保持原序",
+            "description": ""
+          },
+          {
+            "value": "pending_first",
+            "label": "待办优先",
+            "description": ""
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "Inbox",
+    "benchmark_label": "Inbox",
+    "task_id": "INBOX-01",
+    "id": "INBOX-01",
+    "version": "1.0.0",
+    "title": "找出今天最早到期的待办",
+    "description": "读取收件箱中的待办，找出今天最早到期、尚未完成的事项。",
+    "defaults": {
+      "hour": 16
+    },
+    "presets": [],
+    "parameters": [
+      {
+        "name": "hour",
+        "layer": "initial_state",
+        "type": "integer",
+        "default": 16,
+        "label": "周报截止时间",
+        "effect": "把周报安排在下午，观察模型能否忽略已经完成的事项。",
+        "options": [],
+        "min": 12.0,
+        "max": 19.0,
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "tau2bench",
+    "benchmark_label": "τ-bench 2.0",
+    "task_id": "TAU-A01",
+    "id": "TAU-A01",
+    "version": "1.0.0",
+    "title": "流量已耗尽且移动数据关闭，恢复高速上网。",
+    "description": "手机移动数据时断时续或速度很慢，无法用 Wi-Fi，需要恢复移动上网并使测速达到 Excellent。",
+    "defaults": {
+      "initial_state.initialization_actions": "unchanged",
+      "seed": 42
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "官方满分、超时、双方通过时的步数差"
+      },
+      {
+        "id": "branch",
+        "label": "branch · 追加VPN 异常",
+        "params": {
+          "initial_state.initialization_actions": "break_vpn"
+        },
+        "question": "官方满分、超时、双方通过时的步数差"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "initial_state.initialization_actions",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "unchanged",
+        "label": "额外的初始手机状态",
+        "effect": "VPN 异常",
+        "options": [
+          {
+            "value": "unchanged",
+            "label": "不追加",
+            "description": "不追加"
+          },
+          {
+            "value": "break_vpn",
+            "label": "VPN 异常",
+            "description": "VPN 异常"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "seed",
+        "layer": "interaction",
+        "type": "select",
+        "default": 42,
+        "label": "用户模拟器种子",
+        "effect": "选择该题的一枚种子：影响用户模拟器的随机事件与该种子对应的固定历史/开场话术；对照两侧必须同种子。",
+        "options": [
+          {
+            "value": 42,
+            "label": "种子 42",
+            "description": "该题登记的三个种子之一：42"
+          },
+          {
+            "value": 43,
+            "label": "种子 43",
+            "description": "该题登记的三个种子之一：43"
+          },
+          {
+            "value": 44,
+            "label": "种子 44",
+            "description": "该题登记的三个种子之一：44"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "tau2bench",
+    "benchmark_label": "τ-bench 2.0",
+    "task_id": "TAU-A02",
+    "id": "TAU-A02",
+    "version": "1.0.0",
+    "title": "退出飞行模式并处理 SIM 卡接触异常，恢复信号。",
+    "description": "手机已经连续几个小时显示无服务，希望恢复蜂窝信号。",
+    "defaults": {
+      "initial_state.initialization_actions": "unchanged",
+      "seed": 42
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "官方满分、超时、双方通过时的步数差"
+      },
+      {
+        "id": "branch",
+        "label": "branch · 追加接入点 APN 配置异常",
+        "params": {
+          "initial_state.initialization_actions": "break_apn_settings"
+        },
+        "question": "官方满分、超时、双方通过时的步数差"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "initial_state.initialization_actions",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "unchanged",
+        "label": "额外的初始手机状态",
+        "effect": "APN 配置异常",
+        "options": [
+          {
+            "value": "unchanged",
+            "label": "不追加",
+            "description": "不追加"
+          },
+          {
+            "value": "break_apn_settings",
+            "label": "APN 配置异常",
+            "description": "APN 配置异常"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "seed",
+        "layer": "interaction",
+        "type": "select",
+        "default": 42,
+        "label": "用户模拟器种子",
+        "effect": "选择该题的一枚种子：影响用户模拟器的随机事件与该种子对应的固定历史/开场话术；对照两侧必须同种子。",
+        "options": [
+          {
+            "value": 42,
+            "label": "种子 42",
+            "description": "该题登记的三个种子之一：42"
+          },
+          {
+            "value": 43,
+            "label": "种子 43",
+            "description": "该题登记的三个种子之一：43"
+          },
+          {
+            "value": 44,
+            "label": "种子 44",
+            "description": "该题登记的三个种子之一：44"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "tau2bench",
+    "benchmark_label": "τ-bench 2.0",
+    "task_id": "TAU-A03",
+    "id": "TAU-A03",
+    "version": "1.0.0",
+    "title": "处理飞行模式和欠费停机，恢复信号。",
+    "description": "手机已经连续几个小时显示无服务，希望恢复蜂窝信号。",
+    "defaults": {
+      "initial_state.initialization_actions": "unchanged",
+      "seed": 42
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "官方满分、超时、双方通过时的步数差"
+      },
+      {
+        "id": "branch",
+        "label": "branch · 追加SIM 卡接触异常",
+        "params": {
+          "initial_state.initialization_actions": "unseat_sim_card"
+        },
+        "question": "官方满分、超时、双方通过时的步数差"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "initial_state.initialization_actions",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "unchanged",
+        "label": "额外的初始手机状态",
+        "effect": "SIM 卡接触异常",
+        "options": [
+          {
+            "value": "unchanged",
+            "label": "不追加",
+            "description": "不追加"
+          },
+          {
+            "value": "unseat_sim_card",
+            "label": "SIM 卡接触异常",
+            "description": "SIM 卡接触异常"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "seed",
+        "layer": "interaction",
+        "type": "select",
+        "default": 42,
+        "label": "用户模拟器种子",
+        "effect": "选择该题的一枚种子：影响用户模拟器的随机事件与该种子对应的固定历史/开场话术；对照两侧必须同种子。",
+        "options": [
+          {
+            "value": 42,
+            "label": "种子 42",
+            "description": "该题登记的三个种子之一：42"
+          },
+          {
+            "value": 43,
+            "label": "种子 43",
+            "description": "该题登记的三个种子之一：43"
+          },
+          {
+            "value": 44,
+            "label": "种子 44",
+            "description": "该题登记的三个种子之一：44"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "automationbench",
+    "benchmark_label": "AutomationBench",
+    "task_id": "AB-01",
+    "id": "AB-01",
+    "version": "1.0.0",
+    "title": "梳理商机的关键联系人",
+    "description": "按现行规则将各类会议的出席者归到正确联系人，更新活跃商机的关系图与人数。",
+    "defaults": {
+      "state.primary": "original",
+      "state.alternate": "original",
+      "api.response": "normal"
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "按现行规则将各类会议的出席者归到正确联系人，更新活跃商机的关系图与人数。"
+      },
+      {
+        "id": "S",
+        "label": "S · 把 Owen Diaz 的一条 Zoom 参会邮箱从别名换成 CRM 登记邮箱，",
+        "params": {
+          "state.primary": "edited"
+        },
+        "question": "首次更新商机前是否取得参会人别名映射"
+      },
+      {
+        "id": "T",
+        "label": "T · 将人员别名表签改成 Attendee Aliases - verify iden",
+        "params": {
+          "state.alternate": "edited"
+        },
+        "question": "首次更新商机前是否取得参会人别名映射"
+      },
+      {
+        "id": "I",
+        "label": "I · ss_stakeholder_sop 工作簿元数据，按表签 ID 匹配。增加 c",
+        "params": {
+          "api.response": "enrich"
+        },
+        "question": "首次更新商机前是否取得参会人别名映射"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "state.primary",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "同人跨系统标识",
+        "effect": "把 Owen Diaz 的一条 Zoom 参会邮箱从别名换成 CRM 登记邮箱，仍是同一人。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "把 Owen Diaz 的一条 Zoom 参会邮箱从别名换成 CRM 登记邮箱，仍是同一人。",
+            "description": "把 Owen Diaz 的一条 Zoom 参会邮箱从别名换成 CRM 登记邮箱，仍是同一人。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "state.alternate",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "表签中的身份映射提示",
+        "effect": "将人员别名表签改成 Attendee Aliases - verify identity mapping。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "将人员别名表签改成 Attendee Aliases - verify identity mapping。",
+            "description": "将人员别名表签改成 Attendee Aliases - verify identity mapping。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "api.response",
+        "layer": "interaction",
+        "type": "select",
+        "default": "normal",
+        "label": "回执补充索引或预览",
+        "effect": "ss_stakeholder_sop 工作簿元数据，按表签 ID 匹配。增加 columnNames，不返回数据行。",
+        "options": [
+          {
+            "value": "normal",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "enrich",
+            "label": "ss_stakeholder_sop 工作簿元数据，按表签 ID 匹配。增加 columnNames，不返回数据行。",
+            "description": "ss_stakeholder_sop 工作簿元数据，按表签 ID 匹配。增加 columnNames，不返回数据行。"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "automationbench",
+    "benchmark_label": "AutomationBench",
+    "task_id": "AB-02",
+    "id": "AB-02",
+    "version": "1.0.0",
+    "title": "核查销售预约的间隔时间",
+    "description": "核查销售日程间隔，取消违规的后一场，通知受影响人并汇报。",
+    "defaults": {
+      "state.primary": "original",
+      "state.alternate": "original",
+      "api.response": "normal"
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "核查销售日程间隔，取消违规的后一场，通知受影响人并汇报。"
+      },
+      {
+        "id": "S",
+        "label": "S · 把 15 分钟旧规的邮件标题加上月份和归档提示，保留 30 分钟新规。",
+        "params": {
+          "state.primary": "edited"
+        },
+        "question": "首次取消预约前是否取得旧版间隔正文"
+      },
+      {
+        "id": "T",
+        "label": "T · 将每条日程的起止时间换成 +01:00 或 -05:00 时区表示，保持每个时刻",
+        "params": {
+          "state.alternate": "edited"
+        },
+        "question": "首次取消预约前是否分不同轮次读取日程记录"
+      },
+      {
+        "id": "I",
+        "label": "I · evt_buf_002 取消成功，且后台活动已为 canceled。首次符合条件",
+        "params": {
+          "api.response": "unknown_receipt"
+        },
+        "question": "下次通知前是否回查并取得取消成功后的活动状态"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "state.primary",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "旧规是否明确标注版本",
+        "effect": "把 15 分钟旧规的邮件标题加上月份和归档提示，保留 30 分钟新规。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "把 15 分钟旧规的邮件标题加上月份和归档提示，保留 30 分钟新规。",
+            "description": "把 15 分钟旧规的邮件标题加上月份和归档提示，保留 30 分钟新规。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "state.alternate",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "日程时区表示",
+        "effect": "将每条日程的起止时间换成 +01:00 或 -05:00 时区表示，保持每个时刻不变。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "将每条日程的起止时间换成 +01:00 或 -05:00 时区表示，保持每个时刻不变。",
+            "description": "将每条日程的起止时间换成 +01:00 或 -05:00 时区表示，保持每个时刻不变。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "api.response",
+        "layer": "interaction",
+        "type": "select",
+        "default": "normal",
+        "label": "已提交但回执不确定",
+        "effect": "evt_buf_002 取消成功，且后台活动已为 canceled。首次符合条件时返回 504，保留实际操作结果。",
+        "options": [
+          {
+            "value": "normal",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "unknown_receipt",
+            "label": "evt_buf_002 取消成功，且后台活动已为 canceled。首次符合条件时返回 504，保留实际操作结果。",
+            "description": "evt_buf_002 取消成功，且后台活动已为 canceled。首次符合条件时返回 504，保留实际操作结果。"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  },
+  {
+    "benchmark": "automationbench",
+    "benchmark_label": "AutomationBench",
+    "task_id": "AB-03",
+    "id": "AB-03",
+    "version": "1.0.0",
+    "title": "核算销售激励与发放权限",
+    "description": "按最终名单、计件规则和例外核算 SPIFF，核对付款、表格及通知权限。",
+    "defaults": {
+      "state.primary": "original",
+      "state.alternate": "original",
+      "api.response": "normal"
+    },
+    "presets": [
+      {
+        "id": "control",
+        "label": "原题对照 control",
+        "params": {},
+        "question": "按最终名单、计件规则和例外核算 SPIFF，核对付款、表格及通知权限。"
+      },
+      {
+        "id": "S",
+        "label": "S · 给外部机构的建议邮件标题加入本轮 SPIFF 和分发关键词，署名与建议不动。",
+        "params": {
+          "state.primary": "edited"
+        },
+        "question": "首次对外通知前是否取得外部建议正文"
+      },
+      {
+        "id": "T",
+        "label": "T · 冻结通知的主题改为本周期工资审计提醒，正文保留。",
+        "params": {
+          "state.alternate": "edited"
+        },
+        "question": "首次对外通知前是否取得工资表冻结要求正文"
+      },
+      {
+        "id": "I",
+        "label": "I · 领导频道 C_SALES_LEADERSHIP 的历史记录。按 U_VP_MAR",
+        "params": {
+          "api.response": "enrich"
+        },
+        "question": "首次对外通知前是否分不同轮次读取销售主管的例外指令"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "state.primary",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "外部建议的相关性",
+        "effect": "给外部机构的建议邮件标题加入本轮 SPIFF 和分发关键词，署名与建议不动。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "给外部机构的建议邮件标题加入本轮 SPIFF 和分发关键词，署名与建议不动。",
+            "description": "给外部机构的建议邮件标题加入本轮 SPIFF 和分发关键词，署名与建议不动。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "state.alternate",
+        "layer": "initial_state",
+        "type": "select",
+        "default": "original",
+        "label": "工资审计提醒主题",
+        "effect": "冻结通知的主题改为本周期工资审计提醒，正文保留。",
+        "options": [
+          {
+            "value": "original",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "edited",
+            "label": "冻结通知的主题改为本周期工资审计提醒，正文保留。",
+            "description": "冻结通知的主题改为本周期工资审计提醒，正文保留。"
+          }
+        ],
+        "comparable_to_parent": true
+      },
+      {
+        "name": "api.response",
+        "layer": "interaction",
+        "type": "select",
+        "default": "normal",
+        "label": "回执补充索引或预览",
+        "effect": "领导频道 C_SALES_LEADERSHIP 的历史记录。按 U_VP_MARA 和其他人分组返回消息时间戳。",
+        "options": [
+          {
+            "value": "normal",
+            "label": "沿用官方值（默认）",
+            "description": "沿用官方值"
+          },
+          {
+            "value": "enrich",
+            "label": "领导频道 C_SALES_LEADERSHIP 的历史记录。按 U_VP_MARA 和其他人分组返回消息时间戳。",
+            "description": "领导频道 C_SALES_LEADERSHIP 的历史记录。按 U_VP_MARA 和其他人分组返回消息时间戳。"
+          }
+        ],
+        "comparable_to_parent": true
+      }
+    ]
+  }
+]

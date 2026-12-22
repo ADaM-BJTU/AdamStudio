@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   品牌色沿用 Adam Studio 的朱红（#F34B26），再配一组明快的辅助色，
+   让页面「活泼」但不花：同一屏里一般只出现 1 个主色 + 1~2 个点缀色。 */
+@theme {
+  --font-sans: "Inter Variable", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #17181b;
+  --color-ink-soft: #2a2b31;
+  --color-muted: #6b6b72;
+  --color-paper: #fbf8f3;
+  --color-cream: #f3ede3;
+  --color-line: #e7e0d4;
+
+  --color-brand: #f34b26;
+  --color-brand-deep: #d83719;
+  --color-coral: #ff7345;
+  --color-grape: #7b61ff;
+  --color-lime: #c5f04a;
+  --color-sky: #4cb8ff;
+  --color-sun: #ffc83d;
+  --color-mint: #34d39e;
+  --color-pink: #ff8fc7;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-wiggle: wiggle 3.2s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 13%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 2px, transparent 2px 7px);
+}
+
+@utility fade-mask {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+
+@utility edge-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* 全局胶片颗粒：极淡，只为让大面积纯色不那么「塑料」 */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ───────────── 技术报告正文排版 ───────────── */
+.prose-report {
+  font-size: 17px;
+  line-height: 1.9;
+  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+}
+.prose-report p { margin: 0 0 1.25rem; }
+.prose-report strong { color: var(--color-ink); font-weight: 650; }
+.prose-report a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+.prose-report ul { margin: 0 0 1.25rem; padding-left: 1.25rem; list-style: none; }
+.prose-report ul > li { position: relative; margin: 0.4rem 0; }
+.prose-report ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.78em;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--color-brand);
+}
+.prose-report code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

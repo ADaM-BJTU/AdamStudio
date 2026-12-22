@@ -1,0 +1,94 @@
+[
+  {
+    "id": "92c85c11",
+    "branch": "release-checklist-base",
+    "model": "glm-5.3-flash",
+    "seconds": 7.92,
+    "tokens": 474,
+    "input": 148,
+    "output": 326,
+    "cost": 0.000185,
+    "checks": {
+      "tasks": true,
+      "completed": true,
+      "order": true
+    },
+    "reward": 1.0,
+    "actions": [
+      {
+        "tool": "complete",
+        "target": "测试登录",
+        "items": {
+          "核对文案": false,
+          "测试登录": true,
+          "同步进度": false
+        }
+      },
+      {
+        "tool": "add",
+        "target": "录制演示",
+        "items": {
+          "核对文案": false,
+          "测试登录": true,
+          "同步进度": false,
+          "录制演示": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "410207df",
+    "branch": "release-checklist-focus",
+    "model": "glm-5.3-flash",
+    "seconds": 5.04,
+    "tokens": 419,
+    "input": 158,
+    "output": 261,
+    "cost": 0.000154,
+    "checks": {
+      "tasks": true,
+      "completed": true,
+      "order": true
+    },
+    "reward": 1.0,
+    "actions": [
+      {
+        "tool": "complete",
+        "target": "测试登录",
+        "items": {
+          "核对文案": false,
+          "测试登录": true,
+          "同步进度": false
+        }
+      },
+      {
+        "tool": "add",
+        "target": "录制演示",
+        "items": {
+          "核对文案": false,
+          "测试登录": true,
+          "同步进度": false,
+          "录制演示": false
+        }
+      },
+      {
+        "tool": "remove",
+        "target": "同步进度",
+        "items": {
+          "核对文案": false,
+          "测试登录": true,
+          "录制演示": false
+        }
+      },
+      {
+        "tool": "pending_first",
+        "target": "",
+        "items": {
+          "核对文案": false,
+          "录制演示": false,
+          "测试登录": true
+        }
+      }
+    ]
+  }
+]

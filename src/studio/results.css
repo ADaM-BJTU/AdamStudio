@@ -1,0 +1,805 @@
+/* 使用 Studio 主题和原生表单，宽度、行高随演示窗口变化。 */
+.rs-scene {
+  container: results / size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--dashboard);
+  overflow: hidden;
+  --vermilion: #d23c23;
+  --vermilion-soft: #fdf4f2;
+}
+.rs-scene :is(.batch-grid, .rs-trace) {
+  display: grid;
+  height: 100%;
+  padding: 10px 1.6cqw 3cqh;
+  gap: 1.5cqw;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(328px, 33cqw, 420px);
+}
+.batch-main,
+.batch-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqh;
+  min-height: 0;
+  min-width: 0;
+}
+.batch-table,
+.batch-side,
+.dispatch-trace,
+.rs-trial {
+  background: var(--paper);
+  border-radius: var(--panel-radius);
+}
+.batch-title,
+.batch-find,
+.batch-side h2,
+.batch-line span,
+.batch-label label,
+.batch-input,
+.batch-mode,
+.batch-mode button,
+.batch-presets button,
+.dispatch-trace h2,
+.dispatch-trace a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.batch-title {
+  min-height: 36px;
+}
+.batch-title h1 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+.batch-title small,
+.batch-line,
+.batch-side,
+.dispatch-trace {
+  font-size: 13px;
+}
+.batch-title small,
+.batch-line span,
+.batch-label {
+  color: var(--muted);
+}
+.batch-find,
+.batch-input {
+  border-radius: 11px;
+  background: var(--paper);
+  padding: 0 12px;
+  height: 36px;
+  color: var(--muted);
+}
+.batch-find input,
+.batch-input input {
+  background: none;
+  min-width: 0;
+  width: 140px;
+  outline: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+}
+.batch-find:focus-within,
+.batch-input:focus-within {
+  box-shadow: 0 0 0 1px var(--energy);
+}
+.batch-table {
+  flex: 1;
+}
+.batch-line {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 75px minmax(145px, 1fr) 1.25fr 110px;
+  align-items: center;
+  padding: 0 1.45cqw;
+  min-height: clamp(33px, 7.6cqh, 50px);
+  border-bottom: 1px solid var(--rim);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.45;
+}
+.batch-line b {
+  font-weight: 570;
+}
+.batch-line span {
+  gap: 4px;
+}
+.batch-line input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--vermilion);
+  margin: 0;
+  cursor: pointer;
+}
+.batch-line[data-picked='true'] {
+  background: #e6603209;
+}
+.batch-line:hover,
+.batch-line[data-focus='true'] {
+  background: var(--tint);
+}
+.batch-label {
+  position: sticky;
+  top: 0;
+  background: var(--pane);
+  z-index: 1;
+  cursor: default;
+  font-size: 12px;
+}
+.batch-label label {
+  cursor: pointer;
+}
+.batch-line progress,
+.batch-notes progress {
+  width: 82%;
+  height: 6px;
+  accent-color: var(--green);
+}
+.batch-line:enabled span:last-child {
+  color: var(--green);
+}
+.batch-line:disabled {
+  opacity: 0.78;
+}
+.batch-empty {
+  padding: 22px;
+  color: var(--muted);
+}
+.batch-side {
+  padding: 2.7cqh 1.7cqw;
+  gap: 1.8cqh;
+}
+.batch-side h2 {
+  font-size: 16px;
+}
+.batch-notes {
+  flex: 1;
+  line-height: 1.7;
+}
+.batch-notes > p {
+  margin: 1.6cqh 0 2.2cqh;
+  font-size: 14px;
+}
+.batch-notes > strong {
+  font-size: 30px;
+  display: block;
+}
+.batch-notes .message {
+  margin-left: auto;
+  width: fit-content;
+}
+.batch-presets {
+  display: grid;
+  gap: 6px;
+}
+.batch-presets button,
+.batch-mode button {
+  padding: 8px 11px;
+  background: var(--pane);
+  border-radius: 10px;
+  justify-content: space-between;
+  text-align: left;
+}
+.batch-presets button:hover,
+.batch-mode [aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.batch-input {
+  margin-top: 2cqh;
+  border: 1px solid var(--line);
+  height: 45px;
+  padding-right: 7px;
+}
+.batch-input input {
+  flex: 1;
+}
+.batch-input button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--ink);
+  color: white;
+}
+.batch-mode {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.batch-mode button {
+  font-size: 13px;
+  gap: 4px;
+}
+.batch-mode input {
+  width: 100px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: none;
+}
+.batch-launch.btn {
+  width: 100%;
+  height: 41px;
+  flex: none;
+  justify-content: center;
+  border-radius: 12px;
+}
+.dispatch-trace {
+  width: min(760px, 95%);
+  margin: 1cqh auto;
+  max-height: 96%;
+  padding: 3cqh 3cqw;
+}
+.dispatch-trace h2 {
+  font-size: 16px;
+}
+.dispatch-trace h2 button {
+  margin-left: auto;
+}
+.dispatch-trace p {
+  margin: 15px 0;
+  color: var(--muted);
+}
+.dispatch-trace > button:not(.btn) {
+  border-top: 1px solid var(--line);
+  display: block;
+  width: 100%;
+  padding: 3cqh 0;
+  text-align: left;
+  font-size: 15px;
+}
+.dispatch-trace > button svg {
+  vertical-align: middle;
+  color: var(--green);
+  margin-right: 8px;
+}
+.dispatch-trace small {
+  display: block;
+  padding: 10px 24px 0;
+  line-height: 1.7;
+}
+.dispatch-trace a {
+  margin: 12px 0 22px;
+  color: var(--accent);
+}
+/* 同一条记录的原文、用量和助手证据共享选择。 */
+.rs-scene .eval-content {
+  grid-area: auto;
+  min-width: 0;
+  padding: 0;
+}
+.rs-scene .ev-heading h1 {
+  font-size: 23px;
+}
+.rs-scene .btn {
+  text-decoration: none;
+}
+.rs-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 2.2cqh 0;
+}
+.rs-records .ev-history {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+  padding: 2cqh 13px;
+  margin: 0;
+  border: 1px solid transparent;
+  background: var(--paper);
+  border-radius: 14px;
+  align-items: center;
+}
+.rs-records .ev-history[aria-pressed='true'] {
+  border-color: var(--energy);
+  background: var(--solid);
+  box-shadow: var(--lift);
+}
+.rs-records small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 11px;
+}
+.rs-trial {
+  padding: 2.8cqh 18px;
+}
+.rs-trial .trial-head {
+  margin: 0;
+}
+.rs-trial h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.rs-trial .trial-metrics {
+  margin: 2cqh 0;
+  padding: 1.8cqh 14px;
+  font-size: 12px;
+  gap: 6px;
+}
+.rs-trial .trial-metrics dd {
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.rs-trial .trial-tests {
+  margin: 2cqh 0 0;
+  font-size: 12px;
+}
+.rs-trial .trial-tests span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.rs-trial .trial-tests svg {
+  width: 15px;
+}
+.read-chain {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.read-chain button {
+  font-size: 12px;
+  background: var(--pane);
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.read-chain [aria-pressed='true'],
+.read-chain button:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+.read-line {
+  padding: 1.8cqh 14px;
+  margin-top: 1.6cqh;
+  min-height: 14cqh;
+  max-height: 28cqh;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.read-line b {
+  color: var(--muted);
+  font-weight: 550;
+}
+.read-line pre,
+.read-sources pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 var(--code-font);
+  margin: 5px 0;
+}
+.studio .rs-trace .assistant.rs-chat {
+  grid-area: auto;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  z-index: auto;
+  --chat-padding: 17px;
+}
+.rs-chat .conversation {
+  padding: 0 var(--chat-padding);
+  scrollbar-gutter: auto;
+}
+.rs-chat .panel-head {
+  min-height: 51px;
+  justify-content: space-between;
+}
+.rs-chat .message.reply {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.rs-chat .message.reply p + p {
+  margin-top: 8px;
+}
+.rs-chat .chat-foot {
+  padding-top: 9px;
+}
+.rs-chat .chat-foot > .btn {
+  width: 100%;
+  height: 39px;
+  border-radius: 12px;
+}
+.read-sources {
+  margin: 1.7cqh 0;
+}
+.read-sources details {
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.read-sources summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: clamp(26px, 6cqh, 39px);
+  cursor: pointer;
+}
+.read-sources summary::-webkit-details-marker {
+  display: none;
+}
+.read-sources svg {
+  width: 13px;
+  color: var(--muted);
+}
+.read-sources svg:first-child {
+  color: var(--green);
+}
+.read-sources code {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.read-sources pre {
+  font-size: 12px;
+  padding: 10px;
+  background: var(--pane);
+  border-radius: 9px;
+}
+.read-sources details[open] svg:last-child {
+  transform: rotate(180deg);
+}
+.rs-chat .read-cite {
+  color: var(--accent);
+  font-size: inherit;
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-scene :is(.rs-trial, .read-line, .message, .batch-notes, .read-sources) {
+    animation: enter 0.25s var(--ease);
+  }
+}
+@container results (max-width:980px) {
+  .batch-line {
+    grid-template-columns: 60px 1fr 1fr 100px;
+    font-size: 12px;
+  }
+  .rs-trial .trial-head code {
+    display: none;
+  }
+  .rs-trial .trial-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .rs-records .ev-history {
+    padding: 9px 6px;
+    gap: 2px;
+  }
+  .rs-records .ev-reward {
+    min-width: 19px;
+    padding: 0;
+    font-size: 11px;
+  }
+  .rs-records {
+    gap: 6px;
+  }
+  .rs-trial {
+    padding: 12px;
+  }
+}
+/* 手机上保留题库勾选和底部启动；复盘时原文与引用同时可见。 */
+@container results (max-width:790px) {
+  .rs-scene :is(.batch-grid, .rs-trace) {
+    padding: 5px 9px 9px;
+    gap: 8px;
+    grid-template: minmax(0, 1fr) minmax(0, 47%) / minmax(0, 1fr);
+  }
+  .batch-title {
+    min-height: 30px;
+    gap: 5px;
+  }
+  .batch-title h1,
+  .rs-scene .ev-heading h1 {
+    font-size: 16px;
+  }
+  .batch-title small {
+    font-size: 11px;
+  }
+  .batch-find {
+    height: 29px;
+    padding: 0 7px;
+  }
+  .batch-find input {
+    width: 78px;
+    font-size: 12px;
+  }
+  .batch-main {
+    gap: 6px;
+  }
+  .batch-line {
+    grid-template-columns: 52px 1fr 97px;
+    min-height: 32px;
+    padding: 0 9px;
+  }
+  .batch-line > :nth-child(3) {
+    display: none;
+  }
+  .batch-side {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .batch-side h2 {
+    font-size: 13px;
+  }
+  .batch-side h2 [data-orb-seat] {
+    width: 22px;
+    height: 22px;
+  }
+  .batch-notes > p {
+    font-size: 12px;
+    margin: 0 0 4px;
+  }
+  .batch-presets {
+    display: flex;
+    overflow: auto;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .batch-presets button,
+  .batch-mode button {
+    font-size: 11px;
+    flex-shrink: 0;
+    padding: 4px 6px;
+    gap: 3px;
+  }
+  .batch-presets svg {
+    display: none;
+  }
+  .batch-input {
+    height: 34px;
+    margin-top: 5px;
+  }
+  .batch-input button {
+    height: 24px;
+    width: 24px;
+  }
+  .batch-launch.btn {
+    height: 32px;
+    font-size: 12px;
+  }
+  .batch-mode input {
+    height: 25px;
+  }
+  .batch-notes .message {
+    display: none;
+  }
+  .rs-scene .rs-trace {
+    grid-template-rows: minmax(0, 54%) minmax(0, 1fr);
+  }
+  .rs-scene .ev-heading {
+    gap: 4px;
+  }
+  .rs-scene .ev-heading .btn {
+    height: 26px;
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 2px;
+  }
+  .rs-scene .ev-heading .ev-tag,
+  .rs-trial .trial-head,
+  .rs-records small,
+  .rs-chat .user-wrap {
+    display: none;
+  }
+  .rs-records {
+    margin: 6px 0;
+  }
+  .rs-records .ev-history {
+    font-size: 11px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  .rs-records .ev-history b {
+    font-size: 11px;
+  }
+  .rs-records .ev-reward {
+    line-height: 16px;
+  }
+  .rs-trial {
+    padding: 6px;
+    border-radius: 11px;
+  }
+  .rs-trial .trial-metrics {
+    margin: 0 0 5px;
+    gap: 2px 5px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  .rs-trial .trial-metrics dd {
+    font-size: 11px;
+    margin: 0;
+  }
+  .read-chain {
+    gap: 3px;
+  }
+  .read-chain button {
+    font-size: 10px;
+    padding: 3px 4px;
+  }
+  .read-chain button span {
+    display: none;
+  }
+  .read-line {
+    margin-top: 5px;
+    padding: 4px 7px;
+    min-height: 45px;
+    max-height: 13cqh;
+    font-size: 10px;
+  }
+  .read-line pre {
+    font-size: 11px;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .rs-trial .trial-tests {
+    margin: 4px 0 0;
+    font-size: 10px;
+  }
+  .studio .rs-trace .assistant.rs-chat {
+    --chat-padding: 10px;
+  }
+  .rs-chat .panel-head {
+    min-height: 32px;
+    padding-inline: 10px;
+  }
+  .rs-chat .panel-head h2 {
+    font-size: 13px;
+  }
+  .read-sources {
+    margin: 0;
+  }
+  .read-sources summary {
+    min-height: 21px;
+    font-size: 11px;
+  }
+  .read-sources code {
+    font-size: 10px;
+  }
+  .rs-chat .message.reply,
+  .rs-chat .message.reply p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0;
+  }
+  .rs-chat .chat-foot {
+    padding-block: 4px 7px;
+  }
+  .rs-chat .chat-foot > .btn {
+    height: 29px;
+    font-size: 12px;
+  }
+  .dispatch-trace h2 {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+}
+/* 高亮来自复盘结论的引用，让左栏与 Adam 当前读到的步骤对应。 */
+.rs-scene .ev-heading a.btn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  font-size: 13px;
+}
+.read-chain [aria-pressed='true'] {
+  color: #11634e;
+  background: #e0f3eb;
+  box-shadow: inset 0 0 0 1px #a1cdbd;
+}
+.rs-chat .read-cite {
+  color: #126852;
+  cursor: pointer;
+}
+.read-excerpt {
+  font: 12px/1.7 var(--code-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  background: var(--pane);
+  padding: 9px 11px;
+  border-radius: 10px;
+  max-height: 15cqh;
+  overflow: auto;
+}
+.batch-line > span:last-child {
+  white-space: nowrap;
+}
+.batch-line > span:last-child svg {
+  width: 14px;
+  height: 14px;
+}
+@container results (max-width:790px) {
+  .read-excerpt {
+    display: none;
+  }
+  .rs-scene .ev-heading a.btn {
+    font-size: 11px;
+  }
+  .batch-line {
+    grid-template-columns: 50px 1fr 103px;
+  }
+  .batch-line > span:last-child {
+    gap: 3px;
+  }
+  .batch-line > span:last-child svg {
+    width: 12px;
+  }
+}
+/* 对照同一条回答：任务顺序直接显示为清单，原始 JSON 可按需展开。 */
+.read-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.read-items li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.read-items li span {
+  font-size: 0.84em;
+  color: var(--muted);
+}
+.read-items [data-done='true'] {
+  color: var(--green);
+}
+.read-items svg {
+  width: 14px;
+  height: 14px;
+}
+.rs-trial .read-line details {
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.rs-trial .read-line summary,
+.model-review summary {
+  cursor: pointer;
+}
+.model-review {
+  font-size: 13px;
+  margin-top: 9px;
+  color: #176550;
+}
+.model-review p {
+  color: var(--text);
+}
+@container results (max-width:790px) {
+  .read-items {
+    margin: 1px 0;
+    gap: 3px 7px;
+    font-size: 11px;
+  }
+  .rs-trial .read-line details {
+    font-size: 10px;
+  }
+  .read-items li {
+    gap: 2px;
+  }
+  .read-line {
+    max-height: 16cqh;
+  }
+  .rs-records .ev-history small {
+    display: none;
+  }
+}

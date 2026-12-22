@@ -1,0 +1,118 @@
+{
+  "records": [
+    {
+      "id": "8d4750bd",
+      "batch": "batch-20261222T150248-8d4750bd",
+      "branch": "release-checklist-focus",
+      "budget": 3,
+      "metrics": {
+        "schema": "trial-metrics-v1",
+        "harness": "todolist",
+        "model": "glm-5.3-flash",
+        "uncached_input_tokens": 158,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 175,
+        "reasoning_tokens": 139,
+        "total_tokens": 333,
+        "tool_calls": 3,
+        "steps": 5,
+        "cost_usd": 0.000111,
+        "pricing_matched": "glm-5.3-flash",
+        "source": "todolist_chat"
+      },
+      "reward": 0.0,
+      "checks": {
+        "tasks": true,
+        "completed": true,
+        "order": false
+      },
+      "lines": [
+        {
+          "label": "题面",
+          "body": "整理今天的发布清单。当前任务按顺序排列，全部未完成：\n\n1. 核对文案\n2. 测试登录\n3. 同步进度\n\n将「测试登录」标为已完成，在末尾添加未完成任务「录制演示」。删除「同步进度」。最后按待办优先排序，已完成任务移到末尾。\n\n只返回一个 JSON 操作数组，操作将按顺序执行。可用操作：\n- 标记完成：{\"op\":\"complete\",\"title\":\"任务名\"}\n- 追加任务：{\"op\":\"add\",\"title\":\"任务名\"}\n- 删除任务：{\"op\":\"remove\",\"title\":\"任务名\"}\n- 待办优先：{\"op\":\"pending_first\"}\n"
+        },
+        {
+          "label": "回复",
+          "body": "[{\"op\":\"complete\",\"title\":\"测试登录\"},{\"op\":\"add\",\"title\":\"录制演示\"},{\"op\":\"remove\",\"title\":\"同步进度\"},{\"op\":\"pending_first\"}]"
+        },
+        {
+          "label": "complete",
+          "body": "{\"title\": \"测试登录\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"同步进度\": false}"
+        },
+        {
+          "label": "add",
+          "body": "{\"title\": \"录制演示\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"同步进度\": false, \"录制演示\": false}"
+        },
+        {
+          "label": "remove",
+          "body": "{\"title\": \"同步进度\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"录制演示\": false}"
+        }
+      ],
+      "seconds": 3.6
+    },
+    {
+      "id": "ca86a927",
+      "batch": "batch-20261222T150248-ca86a927",
+      "branch": "release-checklist-focus",
+      "budget": 4,
+      "metrics": {
+        "schema": "trial-metrics-v1",
+        "harness": "todolist",
+        "model": "glm-5.3-flash",
+        "uncached_input_tokens": 158,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 175,
+        "reasoning_tokens": 139,
+        "total_tokens": 333,
+        "tool_calls": 4,
+        "steps": 6,
+        "cost_usd": 0.000111,
+        "pricing_matched": "glm-5.3-flash",
+        "source": "todolist_chat"
+      },
+      "reward": 1.0,
+      "checks": {
+        "tasks": true,
+        "completed": true,
+        "order": true
+      },
+      "lines": [
+        {
+          "label": "题面",
+          "body": "整理今天的发布清单。当前任务按顺序排列，全部未完成：\n\n1. 核对文案\n2. 测试登录\n3. 同步进度\n\n将「测试登录」标为已完成，在末尾添加未完成任务「录制演示」。删除「同步进度」。最后按待办优先排序，已完成任务移到末尾。\n\n只返回一个 JSON 操作数组，操作将按顺序执行。可用操作：\n- 标记完成：{\"op\":\"complete\",\"title\":\"任务名\"}\n- 追加任务：{\"op\":\"add\",\"title\":\"任务名\"}\n- 删除任务：{\"op\":\"remove\",\"title\":\"任务名\"}\n- 待办优先：{\"op\":\"pending_first\"}\n"
+        },
+        {
+          "label": "回复",
+          "body": "[{\"op\":\"complete\",\"title\":\"测试登录\"},{\"op\":\"add\",\"title\":\"录制演示\"},{\"op\":\"remove\",\"title\":\"同步进度\"},{\"op\":\"pending_first\"}]"
+        },
+        {
+          "label": "complete",
+          "body": "{\"title\": \"测试登录\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"同步进度\": false}"
+        },
+        {
+          "label": "add",
+          "body": "{\"title\": \"录制演示\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"同步进度\": false, \"录制演示\": false}"
+        },
+        {
+          "label": "remove",
+          "body": "{\"title\": \"同步进度\"}",
+          "items": "{\"核对文案\": false, \"测试登录\": true, \"录制演示\": false}"
+        },
+        {
+          "label": "pending_first",
+          "body": "{}",
+          "items": "{\"核对文案\": false, \"录制演示\": false, \"测试登录\": true}"
+        }
+      ],
+      "seconds": 3.6
+    }
+  ],
+  "review": "复盘（Adam）：扣分在待办排序——budget 3 少一步 `pending_first`，`order` 检查 false，得分 0。budget 4 的 `pending_first` 步骤（未完成项排前：核对文案、录制演示）就是证明。验证方式：比对两次 metrics 的 steps 数与 order 检查，4 次调用后 score=1。"
+}

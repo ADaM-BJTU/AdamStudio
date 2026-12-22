@@ -1,0 +1,376 @@
+/* 以承载窗口为断点，桌面保持 Studio 三栏，窄屏让各栏共用同一视区。 */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  container: stage / size;
+  --ui-font: var(--font-sans);
+  --code-font: var(--font-mono);
+}
+.studio {
+  height: 100%;
+  --left: clamp(208px, 21cqw, 260px);
+  --right: clamp(305px, 31cqw, 400px);
+  --inset: 1.4cqw;
+  grid-template-rows: 62px minmax(0, 1fr);
+  padding-bottom: var(--inset);
+}
+.studio.theater {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+.studio.theater.center header {
+  padding-inline: 2cqw;
+}
+.studio.theater.focus {
+  grid-template-rows: minmax(0, 1fr);
+}
+.studio .scroll {
+  overscroll-behavior: auto;
+}
+.studio [data-orb-seat] {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.studio .signature [data-orb-seat] {
+  width: 100%;
+  height: 100%;
+}
+.editing .editor-head .title-row {
+  min-height: 42px;
+}
+.editing .edit-chat {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  border: none;
+  overflow: hidden;
+}
+.edit-log {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+  padding: 12px var(--chat-padding) 18px;
+  animation: enter 0.32s var(--ease);
+}
+.edit-log > * {
+  flex: none;
+}
+.edit-log .quick {
+  font-size: 13px;
+  gap: 8px;
+  padding: 10px;
+  background: var(--pane);
+  border-radius: 12px;
+}
+.edit-log .quick:hover {
+  background: var(--line);
+}
+.edit-log .welcome {
+  padding-bottom: 12px;
+}
+/* 快捷指令与输入框共用两侧边距，图标和文字作为整体沿光球中线对齐。 */
+.edit-chat .welcome .quick {
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.edit-chat .chat-foot {
+  flex: none;
+}
+.edit-log .decision-card p {
+  margin-block: 14px;
+}
+.branch-name {
+  width: 100%;
+  background: white;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--rim);
+}
+.edit-shade {
+  position: absolute;
+  inset: 0;
+  background: #14152140;
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 9;
+}
+.edit-modal {
+  display: grid;
+  gap: 14px;
+  padding: 20px 24px 26px;
+  border-radius: 20px;
+  width: min(410px, 92%);
+  max-height: 90%;
+  background: white;
+  box-shadow: 0 12px 40px #16152629;
+  animation: enter 0.26s var(--ease);
+}
+.edit-modal h2,
+.edit-modal .row {
+  width: 100%;
+  justify-content: space-between;
+}
+.edit-modal .row {
+  font-size: 13px;
+  padding: 10px;
+  background: var(--pane);
+  border-radius: 10px;
+}
+.editing [data-applied='true'] .layer {
+  animation: applied 1.6s ease-out;
+}
+@keyframes applied {
+  from {
+    box-shadow:
+      0 0 0 2px #7f7ddd,
+      0 8px 28px #8585df55;
+  }
+  to {
+    box-shadow: none;
+  }
+}
+.mini-tabs {
+  display: none;
+}
+@container stage (width < 1130px) {
+  .editing .draft-note,
+  .editing header .preview span {
+    display: none;
+  }
+  .editing .studio-nav {
+    left: 44%;
+  }
+  .editing header .preview {
+    width: 38px;
+    padding: 0;
+  }
+  .editing .editor-head .btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .editing .editor-head h1 {
+    font-size: 21px;
+  }
+}
+@container stage (width < 940px) {
+  .studio.editing {
+    grid-template: minmax(0, 48px) 42px minmax(0, 1fr) / minmax(0, 1fr);
+    --left: 100%;
+    --right: 100%;
+    padding: 0 10px 10px;
+  }
+  .editing .mini-tabs {
+    grid-area: 2 / 1;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    justify-content: center;
+    padding-bottom: 5px;
+  }
+  .mini-tabs button {
+    flex: 1;
+    line-height: 30px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .mini-tabs button[aria-pressed='true'] {
+    background: white;
+    color: var(--ink);
+    box-shadow: var(--lift);
+  }
+  .studio.editing :is(.explorer, main, .edit-chat) {
+    grid-area: 3 / 1;
+    width: 100%;
+    margin: 0;
+  }
+  .editing:not([data-tab='0']) .explorer,
+  .editing:not([data-tab='1']) main,
+  .editing:not([data-tab='2']) .edit-chat,
+  .editing .directory-rail,
+  .editing .studio-nav {
+    display: none;
+  }
+  .editing .brand img {
+    width: 104px;
+  }
+  .editing .editor-body {
+    padding-block: 10px;
+  }
+  .editing .editor-head {
+    padding-top: 4px;
+  }
+  .editing header .btn.primary {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .studio.editing header :is(.icon, .btn) {
+    height: 32px;
+  }
+  .editing header .icon,
+  .editing header .preview {
+    width: 30px;
+  }
+  .editing .editor-head,
+  .editing main footer,
+  .editing .editor-body {
+    padding-inline: 2px;
+  }
+}
+@container stage (width < 630px) {
+  .center .brand {
+    display: none;
+  }
+  .studio.theater.center {
+    grid-template-rows: 51px minmax(0, 1fr);
+  }
+  .studio-nav button {
+    font-size: 12px;
+    height: 29px;
+  }
+  .studio .edit-chat .panel-head {
+    min-height: 45px;
+  }
+}
+@container stage (height < 520px) {
+  .edit-log .signature {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 4px;
+  }
+  .edit-log .welcome p {
+    margin-bottom: 12px;
+  }
+  .edit-log .welcome h3 {
+    font-size: 17px;
+  }
+  .edit-chat .panel-head {
+    min-height: 42px;
+  }
+  .edit-log {
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.studio .assistant .panel-head h2 span[data-orb-seat] {
+  display: block;
+}
+.editing .edit-chat .composer textarea {
+  height: 44px;
+}
+.editing .edit-log .review-field {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px 9px;
+}
+.edit-log .review-field .compare-strip {
+  font: 13px var(--ui-font);
+}
+@container stage (height < 570px) or (width < 940px) {
+  .editing .editor-body {
+    padding-block: 9px;
+  }
+  .editing .layer-title {
+    padding: 7px 14px;
+    font-size: 14px;
+  }
+  .editing .field {
+    padding: 9px 13px;
+  }
+  .editing .field-line {
+    gap: 5px;
+  }
+  .editing .edit-log {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  .editing .edit-log .review {
+    padding: 9px 10px;
+  }
+  .editing .edit-log .review .actions {
+    margin-top: 5px;
+    padding-top: 6px;
+  }
+  .editing .edit-log .review-field {
+    padding: 4px 6px;
+    margin-block: 4px;
+  }
+  .editing .edit-chat .composer {
+    display: flex;
+    align-items: center;
+    padding: 6px 9px;
+  }
+  .editing .edit-chat .composer textarea {
+    height: 27px;
+    line-height: 27px;
+    font-size: 13px;
+  }
+  .editing .edit-chat .composer .scene-model {
+    display: none;
+  }
+  .editing .edit-chat .composer .row {
+    margin: 0;
+    flex: none;
+  }
+  .editing .edit-chat .chat-foot {
+    padding: 4px 12px 12px;
+  }
+}
+.scene-pane {
+  width: 100%;
+  height: 100%;
+}
+.mini-tabs [data-orb-seat] {
+  width: 22px;
+  height: 22px;
+}
+.edit-modal h2 .icon {
+  margin-left: auto;
+}
+.studio .rs-shade .panel-head h2 > span[data-orb-seat],
+.edit-modal h2 [data-orb-seat] {
+  width: 24px;
+  height: 24px;
+}
+/* 插图只露出当前工具，保留卡内的确认、折叠和成绩详情。 */
+.studio.guide-tool,
+.studio.guide-tool .assistant,
+.studio.guide-tool .work-rail {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.studio.guide-tool .work-list {
+  padding: 0;
+  margin: 0;
+}
+.studio.guide-tool .studio-run {
+  margin: 0;
+  width: 100%;
+  border-color: transparent;
+  box-shadow: none;
+}
+.studio.guide-tool .review li {
+  line-height: 1.8;
+}

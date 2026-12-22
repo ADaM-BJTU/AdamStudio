@@ -1,0 +1,630 @@
+/* 后半页沿用暖白纸色和同一条版心，图形、表格与命令按内容分层。 */
+.publication {
+  --rule: #25231922;
+  --soft: #696861;
+  --red: #d94222;
+  scroll-margin-top: 85px;
+}
+.publication > div {
+  border-top: 1px solid var(--rule);
+  padding: clamp(50px, 6vw, 90px) 0;
+}
+.publication h2 {
+  font: 750 clamp(36px, 4.1vw, 58px)/1.14 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.publication p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.paper-label {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: 0.045em;
+  margin-bottom: 16px;
+}
+.paper-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 8%;
+}
+.paper-split > div > p:not(.setup-deps) {
+  max-width: 425px;
+  margin: 22px 0 0;
+}
+.paper-links,
+.publication :where(.paper-links, .guide-copy, .guide-heading) a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 550;
+  font-size: 14px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.paper-links {
+  gap: 24px;
+  margin-top: 30px;
+}
+.publication :where(.paper-links, .guide-copy, .guide-heading) a svg {
+  width: 16px;
+  height: 16px;
+}
+.publication a:hover {
+  color: var(--red);
+}
+.paper-action {
+  padding: 13px 21px;
+  border-radius: 100px;
+  color: white;
+  background: var(--color-ink);
+}
+.publication .paper-action:hover {
+  color: white;
+  background: var(--red);
+}
+.publication button {
+  cursor: pointer;
+}
+/* 使用说明：每段操作与它的原生界面并排，窄屏改为上下排版。 */
+.guide-heading,
+.plot-toolbar,
+.setup-code > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.guide-heading {
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.guide-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 6%;
+  margin-top: 44px;
+}
+.guide-step {
+  border-bottom: 1px solid var(--rule);
+  padding: 2px 0;
+}
+.guide-step:first-child {
+  border-top: 1px solid var(--rule);
+}
+.guide-step > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 610;
+  padding: 20px 0;
+  gap: 18px;
+}
+.guide-step > button small {
+  font: 500 13px var(--font-mono);
+  color: var(--soft);
+}
+.guide-step > button svg {
+  margin-left: auto;
+  margin-right: 4px;
+  width: 17px;
+  color: var(--soft);
+  transition: transform 0.25s;
+}
+.guide-step > button[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.guide-step > button[aria-expanded='true'] small,
+.guide-step > button[aria-expanded='true'] svg,
+.guide-step > button:hover {
+  color: var(--red);
+}
+.guide-copy {
+  padding: 0 25px 22px 34px;
+  animation: paper-in 0.3s both;
+}
+.guide-copy p {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.guide-copy a {
+  margin-top: 14px;
+}
+.guide-prompt {
+  background: #26200c09;
+  border-radius: 12px;
+  padding: 14px 14px 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+.guide-prompt button {
+  display: flex;
+  margin: 6px 0 0 auto;
+}
+.guide-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 465px;
+  min-width: 0;
+  border-radius: 22px;
+  padding: 32px;
+  background: radial-gradient(ellipse at 65% 15%, #f4f2ee, transparent 70%), #e9e7e1;
+  box-shadow: 0 1px 2px #2a26160a inset;
+  isolation: isolate;
+}
+.guide-picture:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#3b37251e 0.75px, transparent 0.9px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(135deg, #000, transparent 80%);
+}
+.guide-files,
+.guide-card {
+  width: 100%;
+  min-width: 0;
+  box-shadow:
+    0 1px 1px #2822150d,
+    0 2px 8px #28221508,
+    0 22px 45px -23px #372c184f,
+    0 0 0 1px #2e200c0e;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  animation: paper-in 0.36s var(--ease-spring);
+}
+.guide-card {
+  max-width: 425px;
+}
+.guide-card .studio-host {
+  height: auto;
+  container-type: inline-size;
+}
+.package-path,
+.package-tree > *,
+.inbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.package-path {
+  font-size: 13px;
+  color: var(--soft);
+  border-bottom: 1px solid #e9e8e6;
+  padding: 16px 20px;
+}
+.package-path b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.package-files {
+  display: grid;
+  grid-template-columns: minmax(190px, 41%) 1fr;
+}
+.package-tree {
+  background: #f8f8f7;
+  padding: 26px 14px;
+  color: #444345;
+  font-size: 13px;
+}
+.package-tree > * {
+  padding: 8px 7px;
+  width: 100%;
+  border-radius: 7px;
+  text-align: left;
+  white-space: nowrap;
+}
+.package-tree svg {
+  width: 15px;
+  height: 15px;
+  color: #717684;
+}
+.package-tree > span:nth-child(2) {
+  padding-left: 20px;
+}
+.package-tree > button {
+  padding-left: 32px;
+}
+.package-tree > button:last-child {
+  padding-left: 20px;
+}
+.package-tree button[aria-pressed='true'],
+.package-tree button:hover {
+  background: #e9e9ea;
+  color: #141518;
+}
+.package-tree button[aria-pressed='true'] svg {
+  color: var(--red);
+}
+.package-preview {
+  padding: 28px 24px;
+  animation: paper-in 0.28s;
+}
+.package-preview small {
+  font: 12px var(--font-mono);
+  color: #83827f;
+}
+.package-preview h3 {
+  font-size: 20px;
+  font-weight: 640;
+  margin: 6px 0 16px;
+}
+.inbox-item {
+  font-size: 14px;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f0ed;
+}
+.inbox-item i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #cbcace;
+  display: grid;
+  place-items: center;
+}
+.inbox-item time {
+  font: 12px var(--font-mono);
+  color: var(--soft);
+}
+.inbox-item:first-of-type {
+  text-decoration: line-through;
+  color: #959699;
+}
+.inbox-item:first-of-type i {
+  background: #667c70;
+  border-color: transparent;
+  color: white;
+}
+.package-preview p {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* 报告两种指标保持相同的行序，朱红只标记编辑后的结果。 */
+.report-figure {
+  min-width: 0;
+}
+.plot-toolbar {
+  margin-bottom: 18px;
+  color: var(--soft);
+}
+.plot-toolbar small,
+.report-figure figcaption {
+  font-size: 12px;
+  color: var(--soft);
+}
+.plot-mode {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+.plot-mode button {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+.plot-mode button[aria-pressed='true'] {
+  color: var(--color-ink);
+  font-weight: 650;
+  border-color: currentColor;
+}
+.plot-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 65px 65px;
+  align-items: center;
+  font-size: 14px;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 540;
+}
+.plot-row > span:nth-last-child(-n + 2) {
+  text-align: right;
+  font: 13px var(--font-mono);
+}
+.plot-row > span:last-child {
+  color: var(--red);
+}
+.plot-row.plot-legend,
+.plot-legend > span:nth-last-child(-n + 2) {
+  font: 13px var(--font-sans);
+  min-height: 0;
+  color: var(--soft);
+  padding-bottom: 7px;
+}
+.plot-legend > span:last-child {
+  color: var(--red);
+}
+.plot-track {
+  height: 1px;
+  background: #2e261810;
+  position: relative;
+}
+.plot-track i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.5s var(--ease-spring),
+    right 0.5s var(--ease-spring);
+}
+.plot-start,
+.plot-end {
+  width: 9px;
+  height: 9px;
+  background: var(--color-ink);
+  border-radius: 50%;
+}
+.plot-end {
+  background: var(--color-brand);
+}
+.plot-track .plot-line {
+  height: 1.5px;
+  background: #928d82;
+  transform: translateY(-50%);
+}
+.plot-zero {
+  width: 1px;
+  height: 48px;
+  background: var(--rule);
+  left: 20%;
+}
+.report-figure figcaption {
+  margin-top: 14px;
+}
+/* 最新动态采用同版式的三幅线稿。 */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin-top: 26px;
+}
+.journal-art {
+  display: block;
+  width: 100%;
+  color: #373533;
+  margin: 0 auto 22px;
+  transition: transform 0.5s var(--ease-spring);
+}
+.journal-art .red-line {
+  stroke: var(--color-brand);
+  stroke-width: 2;
+}
+.journal-grid a:hover .journal-art {
+  transform: translateY(-5px);
+}
+.journal-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.journal-meta time {
+  font: 12px var(--font-mono);
+}
+.journal-grid h3 {
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 655;
+  letter-spacing: -0.025em;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.journal-grid h3 svg {
+  width: 19px;
+  flex: none;
+  transition: transform 0.2s;
+}
+.journal-grid a:hover h3 svg {
+  transform: translate(2px, -2px);
+}
+.journal-grid p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* 本地安装命令保留可复制的独立区域。 */
+.setup-code {
+  background: #ffffff9e;
+  border: 1px solid var(--rule);
+  border-radius: 17px;
+  box-shadow: 0 4px 14px #45392105;
+  overflow: hidden;
+}
+.setup-code > div:first-child {
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.setup-code > div:first-child > span,
+.setup-url {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font: 13px var(--font-mono);
+}
+.setup-code pre {
+  padding: 24px 26px;
+  display: grid;
+  gap: 14px;
+  font: 15px var(--font-mono);
+}
+.setup-code pre span {
+  color: var(--red);
+  user-select: none;
+  margin-right: 18px;
+}
+.setup-url {
+  padding: 0 26px 24px;
+}
+.setup-url span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75937c;
+}
+.publication .setup-deps {
+  margin-top: 13px;
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .guide-grid {
+    gap: 4%;
+    grid-template-columns: 0.7fr 1fr;
+  }
+  .guide-picture {
+    padding: 18px;
+  }
+  .package-tree {
+    padding-inline: 8px;
+  }
+  .package-preview {
+    padding: 22px 14px;
+  }
+  .paper-split {
+    gap: 5%;
+  }
+}
+@media (max-width: 875px) {
+  .guide-grid,
+  .paper-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .paper-split > div > p:not(.setup-deps) {
+    max-width: 600px;
+  }
+  .guide-picture {
+    min-height: 410px;
+    padding: 25px;
+  }
+  .guide-files {
+    max-width: 565px;
+  }
+  .guide-step > button {
+    padding: 14px 0;
+    font-size: 18px;
+  }
+  .journal-grid {
+    gap: 22px;
+  }
+  .journal-grid h3 {
+    align-items: flex-start;
+  }
+  .journal-grid h3 svg {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 680px) {
+  .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .journal-art {
+    max-width: 310px;
+    margin-bottom: 10px;
+  }
+  .guide-heading {
+    gap: 16px;
+  }
+  .guide-grid {
+    margin-top: 26px;
+    gap: 22px;
+  }
+  .publication h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+  .publication p {
+    font-size: 14px;
+  }
+  .guide-copy {
+    padding-right: 0;
+  }
+  .guide-picture {
+    padding: 14px;
+    min-height: 365px;
+    border-radius: 16px;
+  }
+  .package-files {
+    display: block;
+  }
+  .package-path {
+    padding: 12px 14px;
+  }
+  .package-tree {
+    display: flex;
+    padding: 7px;
+    overflow: auto;
+    gap: 4px;
+  }
+  .package-tree span,
+  .package-tree svg {
+    display: none;
+  }
+  .package-tree button,
+  .package-tree button:last-child {
+    width: auto;
+    flex: none;
+    font-size: 11px;
+    padding: 6px 5px;
+  }
+  .package-preview {
+    padding: 16px 22px;
+    min-height: 255px;
+  }
+  .package-preview h3 {
+    margin-bottom: 7px;
+  }
+  .plot-row {
+    grid-template-columns: 76px 1fr 50px 50px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .plot-row > span:nth-last-child(-n + 2) {
+    font-size: 11px;
+  }
+  .paper-links {
+    gap: 18px;
+  }
+  .paper-action {
+    padding: 12px 16px;
+  }
+  .setup-code pre {
+    font-size: 14px;
+  }
+  .journal-grid h3 {
+    font-size: 21px;
+  }
+  .guide-card {
+    border-radius: 12px;
+  }
+}
