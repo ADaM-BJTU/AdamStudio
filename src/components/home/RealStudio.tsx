@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowDown, Pause, Play, RotateCcw } from 'lucide-react'
-import { useReducedMotion } from 'motion/react'
 import { EnergyOrb, type OrbState } from '../../studio/EnergyOrb'
 
 import type { BatchRecord } from '../../studio/Batch'
@@ -55,7 +54,8 @@ export function RealStudio() {
     stage = useRef<HTMLDivElement>(null),
     host = useRef<HTMLDivElement>(null),
     orb = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  // 产品演示始终保留动效，不跟随操作系统的“减少动画”设置。
+  const reduced = false
   const [index, select] = useState(0)
   const [ready, settle] = useState(false)
   const [visible, setVisible] = useState(!document.hidden)
@@ -74,7 +74,7 @@ export function RealStudio() {
     : chapters[index]
   function inspect(row?: BatchRecord) {
     setRun(row)
-    jump(3, 0, !!reduced)
+    jump(3, 0, false)
   }
   const ended = step === chapter.steps.length - 1
   const playing = ready && visible && !paused && !ended

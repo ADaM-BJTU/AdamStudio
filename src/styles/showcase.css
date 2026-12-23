@@ -348,11 +348,6 @@
   background: linear-gradient(125deg, #fff7, transparent 33%, transparent 76%, #fff3);
   border: 1px solid #ffffff65;
 }
-@media (prefers-reduced-motion: reduce) {
-  .studio-frame .story-signal {
-    transition: none !important;
-  }
-}
 
 /* 只压缩停靠位，品牌保留原始宽度；导航链接均匀吃掉空余空间。 */
 .site-nav {
@@ -392,7 +387,7 @@
   flex: 1;
 }
 /* 延长首屏交接的滚动距离，滚轮、触控板和触屏共用同一条轨迹。 */
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 0px) {
   .studio-story {
     margin-top: clamp(120px, 24svh, 280px);
   }

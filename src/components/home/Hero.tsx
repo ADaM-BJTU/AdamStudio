@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -16,7 +16,7 @@ const words = [
 /** 彩色词块在同一格内弹入、翻出，标题的其余部分保持原位。 */
 function RotatingWord() {
   const [i, setI] = useState(0)
-  const reduced = useReducedMotion()
+  const reduced = false
   useEffect(() => {
     if (reduced) return
     const id = window.setInterval(() => setI((v) => (v + 1) % words.length), 2300)

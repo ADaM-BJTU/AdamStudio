@@ -414,7 +414,7 @@
   justify-content: end;
 }
 /* 保存分支后在原窗口展开会话，让提案和评测计划连续出现。 */
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 0px) {
   .expanded-plan .assistant-scene {
     animation: expand-plan 0.47s cubic-bezier(0.16, 1, 0.3, 1);
   }

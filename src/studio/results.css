@@ -461,7 +461,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 0px) {
   .rs-scene :is(.rs-trial, .read-line, .message, .batch-notes, .read-sources) {
     animation: enter 0.25s var(--ease);
   }
