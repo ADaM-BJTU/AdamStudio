@@ -453,3 +453,47 @@
     font-size: 10px;
   }
 }
+
+/* 产品架构图：用几何关系承载说明，文字只保留模块名、对象名和指标名。 */
+.architecture { padding-top: clamp(46px, 7vw, 92px); padding-bottom: clamp(46px, 7vw, 92px); }
+.architecture-topline { display:flex; justify-content:space-between; gap:20px; color:var(--color-muted); font: 500 11px/1.4 var(--font-mono); letter-spacing:.06em; text-transform:uppercase; }
+.architecture-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin:18px 0 26px; }
+.architecture-heading h2 { margin:0; font:750 clamp(30px, 4vw, 54px)/1.05 var(--font-display); letter-spacing:-.045em; }
+.architecture-tabs { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; max-width:690px; }
+.architecture-tabs button { display:inline-flex; align-items:center; gap:7px; min-height:31px; padding:0 11px; border:1px solid var(--color-line); border-radius:999px; background:#fffaf5; color:var(--color-muted); font:550 11px/1 var(--font-sans); transition:color .2s, border-color .2s, background .2s, transform .2s; }
+.architecture-tabs button i { width:6px; height:6px; border-radius:50%; background:var(--tab-color); }
+.architecture-tabs button:hover,.architecture-tabs button[aria-selected=true] { color:var(--color-ink); border-color:color-mix(in srgb,var(--tab-color) 44%,var(--color-line)); background:color-mix(in srgb,var(--tab-color) 9%,#fffaf5); transform:translateY(-1px); }
+.architecture-figure { margin:0; border:1px solid #2f2a2018; border-radius:24px; overflow:hidden; background:#f6f3ed; box-shadow:0 18px 50px -34px #372c184d; }
+.architecture-figure svg { display:block; width:100%; height:auto; }
+.architecture-figure figcaption { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 18px; border-top:1px solid #2f2a2014; color:var(--color-muted); font-size:12px; }
+.architecture-selected { display:inline-flex; align-items:center; gap:7px; color:var(--selected-color); font-weight:650; }
+.architecture-selected i { width:7px; height:7px; border-radius:50%; background:currentColor; }
+.architecture-figure .arch-canvas { fill:url(#arch-paper); }
+.architecture-figure .arch-grid { fill:none; stroke:#332c2010; stroke-width:1; stroke-dasharray:2 9; }
+.architecture-figure .arch-kicker { fill:#7c776f; font:600 10px var(--font-mono); letter-spacing:.16em; }
+.architecture-figure .arch-question { fill:#22201c; font:700 23px var(--font-display); letter-spacing:-.04em; }
+.architecture-figure .arch-chip { fill:#edf7f1; stroke:#13826b30; }
+.architecture-figure .arch-chip-warm { fill:#fff1e7; stroke:#d78a1b35; }
+.architecture-figure .arch-chip-text { fill:#39362f; font:600 12px var(--font-sans); }
+.architecture-figure .arch-chip-arrow { stroke:#8a847a; stroke-width:1.4; fill:none; }
+.architecture-figure .arch-module { cursor:pointer; transition:filter .22s, transform .22s; transform-box:fill-box; transform-origin:center; }
+.architecture-figure .arch-module:hover,.architecture-figure .arch-module-active { filter:drop-shadow(0 10px 16px #35291618); }
+.architecture-figure .arch-module-active > rect:first-child { stroke:#2522192a; stroke-width:1.3; }
+.architecture-figure .arch-number { font:650 12px var(--font-mono); letter-spacing:.02em; }
+.architecture-figure .arch-title { fill:#26231e; font:700 18px var(--font-display); letter-spacing:-.03em; }
+.architecture-figure .arch-muted { fill:#777168; font:500 11px var(--font-sans); }
+.architecture-figure .arch-small { fill:#5e5a53; font:550 11px var(--font-sans); }
+.architecture-figure .arch-code { fill:#888078; font:500 9px var(--font-mono); }
+.architecture-figure .arch-input { fill:#f5f1e9; stroke:#332c2015; }
+.architecture-figure .arch-branch { stroke-width:1; }
+.architecture-figure .arch-branch-base { fill:#edf5f0; stroke:#13826b40; }.architecture-figure .arch-branch-focus { fill:#fff0ea; stroke:#f34b2640; }
+.architecture-figure .arch-branch-text { fill:#514b43; font:600 10px var(--font-mono); }
+.architecture-figure .arch-entry { fill:#fff1e5; stroke:#d78a1b45; }.architecture-figure .arch-entry-blue { fill:#edf3fb; stroke:#246dca45; }
+.architecture-figure .arch-entry-title { fill:#332b21; font:700 14px var(--font-display); }.architecture-figure .arch-entry + text { fill:#5e5a53; }
+.architecture-figure .arch-inner-arrow,.architecture-figure .arch-trace-arrow { fill:none; stroke:#b2a99b; stroke-width:1.2; }
+.architecture-figure .arch-pipeline { fill:#d78a1b; }.architecture-figure .arch-trace-row { fill:#f0f6f1; stroke:#13826b32; }.architecture-figure .arch-analysis-struct { fill:#fff1e9; stroke:#f34b2630; }.architecture-figure .arch-analysis-sem { fill:#f0edfa; stroke:#7250d830; }
+.architecture-figure .arch-arrow { fill:none; stroke:#968d80; stroke-width:1.5; marker-end:url(#arch-arrow); }.architecture-figure .arch-arrow-dashed { stroke:#7250d8; stroke-dasharray:5 6; opacity:.72; }
+.architecture-figure .arch-object rect { fill:#fff; stroke:#332c2024; }.architecture-figure .arch-object text { fill:#625d55; font:650 10px var(--font-mono); }.architecture-figure .arch-loop-label { fill:#8a8279; font:550 10px var(--font-mono); }
+.architecture-figure .arch-agent-pill { fill:#eee9fc; stroke:#7250d82b; }.architecture-figure .arch-agent-text { fill:#6653a0; font:600 9px var(--font-mono); }
+@media (max-width: 900px) { .architecture-heading { display:block; }.architecture-tabs { justify-content:flex-start; margin-top:18px; }.architecture-figure figcaption { display:block; }.architecture-figure figcaption>span+span { display:block; margin-top:5px; } }
+@media (max-width: 620px) { .architecture-topline span:last-child { display:none; }.architecture-figure { border-radius:18px; overflow:auto; }.architecture-figure svg { min-width:760px; width:760px; max-width:none; }.architecture-figure figcaption { min-width:760px; }.architecture-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }.architecture-tabs button { justify-content:flex-start; } }
